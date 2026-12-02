@@ -1,0 +1,174 @@
+/* BOMELI Luxury Pendulum Hero Styles */
+.pd-bomeli {
+  --pd-font: var(--font-playfair, "Playfair Display", Georgia, serif);
+  position: relative;
+  display: block;
+  overflow: hidden;
+  isolation: isolate;
+  height: 94vh;
+  min-height: 600px;
+  background: var(--pd-bg, #10291B);
+  color: var(--pd-paper, #F7F6F1);
+}
+
+.pd-bomeli-glow {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: radial-gradient(130% 90% at 50% 45%, rgba(215, 196, 154, 0.15), rgba(16, 41, 27, 0) 65%, rgba(0, 0, 0, 0.35) 100%);
+}
+
+.pd-bomeli-glow::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.05;
+  mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.8' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+.pd-bomeli-wipe {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background: var(--pd-bg2, #24442E);
+  display: block;
+  will-change: clip-path;
+}
+
+.pd-bomeli-lines {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.pd-bomeli-line {
+  position: absolute;
+  inset: 0;
+  margin: 0;
+  display: grid;
+  place-items: center;
+  text-align: center;
+  padding: 0 5% 18vh;
+  font-family: var(--pd-font);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.02em;
+  font-size: calc(clamp(36px, 7.5vw, 110px) * var(--pd-shrink, 1));
+  will-change: clip-path;
+}
+
+.pd-bomeli-line > span {
+  display: block;
+  max-width: 14ch;
+}
+
+.pd-bomeli-q {
+  color: var(--pd-ink, #D7C49A);
+}
+
+.pd-bomeli-a {
+  color: var(--pd-paper, #F7F6F1);
+}
+
+.pd-bomeli:not(.pd-on) .pd-bomeli-a {
+  visibility: hidden;
+}
+
+.pd-bomeli-hit {
+  position: absolute;
+  inset: 15% 10% 35%;
+  z-index: 3;
+  cursor: pointer;
+}
+
+.pd-bomeli-cord {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 4;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.pd-bomeli-cord line {
+  stroke: var(--pd-cord, #D7C49A);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  filter: drop-shadow(0 2px 5px rgba(0,0,0,0.4));
+}
+
+.pd-bomeli-cord circle {
+  fill: var(--pd-cord, #D7C49A);
+}
+
+.pd-bomeli-gl {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 5;
+  display: block;
+  pointer-events: none;
+}
+
+.pd-bomeli-grab {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 6;
+  width: 1px;
+  height: 1px;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.pd-bomeli-grab:active {
+  cursor: grabbing;
+}
+
+.pd-bomeli-shadow {
+  position: absolute;
+  left: 0;
+  top: 0;
+  z-index: 2;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(0, 0, 0, 0.45) 0%, rgba(0, 0, 0, 0) 70%);
+  filter: blur(20px);
+  will-change: transform;
+}
+
+.pd-bomeli-sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.pd-bomeli-foot {
+  position: absolute;
+  inset: auto 0 0;
+  z-index: 7;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 0 20px clamp(20px, 4vh, 40px);
+  text-align: center;
+}
+
+@media (max-width: 768px) {
+  .pd-bomeli-line {
+    font-size: calc(clamp(30px, 9vw, 56px) * var(--pd-shrink, 1));
+    padding-bottom: 24vh;
+  }
+}
