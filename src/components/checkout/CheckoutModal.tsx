@@ -19,7 +19,6 @@ import {
   Package,
   Calendar,
   Sparkles,
-  QrCode,
 } from "lucide-react";
 
 interface CheckoutModalProps {
@@ -44,10 +43,6 @@ export function CheckoutModal({ isOpen, onClose }: CheckoutModalProps) {
 
   // Payment selection
   const [selectedMethod, setSelectedMethod] = useState<"upi" | "card" | "netbanking" | "cod">("upi");
-  const [upiId, setUpiId] = useState("");
-  const [cardNumber, setCardNumber] = useState("");
-  const [cardExpiry, setCardExpiry] = useState("");
-  const [cardCvv, setCardCvv] = useState("");
   
   const [step, setStep] = useState<1 | 2 | 3>(1); // 1: Shipping Address & Carrier, 2: Payment Gateway, 3: Success
   const [loading, setLoading] = useState(false);
@@ -60,12 +55,27 @@ export function CheckoutModal({ isOpen, onClose }: CheckoutModalProps) {
 
   const handleNextToPayment = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!name || !phone || !address || !city || !pincode || !stateName) {
-      setErrorMsg("Please complete all required shipping fields.");
+    if (!name || !phone || !email || !address || !city || !pincode || !stateName) {
+      setErrorMsg("Please complete all required shipping fields including email.");
       return;
     }
     setErrorMsg("");
     setStep(2);
+  };
+
+  const submitPayUForm = (actionUrl: string, params: Record<string, string>) => {
+    const form = document.createElement("form");
+    form.method = "POST";
+    form.action = actionUrl;
+    Object.entries(params).forEach(([key, value]) => {
+      const input = document.createElement("input");
+      input.type = "hidden";
+      input.name = key;
+      input.value = value ?? "";
+      form.appendChild(input);
+    });
+    document.body.appendChild(form);
+    form.submit();
   };
 
   const handleProcessPayment = async (e: React.FormEvent) => {
@@ -93,12 +103,17 @@ export function CheckoutModal({ isOpen, onClose }: CheckoutModalProps) {
         throw new Error(data.error || "Failed to process payment");
       }
 
+      if (data.gateway === "payu" && data.actionUrl && data.params) {
+        submitPayUForm(data.actionUrl, data.params);
+        return;
+      }
+
       setTimeout(() => {
         setLoading(false);
         setOrderComplete({
           orderId: data.bomeliOrderRef || `BOMELI-${Date.now()}`,
           trackingAwb: data.trackingAwb || `BL-${Math.floor(Math.random() * 9000000 + 1000000)}IN`,
-          amount: totalAmount,
+          amount: data.amount || totalAmount,
           shippingMethod: selectedShipping.name,
           paymentMethod: selectedMethod,
           name,
@@ -107,7 +122,7 @@ export function CheckoutModal({ isOpen, onClose }: CheckoutModalProps) {
         });
         setStep(3);
         clearCart();
-      }, 1600);
+      }, 1000);
     } catch (err: any) {
       setLoading(false);
       setErrorMsg(err.message || "An error occurred during payment processing");
@@ -220,9 +235,10 @@ export function CheckoutModal({ isOpen, onClose }: CheckoutModalProps) {
                   />
                   <input
                     type="email"
+                    required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="Email for dispatch updates (Optional)"
+                    placeholder="Email for order & payment receipt *"
                     className="p-3 bg-white border border-sage-300 rounded-xl text-xs text-forest-900 outline-none focus:border-forest-700 sm:col-span-2"
                   />
                   <input
@@ -426,55 +442,21 @@ export function CheckoutModal({ isOpen, onClose }: CheckoutModalProps) {
                   </button>
                 </div>
 
-                {/* Sub-inputs based on method */}
-                {selectedMethod === "upi" && (
-                  <div className="p-4 rounded-2xl bg-white border border-sage-200 space-y-3">
-                    <div className="flex items-center gap-2 text-xs font-semibold text-forest-800">
-                      <QrCode className="w-4 h-4 text-champagne-600" />
-                      <span>Instant UPI Payment</span>
+                {/* Sub-info based on method */}
+                {selectedMethod !== "cod" && (
+                  <div className="p-4 rounded-2xl bg-white border border-sage-200 space-y-2">
+                    <div className="flex items-center justify-between text-xs font-semibold text-forest-800">
+                      <span className="flex items-center gap-2">
+                        <ShieldCheck className="w-4 h-4 text-champagne-600" />
+                        PayU India Secure Checkout
+                      </span>
+                      <span className="text-[10px] uppercase tracking-wider px-2 py-0.5 rounded-full bg-sage-200 text-forest-800">
+                        256-bit SSL
+                      </span>
                     </div>
-                    <input
-                      type="text"
-                      value={upiId}
-                      onChange={(e) => setUpiId(e.target.value)}
-                      placeholder="Enter your VPA / UPI ID (e.g. yourname@okhdfcbank)"
-                      className="w-full p-3 bg-ivory-50 border border-sage-300 rounded-xl text-xs text-forest-900 outline-none focus:border-forest-700"
-                    />
-                    <div className="flex items-center justify-between text-[11px] text-forest-600">
-                      <span>Supported: Google Pay, PhonePe, Paytm, BHIM, CRED</span>
-                      <span className="font-semibold text-forest-800">Instant Verification</span>
-                    </div>
-                  </div>
-                )}
-
-                {selectedMethod === "card" && (
-                  <div className="p-4 rounded-2xl bg-white border border-sage-200 space-y-3">
-                    <input
-                      type="text"
-                      maxLength={19}
-                      value={cardNumber}
-                      onChange={(e) => setCardNumber(e.target.value)}
-                      placeholder="Card Number (16 digits)"
-                      className="w-full p-3 bg-ivory-50 border border-sage-300 rounded-xl text-xs text-forest-900 outline-none focus:border-forest-700"
-                    />
-                    <div className="grid grid-cols-2 gap-3">
-                      <input
-                        type="text"
-                        maxLength={5}
-                        value={cardExpiry}
-                        onChange={(e) => setCardExpiry(e.target.value)}
-                        placeholder="MM/YY"
-                        className="p-3 bg-ivory-50 border border-sage-300 rounded-xl text-xs text-forest-900 outline-none focus:border-forest-700"
-                      />
-                      <input
-                        type="password"
-                        maxLength={4}
-                        value={cardCvv}
-                        onChange={(e) => setCardCvv(e.target.value)}
-                        placeholder="CVV"
-                        className="p-3 bg-ivory-50 border border-sage-300 rounded-xl text-xs text-forest-900 outline-none focus:border-forest-700"
-                      />
-                    </div>
+                    <p className="text-[11px] text-forest-600 leading-relaxed">
+                      Click below to complete your payment safely on PayU&apos;s official gateway. Supports Google Pay, PhonePe, Paytm, BHIM UPI, Credit/Debit Cards, and NetBanking.
+                    </p>
                   </div>
                 )}
 
@@ -525,7 +507,7 @@ export function CheckoutModal({ isOpen, onClose }: CheckoutModalProps) {
                   </button>
                   <div className="flex items-center gap-1.5">
                     <ShieldCheck className="w-3.5 h-3.5 text-champagne-600" />
-                    <span>Razorpay & Bank SSL Secured</span>
+                    <span>PayU India &amp; Bank SSL Secured</span>
                   </div>
                 </div>
               </div>

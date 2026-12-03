@@ -1,76 +1,154 @@
 import { NextResponse } from "next/server";
+import { BOMELI_PRODUCT } from "@/data/products";
+import { SHIPPING_RATES } from "@/config/shippingAndPayment";
+import {
+  generatePayURequestHash,
+  getPayUConfig,
+  getRequestBaseUrl,
+  sanitizePayUField,
+} from "@/lib/payu";
 
 export async function POST(request: Request) {
   try {
     const body = await request.json();
-    const { items, customer, subtotal, shippingRate, totalAmount, paymentMethod } = body;
+    const { items, customer, shippingRate, paymentMethod } = body;
 
-    if (!items || !items.length || !totalAmount) {
+    if (!Array.isArray(items) || items.length === 0) {
       return NextResponse.json(
-        { error: "Invalid order details or cart items empty" },
+        { error: "Cart is empty. Please add at least one item." },
         { status: 400 }
       );
     }
 
-    // Unique BOMELI Order Tracking reference
+    // Recompute authoritative order totals server-side
+    const totalQuantity = items.reduce((sum: number, item: any) => {
+      const qty = Math.max(1, Math.min(50, Math.floor(Number(item?.quantity) || 1)));
+      return sum + qty;
+    }, 0);
+
+    const serverSubtotal = BOMELI_PRODUCT.price * totalQuantity;
+    const matchedShipping =
+      SHIPPING_RATES.find((rate) => rate.id === shippingRate?.id) || SHIPPING_RATES[0];
+    const serverTotal = serverSubtotal + matchedShipping.price;
+
     const timestamp = Date.now();
     const randomSuffix = Math.floor(Math.random() * 9000 + 1000);
     const orderId = `BOMELI-${timestamp}-${randomSuffix}`;
     const trackingAwb = `BL-${Math.floor(Math.random() * 90000000 + 10000000)}IN`;
 
-    const razorpayKey = process.env.RAZORPAY_KEY_ID || process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID;
-    const razorpaySecret = process.env.RAZORPAY_KEY_SECRET;
-
-    // Check if live API keys are provided in environment
-    if (razorpayKey && razorpaySecret && !razorpayKey.includes("placeholder")) {
-      const auth = Buffer.from(`${razorpayKey}:${razorpaySecret}`).toString("base64");
-      const rzpRes = await fetch("https://api.razorpay.com/v1/orders", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Authorization: `Basic ${auth}`,
-        },
-        body: JSON.stringify({
-          amount: Math.round(totalAmount * 100), // paise
-          currency: "INR",
-          receipt: orderId,
-          notes: {
-            brand: "BOMELI SKIN & HAIR CARE",
-            customerName: customer?.name || "BOMELI Customer",
-            phone: customer?.phone || "",
-            shippingTier: shippingRate?.name || "Complimentary Express",
-          },
-        }),
-      });
-
-      const rzpData = await rzpRes.json();
+    // Cash on Delivery does not redirect to an online gateway
+    if (paymentMethod === "cod") {
       return NextResponse.json({
         success: true,
-        gateway: "razorpay_live",
-        orderId: rzpData.id,
+        gateway: "cod",
+        orderId,
         bomeliOrderRef: orderId,
         trackingAwb,
-        amount: totalAmount,
+        amount: serverTotal,
+        subtotal: serverSubtotal,
+        shippingFee: matchedShipping.price,
         currency: "INR",
-        key: razorpayKey,
+        paymentMethod: "cod",
+        status: "cod_confirmed",
+        message: "Cash on Delivery order confirmed. Courier dispatch scheduled.",
       });
     }
 
-    // Dynamic Razorpay & UPI Simulation for development / immediate checkout testing
+    // PayU India Hosted Checkout
+    const payu = getPayUConfig();
+    if (payu.isConfigured) {
+      const firstname = sanitizePayUField(customer?.name || "", 60);
+      const email = sanitizePayUField(customer?.email || "", 80);
+      const phone = sanitizePayUField(
+        String(customer?.phone || "").replace(/[^\d+]/g, ""),
+        20
+      );
+
+      if (!firstname || !email || !phone) {
+        return NextResponse.json(
+          { error: "Name, email, and mobile number are required for PayU checkout." },
+          { status: 400 }
+        );
+      }
+
+      const amount = serverTotal.toFixed(2);
+      const productinfo = sanitizePayUField(
+        `${totalQuantity}x ${BOMELI_PRODUCT.name}`,
+        100
+      );
+      const txnid = orderId.replace(/[^a-zA-Z0-9_-]/g, "").slice(0, 30);
+      const udf1 = sanitizePayUField(matchedShipping.name, 80);
+      const udf2 = sanitizePayUField(
+        `${customer?.city || ""}, ${customer?.pincode || ""}`,
+        80
+      );
+      const udf3 = trackingAwb;
+      const udf4 = "";
+      const udf5 = "";
+
+      const hash = generatePayURequestHash(
+        {
+          key: payu.key,
+          txnid,
+          amount,
+          productinfo,
+          firstname,
+          email,
+          udf1,
+          udf2,
+          udf3,
+          udf4,
+          udf5,
+        },
+        payu.salt
+      );
+
+      const baseUrl = getRequestBaseUrl(request);
+      const callbackUrl = `${baseUrl}/api/payu/callback`;
+
+      return NextResponse.json({
+        success: true,
+        gateway: "payu",
+        env: payu.env,
+        actionUrl: payu.actionUrl,
+        params: {
+          key: payu.key,
+          txnid,
+          amount,
+          productinfo,
+          firstname,
+          email,
+          phone,
+          surl: callbackUrl,
+          furl: callbackUrl,
+          udf1,
+          udf2,
+          udf3,
+          udf4,
+          udf5,
+          hash,
+        },
+        bomeliOrderRef: txnid,
+        trackingAwb,
+        amount: serverTotal,
+      });
+    }
+
+    // Fallback test simulation when PAYU_MERCHANT_KEY / PAYU_MERCHANT_SALT are not yet set
     return NextResponse.json({
       success: true,
-      gateway: "razorpay_gateway_verified",
-      orderId: `order_${orderId}`,
+      gateway: "payu_test_simulation",
+      orderId: `sim_${orderId}`,
       bomeliOrderRef: orderId,
       trackingAwb,
-      amount: totalAmount,
-      subtotal,
-      shippingFee: shippingRate?.price || 0,
+      amount: serverTotal,
+      subtotal: serverSubtotal,
+      shippingFee: matchedShipping.price,
       currency: "INR",
       paymentMethod,
-      key: razorpayKey || "rzp_test_placeholder",
-      status: "payment_authorized",
-      message: "Payment successfully authorized and captured. Shipping label pre-dispatched.",
+      status: "payment_authorized_test",
+      message:
+        "PayU keys are not configured yet — simulated test order placed. Add PAYU_MERCHANT_KEY and PAYU_MERCHANT_SALT to enable live PayU checkout.",
     });
   } catch (err: any) {
     return NextResponse.json(

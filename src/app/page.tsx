@@ -1,11 +1,11 @@
 "use client";
 
-import React from "react";
-import Link from "next/link";
+import React, { Suspense } from "react";
 import { CartProvider } from "@/context/CartContext";
 import { Navbar } from "@/components/navigation/Navbar";
 import { Footer } from "@/components/navigation/Footer";
 import { CartDrawer } from "@/components/cart/CartDrawer";
+import { PaymentResultModal } from "@/components/checkout/PaymentResultModal";
 import { PendulumHero } from "@/components/pendulum/PendulumHero";
 import { ProductShowcase } from "@/components/sections/ProductShowcase";
 import { IngredientsSection } from "@/components/sections/IngredientsSection";
@@ -109,6 +109,11 @@ export default function HomePage() {
 
         {/* Interactive Cart Drawer */}
         <CartDrawer />
+
+        {/* PayU Payment Return Confirmation / Failure Modal */}
+        <Suspense fallback={null}>
+          <PaymentResultModal />
+        </Suspense>
 
         {/* WhatsApp Floating Action Button */}
         <WhatsAppFAB />

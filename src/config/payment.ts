@@ -6,13 +6,18 @@ export const PAYMENT_CONFIG = {
   supportInstagram: "@Bomeli_Skincare",
 
   // Supported gateway modes
-  activeGateway: process.env.NEXT_PUBLIC_PAYMENT_GATEWAY || "razorpay_standard",
+  activeGateway: process.env.NEXT_PUBLIC_PAYMENT_GATEWAY || "payu",
 
   gateways: {
+    payu: {
+      name: "PayU India (UPI, GPay, PhonePe, Cards, NetBanking)",
+      enabled: true,
+      description: "256-bit SSL PayU Hosted Checkout supporting UPI, Cards & NetBanking",
+    },
     razorpay: {
       name: "Razorpay (UPI, GPay, PhonePe, Cards, NetBanking)",
       keyId: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "rzp_test_placeholder_key",
-      enabled: true,
+      enabled: false,
       description: "Fast UPI & Card checkout trusted across India",
     },
     cashfree: {

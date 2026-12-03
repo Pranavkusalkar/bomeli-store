@@ -43,9 +43,13 @@ export const PAYMENT_GATEWAY_CONFIG = {
 
   // Supported gateway providers
   providers: {
+    payu: {
+      name: "PayU Hosted Checkout (UPI, Cards, NetBanking)",
+      enabled: true,
+    },
     razorpay: {
       name: "Razorpay Standard Checkout",
-      enabled: true,
+      enabled: false,
       scriptUrl: "https://checkout.razorpay.com/v1/checkout.js",
       keyId: process.env.NEXT_PUBLIC_RAZORPAY_KEY_ID || "rzp_test_placeholder",
     },
