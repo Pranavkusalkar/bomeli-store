@@ -55,7 +55,7 @@ export default function HomePage() {
             {/* Hero Footer Controls overlay */}
             <div className="flex flex-col items-center gap-3">
               <span className="text-xs uppercase tracking-widest text-champagne-500 font-semibold font-sans">
-                BOMELI Glass Skin Foaming Face Wash · 100 ml · ₹349
+                BOMELI Glass Skin Foaming Face Wash · 100 ml · ₹449
               </span>
               
               <div className="flex items-center gap-4">
@@ -83,7 +83,7 @@ export default function HomePage() {
           </PendulumHero>
         </div>
 
-        {/* Section C: Featured Product & Official Formulation Showcase (₹349) */}
+        {/* Section C: Featured Product & Official Formulation Showcase (₹449) */}
         <ProductShowcase />
 
         {/* Section D: 6 Active Botanical Extracts */}

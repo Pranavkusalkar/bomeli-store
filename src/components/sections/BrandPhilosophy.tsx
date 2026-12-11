@@ -55,7 +55,7 @@ export function BrandPhilosophy() {
               Everyday Luxury
             </h3>
             <p className="text-xs sm:text-sm text-forest-600/80 leading-relaxed">
-              World-class skincare shouldn&apos;t be an occasional indulgence. At ₹349, we bring premium luxury within reach of every bathroom counter across India.
+              World-class skincare shouldn&apos;t be an occasional indulgence. Premium daily care, thoughtfully made for everyday rituals.
             </p>
           </div>
 

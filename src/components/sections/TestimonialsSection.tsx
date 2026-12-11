@@ -30,7 +30,7 @@ export function TestimonialsSection() {
       location: "Delhi NCR",
       badge: "Verified Community Feedback",
       quote:
-        "Incredible value for ₹349. The texture is lightweight, washes off effortlessly, and leaves a noticeable clean clarity.",
+        "Incredible value for ₹449. The texture is lightweight, washes off effortlessly, and leaves a noticeable clean clarity.",
     },
   ];
 

@@ -43,6 +43,10 @@ export function ProductShowcase() {
           </p>
         </div>
 
+        <div className="mb-12 max-w-5xl mx-auto">
+          <Image src="/brand/website/website/bomeli%20facewash%20a+%20%20PREMIUM%20FULL%20IMAGE%201.png" alt="BOMELI Glass Skin Foaming Face Wash premium product creative" width={1800} height={1200} priority className="w-full h-auto rounded-2xl shadow-lg" />
+        </div>
+
         {/* Product Card / Showcase Grid */}
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center bg-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl border border-sage-200/70">
           
@@ -99,12 +103,10 @@ export function ProductShowcase() {
 
             {/* Price block */}
             <div className="flex items-baseline gap-3 pb-4 border-b border-sage-200">
-              <span className="font-serif text-4xl font-bold text-forest-900">
-                ₹349
-              </span>
-              <span className="text-xs uppercase tracking-wider text-forest-600/80 font-medium">
-                INR (Inclusive of all taxes)
-              </span>
+              <span className="font-serif text-4xl font-bold text-forest-900">₹449</span>
+              <span className="text-sm text-forest-500 line-through">₹549</span>
+              <span className="text-[10px] uppercase tracking-wider font-bold text-forest-900 bg-champagne-400 px-2.5 py-1 rounded-full">18% OFF</span>
+              <span className="w-full text-xs uppercase tracking-wider text-forest-600/80 font-medium">INR (Inclusive of all taxes)</span>
             </div>
 
             {/* Product description placeholder (editable) */}

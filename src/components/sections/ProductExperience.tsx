@@ -99,7 +99,7 @@ export function ProductExperience() {
                 href="#product"
                 className="px-4 py-2 bg-champagne-500 hover:bg-champagne-600 text-forest-900 text-xs font-semibold rounded-lg uppercase tracking-wider transition whitespace-nowrap"
               >
-                Order — ₹349
+                Order — ₹449
               </a>
             </div>
 
