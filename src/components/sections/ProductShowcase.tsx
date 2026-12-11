@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { BOMELI_PRODUCT } from "@/data/products";
 import { useCart } from "@/context/CartContext";
@@ -10,6 +10,25 @@ export function ProductShowcase() {
   const { addToCart, buyNow } = useCart();
   const [quantity, setQuantity] = useState(1);
   const [addedAnimation, setAddedAnimation] = useState(false);
+  const [activeImage, setActiveImage] = useState(0);
+
+  const productImages = [
+    { src: "/brand/bomeli-real-bottle-clean.png", alt: "BOMELI face wash bottle on a clean white background" },
+    { src: "/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20FULL%20IMAGE%201.png", alt: "BOMELI Glass Skin Foaming Face Wash product creative" },
+    { src: "/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20FULL%20IMAGE%202.png", alt: "BOMELI face wash product details" },
+    { src: "/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20FULL%20IMAGE%203.png", alt: "BOMELI face wash formula and benefits" },
+    { src: "/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20FULL%20IMAGE%204.png", alt: "BOMELI skincare product creative" },
+    { src: "/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20FULL%20IMAGE%205.png", alt: "BOMELI skincare product creative" },
+    { src: "/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20FULL%20IMAGE%206.png", alt: "BOMELI skincare product creative" },
+    { src: "/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20FULL%20IMAGE%207.png", alt: "BOMELI skincare product creative" },
+  ];
+
+  useEffect(() => {
+    const timer = window.setInterval(() => {
+      setActiveImage((current) => (current + 1) % productImages.length);
+    }, 4500);
+    return () => window.clearInterval(timer);
+  }, []);
 
   const handleAddToCart = () => {
     addToCart(BOMELI_PRODUCT, quantity);
@@ -52,7 +71,7 @@ export function ProductShowcase() {
           
           {/* Left: Product Real Image Frame */}
           <div className="lg:col-span-6 flex flex-col items-center">
-            <div className="relative w-full max-w-md aspect-[4/5] rounded-2xl bg-gradient-to-b from-ivory-50 via-sage-100/50 to-ivory-100 p-6 flex items-center justify-center border border-sage-200/60 shadow-inner group">
+            <div className="relative w-full max-w-md aspect-[4/5] rounded-2xl bg-white p-4 sm:p-6 flex items-center justify-center border border-sage-200/60 shadow-inner group overflow-hidden">
               <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
                 <span className="bg-forest-800 text-ivory-100 text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full shadow-sm">
                   100% Genuine Formula
@@ -62,19 +81,54 @@ export function ProductShowcase() {
                 </span>
               </div>
 
-              {/* Exact real product photo */}
-              <div className="relative w-full h-full transform transition duration-500 group-hover:scale-105">
-                <Image
-                  src="/brand/product-bottle.png"
-                  alt="BOMELI Glass Skin Foaming Face Wash official bottle"
-                  fill
-                  priority
-                  className="object-contain filter drop-shadow-2xl"
-                />
+              <div className="relative w-full h-full">
+                {productImages.map((image, index) => (
+                  <div
+                    key={image.src}
+                    className={`absolute inset-0 transition-opacity duration-700 ease-in-out ${index === activeImage ? "opacity-100" : "opacity-0 pointer-events-none"}`}
+                    aria-hidden={index !== activeImage}
+                  >
+                    <Image
+                      src={image.src}
+                      alt={image.alt}
+                      fill
+                      priority={index === 0}
+                      sizes="(max-width: 768px) 90vw, 40vw"
+                      className="object-contain"
+                    />
+                  </div>
+                ))}
               </div>
 
-              {/* Subtle reflection light bar */}
-              <div className="absolute bottom-4 inset-x-8 h-4 bg-gradient-to-t from-sage-200/40 to-transparent rounded-full blur-md" />
+              <button
+                type="button"
+                onClick={() => setActiveImage((current) => (current - 1 + productImages.length) % productImages.length)}
+                aria-label="Previous product image"
+                className="absolute left-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/90 border border-sage-200 shadow-md text-forest-900 hover:bg-white transition"
+              >
+                ‹
+              </button>
+              <button
+                type="button"
+                onClick={() => setActiveImage((current) => (current + 1) % productImages.length)}
+                aria-label="Next product image"
+                className="absolute right-3 top-1/2 -translate-y-1/2 z-10 w-9 h-9 rounded-full bg-white/90 border border-sage-200 shadow-md text-forest-900 hover:bg-white transition"
+              >
+                ›
+              </button>
+
+              <div className="absolute bottom-4 left-0 right-0 z-10 flex justify-center gap-1.5">
+                {productImages.map((image, index) => (
+                  <button
+                    key={image.src}
+                    type="button"
+                    onClick={() => setActiveImage(index)}
+                    aria-label={`Show product image ${index + 1}`}
+                    aria-current={index === activeImage ? "true" : undefined}
+                    className={`h-1.5 rounded-full transition-all ${index === activeImage ? "w-6 bg-forest-800" : "w-1.5 bg-forest-300 hover:bg-forest-500"}`}
+                  />
+                ))}
+              </div>
             </div>
 
             <p className="text-[11px] text-forest-600/70 mt-3 text-center">
