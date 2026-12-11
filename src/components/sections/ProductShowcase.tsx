@@ -44,7 +44,7 @@ export function ProductShowcase() {
         </div>
 
         <div className="mb-12 max-w-5xl mx-auto">
-          <Image src="/brand/website/website/bomeli%20facewash%20a+%20%20PREMIUM%20FULL%20IMAGE%201.png" alt="BOMELI Glass Skin Foaming Face Wash premium product creative" width={1800} height={1200} priority className="w-full h-auto rounded-2xl shadow-lg" />
+          <Image src="/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20FULL%20IMAGE%201.png" alt="BOMELI Glass Skin Foaming Face Wash premium product creative" width={1800} height={1200} priority className="w-full h-auto rounded-2xl shadow-lg" />
         </div>
 
         {/* Product Card / Showcase Grid */}
