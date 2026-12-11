@@ -28,7 +28,7 @@ export const BOMELI_PRODUCT: Product = {
   id: "bomeli-glass-skin-foaming-face-wash",
   name: "BOMELI Glass Skin Foaming Face Wash",
   subtitle: "Gentle Clarifying & Radiant Cleanser",
-  price: 349,
+  price: 449,
   currency: "₹",
   size: "100 ml | 3.38 fl. oz.",
   status: "available",
