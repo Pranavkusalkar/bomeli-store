@@ -116,19 +116,6 @@ export function ProductShowcase() {
               >
                 ›
               </button>
-
-              <div className="absolute bottom-4 left-0 right-0 z-10 flex justify-center gap-1.5">
-                {productImages.map((image, index) => (
-                  <button
-                    key={image.src}
-                    type="button"
-                    onClick={() => setActiveImage(index)}
-                    aria-label={`Show product image ${index + 1}`}
-                    aria-current={index === activeImage ? "true" : undefined}
-                    className={`h-1.5 rounded-full transition-all ${index === activeImage ? "w-6 bg-forest-800" : "w-1.5 bg-forest-300 hover:bg-forest-500"}`}
-                  />
-                ))}
-              </div>
             </div>
 
             <p className="text-[11px] text-forest-600/70 mt-3 text-center">
