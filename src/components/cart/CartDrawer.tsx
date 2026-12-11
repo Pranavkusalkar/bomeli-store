@@ -8,9 +8,32 @@ import { X, Plus, Minus, Trash2, ArrowRight, ShieldCheck, Truck, Sparkles, Messa
 
 export function CartDrawer() {
   const { cart, isOpen, closeCart, updateQuantity, removeFromCart, subtotal, totalItems, isCheckoutOpen, openCheckout, closeCheckout } = useCart();
+  const [shopifyLoading, setShopifyLoading] = useState(false);
+  const [shopifyError, setShopifyError] = useState("");
 
-  const handleCheckoutClick = () => {
-    openCheckout();
+  const handleCheckoutClick = async () => {
+    setShopifyError("");
+    const lines = cart.map((item) => ({ merchandiseId: item.product.shopifyVariantId, quantity: item.quantity }));
+    if (lines.some((line) => !line.merchandiseId)) {
+      setShopifyError("Please refresh the product page and add the item again before checkout.");
+      return;
+    }
+    setShopifyLoading(true);
+    try {
+      const response = await fetch("/api/shopify/cart", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ lines }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.cart?.checkoutUrl) throw new Error(result.error || "Shopify checkout could not be started.");
+      const checkoutUrl = new URL(result.cart.checkoutUrl);
+      if (checkoutUrl.protocol !== "https:") throw new Error("Shopify returned an invalid checkout URL.");
+      window.location.assign(checkoutUrl.toString());
+    } catch (error) {
+      setShopifyError(error instanceof Error ? error.message : "Unable to start Shopify checkout.");
+      setShopifyLoading(false);
+    }
   };
 
   if (!isOpen && !isCheckoutOpen) return null;
@@ -152,13 +175,13 @@ export function CartDrawer() {
                   </div>
                 </div>
 
-                {/* Checkout Action Button opens official gateway */}
-                <button
-                  onClick={handleCheckoutClick}
-                  className="w-full py-3.5 bg-forest-800 hover:bg-forest-900 text-ivory-100 rounded-xl font-medium tracking-wide flex items-center justify-center gap-2 transition duration-200 shadow-md shadow-forest-900/10"
-                >
-                  Proceed to Secure Checkout
-                  <ArrowRight className="w-4 h-4 text-champagne-400" />
+                {shopifyError && <p role="alert" className="text-xs text-red-700 bg-red-50 border border-red-200 rounded-lg p-3">{shopifyError}</p>}
+                <button onClick={handleCheckoutClick} disabled={shopifyLoading} className="w-full py-3.5 bg-forest-800 hover:bg-forest-900 text-ivory-100 rounded-xl font-medium tracking-wide flex items-center justify-center gap-2 transition duration-200 shadow-md shadow-forest-900/10 disabled:opacity-60">
+                  {shopifyLoading ? "Connecting to secure checkout..." : "Proceed to Shopify Checkout"}
+                  {!shopifyLoading && <ArrowRight className="w-4 h-4 text-champagne-400" />}
+                </button>
+                <button type="button" onClick={openCheckout} className="w-full py-2 text-xs text-forest-600 underline underline-offset-4">
+                  Use existing checkout instead
                 </button>
 
                 {/* WhatsApp Quick Order button */}

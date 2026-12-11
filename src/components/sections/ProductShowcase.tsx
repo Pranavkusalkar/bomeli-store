@@ -11,6 +11,30 @@ export function ProductShowcase() {
   const [quantity, setQuantity] = useState(1);
   const [addedAnimation, setAddedAnimation] = useState(false);
   const [activeImage, setActiveImage] = useState(0);
+  const [shopifyVariantId, setShopifyVariantId] = useState<string | null>(null);
+  const [shopifyPrice, setShopifyPrice] = useState(BOMELI_PRODUCT.price);
+  const [shopifyCompareAtPrice, setShopifyCompareAtPrice] = useState(549);
+  const [shopifyAvailable, setShopifyAvailable] = useState(true);
+
+  useEffect(() => {
+    let cancelled = false;
+    fetch("/api/shopify/products")
+      .then((response) => {
+        if (!response.ok) throw new Error("Shopify product request failed");
+        return response.json();
+      })
+      .then((data) => {
+        const product = data.products?.find((item: { handle?: string }) => item.handle === "bomeli-glass-skin-foaming-face-wash");
+        const variant = product?.variants?.nodes?.[0];
+        if (!product || !variant || cancelled) return;
+        setShopifyVariantId(variant.id);
+        setShopifyPrice(Number(variant.price?.amount ?? BOMELI_PRODUCT.price));
+        setShopifyCompareAtPrice(Number(variant.compareAtPrice?.amount ?? 549));
+        setShopifyAvailable(Boolean(variant.availableForSale && product.availableForSale));
+      })
+      .catch((error) => console.error("Could not load Shopify product:", error));
+    return () => { cancelled = true; };
+  }, []);
 
   const productImages = [
     { src: "/brand/bomeli-real-bottle-clean.png", alt: "BOMELI face wash bottle on a clean white background" },
@@ -31,13 +55,13 @@ export function ProductShowcase() {
   }, []);
 
   const handleAddToCart = () => {
-    addToCart(BOMELI_PRODUCT, quantity);
+    addToCart({ ...BOMELI_PRODUCT, shopifyVariantId: shopifyVariantId ?? undefined, price: shopifyPrice }, quantity);
     setAddedAnimation(true);
     setTimeout(() => setAddedAnimation(false), 2000);
   };
 
   const handleBuyNow = () => {
-    buyNow(BOMELI_PRODUCT, quantity);
+    buyNow({ ...BOMELI_PRODUCT, shopifyVariantId: shopifyVariantId ?? undefined, price: shopifyPrice }, quantity);
   };
 
   return (
@@ -132,7 +156,7 @@ export function ProductShowcase() {
                   Daily Cleanser · Men & Women
                 </span>
                 <span className="inline-block w-1 h-1 rounded-full bg-forest-400" />
-                <span className="text-xs text-forest-700 font-medium">In Stock</span>
+                <span className="text-xs text-forest-700 font-medium">{shopifyAvailable ? "In Stock" : "Currently Unavailable"}</span>
               </div>
               <h3 className="font-serif text-3xl sm:text-4xl text-forest-900">
                 Glass Skin Foaming Face Wash
@@ -144,9 +168,9 @@ export function ProductShowcase() {
 
             {/* Price block */}
             <div className="flex items-baseline gap-3 pb-4 border-b border-sage-200">
-              <span className="font-serif text-4xl font-bold text-forest-900">₹449</span>
-              <span className="text-sm text-forest-500 line-through">₹549</span>
-              <span className="text-[10px] uppercase tracking-wider font-bold text-forest-900 bg-champagne-400 px-2.5 py-1 rounded-full">18% OFF</span>
+              <span className="font-serif text-4xl font-bold text-forest-900">₹{shopifyPrice}</span>
+              <span className="text-sm text-forest-500 line-through">₹{shopifyCompareAtPrice}</span>
+              <span className="text-[10px] uppercase tracking-wider font-bold text-forest-900 bg-champagne-400 px-2.5 py-1 rounded-full">{shopifyCompareAtPrice > shopifyPrice ? `${Math.round(((shopifyCompareAtPrice - shopifyPrice) / shopifyCompareAtPrice) * 100)}% OFF` : ""}</span>
               <span className="w-full text-xs uppercase tracking-wider text-forest-600/80 font-medium">INR (Inclusive of all taxes)</span>
             </div>
 
@@ -221,7 +245,7 @@ export function ProductShowcase() {
                   ) : (
                     <>
                       <ShoppingBag className="w-4 h-4 text-champagne-400" />
-                      <span>Add to Cart — ₹{BOMELI_PRODUCT.price * quantity}</span>
+                      <span>Add to Cart — ₹{shopifyPrice * quantity}</span>
                     </>
                   )}
                 </button>

@@ -78,8 +78,8 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   // Buy Now: Sets the cart directly to exactly the chosen product & quantity, then directly opens CheckoutModal
   const buyNow = (product: Product = BOMELI_PRODUCT, quantity = 1) => {
     setCart([{ product, quantity }]);
-    setIsOpen(false);
-    setIsCheckoutOpen(true);
+    setIsCheckoutOpen(false);
+    setIsOpen(true);
   };
 
   const updateQuantity = (productId: string, quantity: number) => {
