@@ -15,8 +15,8 @@ function getShopifyConfig() {
     throw new Error("Shopify is not configured. Check the Shopify environment variables in Vercel.");
   }
 
-  const normalizedDomain = domain.replace(/^https?:\\/\\//, "").replace(/\\/$/, "");
-  if (!/^[a-zA-Z0-9-]+\\.myshopify\\.com$/.test(normalizedDomain)) {
+  const normalizedDomain = domain.replace(/^https?:\/\//, "").replace(/\/$/, "");
+  if (!/^[a-zA-Z0-9-]+\.myshopify\.com$/.test(normalizedDomain)) {
     throw new Error("SHOPIFY_STORE_DOMAIN must be your permanent .myshopify.com domain.");
   }
 
