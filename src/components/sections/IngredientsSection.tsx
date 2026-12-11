@@ -1,4 +1,5 @@
 import React from "react";
+import Image from "next/image";
 import { BOMELI_PRODUCT } from "@/data/products";
 import { Sparkles, ShieldCheck } from "lucide-react";
 
@@ -59,6 +60,10 @@ export function IngredientsSection() {
               </div>
             </div>
           ))}
+        </div>
+
+        <div className="mt-12 max-w-4xl mx-auto">
+          <Image src="/brand/website/website/bomeli%20face%20wash%20infographics%203.png" alt="BOMELI face wash ingredient infographic" width={1600} height={1200} className="w-full h-auto rounded-2xl" />
         </div>
 
         {/* Clean Beauty Note */}
