@@ -1,0 +1,31 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /customerReviews/{reviewId} {
+      // The public website may submit reviews, but cannot read, edit or delete them.
+      // BOMELI reviews are reviewed and published manually from the Firebase Console.
+      allow create: if
+        request.resource.data.keys().hasAll([
+          'name', 'city', 'rating', 'review', 'status', 'createdAt'
+        ]) &&
+        request.resource.data.keys().hasOnly([
+          'name', 'city', 'rating', 'review', 'status', 'createdAt'
+        ]) &&
+        request.resource.data.name is string &&
+        request.resource.data.name.size() >= 2 &&
+        request.resource.data.name.size() <= 40 &&
+        request.resource.data.city is string &&
+        request.resource.data.city.size() <= 40 &&
+        request.resource.data.rating is int &&
+        request.resource.data.rating >= 1 &&
+        request.resource.data.rating <= 5 &&
+        request.resource.data.review is string &&
+        request.resource.data.review.size() >= 15 &&
+        request.resource.data.review.size() <= 1000 &&
+        request.resource.data.status == 'pending' &&
+        request.resource.data.createdAt is timestamp;
+
+      allow read, update, delete: if false;
+    }
+  }
+}
