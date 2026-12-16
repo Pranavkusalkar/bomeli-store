@@ -5,63 +5,36 @@ import { Sparkles } from "lucide-react";
 
 export function IngredientsSection() {
   return (
-    <section id="ingredients" className="py-16 sm:py-20 bg-[#E8EDF4] text-[#14233D] relative overflow-hidden">
-      {/* Background radial glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-white/80 rounded-full blur-3xl pointer-events-none" />
-
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <span className="text-xs uppercase tracking-widest text-[#53647D] font-semibold px-3 py-1 bg-white rounded-full inline-block mb-3 border border-[#D5DFEA]">
-            Official Formulation
-          </span>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#14233D] tracking-tight">
-            Enriched With 6 Active Botanicals
-          </h2>
-          <div className="w-16 h-0.5 bg-champagne-500 mx-auto mt-4 mb-4" />
-          <p className="text-[#53647D] text-sm sm:text-base leading-relaxed">
-            True to the bottle label. Each ingredient is intentionally chosen to cleanse gently, promote skin clarity, and nourish every day.
-          </p>
+    <section id="ingredients" className="relative overflow-hidden bg-[#E9F0D8] py-16 sm:py-20">
+      <div className="pointer-events-none absolute -left-24 top-10 h-80 w-80 rounded-full bg-white/60 blur-3xl" />
+      <div className="pointer-events-none absolute -right-20 bottom-0 h-96 w-96 rounded-full bg-[#C6D89D]/50 blur-3xl" />
+      <div className="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-12">
+          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#C8D6AC] bg-white/80 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#315B3B]"><Sparkles className="h-3.5 w-3.5" /> Official formulation</span>
+          <h2 className="font-sans text-3xl font-extrabold uppercase tracking-tight text-[#153D28] sm:text-4xl lg:text-5xl">Enriched with 6 selected ingredients</h2>
+          <div className="mx-auto mb-4 mt-4 h-0.5 w-16 bg-[#8EA96A]" />
+          <p className="text-sm leading-relaxed text-[#5E705F] sm:text-base">A closer look at the ingredients featured on the BOMELI Glass Skin Foaming Face Wash label.</p>
         </div>
 
-        {/* Ingredients Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3 sm:gap-5">
           {BOMELI_PRODUCT.ingredients.map((ing, idx) => (
-            <div
-              key={ing.name}
-              className="bg-forest-800/60 backdrop-blur-sm border border-[#D5DFEA]/70 rounded-2xl p-6 sm:p-7 hover:border-[#AEBBCD] transition duration-300 flex flex-col justify-between group"
-            >
+            <article key={ing.name} className="group flex flex-col justify-between rounded-2xl border border-[#D7E1C6] bg-[#FCFAF5] p-6 shadow-[0_10px_28px_rgba(35,71,43,0.045)] transition duration-300 hover:-translate-y-1 hover:border-[#AFC48D] hover:shadow-[0_16px_36px_rgba(35,71,43,0.09)] sm:p-7">
               <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-[11px] font-mono text-[#53647D] font-semibold px-2 py-0.5 bg-[#E8EDF4] rounded-md border border-[#D5DFEA]">
-                    0{idx + 1}
-                  </span>
-                  <span className="text-[10px] uppercase tracking-wider text-[#53647D] bg-[#E8EDF4] px-2 py-0.5 rounded-full">
-                    {ing.highlight}
-                  </span>
+                <div className="mb-4 flex items-center justify-between">
+                  <span className="rounded-md bg-[#E9F0D8] px-2.5 py-1 font-mono text-[11px] font-semibold text-[#315B3B]">0{idx + 1}</span>
+                  <span className="rounded-full bg-[#F0F4E7] px-2.5 py-1 text-[9px] font-semibold uppercase tracking-wider text-[#607A50]">{ing.highlight}</span>
                 </div>
-
-                <h3 className="font-serif text-xl sm:text-2xl text-[#14233D] mb-1 group-hover:text-[#243B5E] transition">
-                  {ing.name}
-                </h3>
-                <p className="text-xs text-[#687B95] font-mono mb-3">
-                  {ing.botanical}
-                </p>
-
-                <p className="text-xs sm:text-sm text-[#53647D] leading-relaxed">
-                  {ing.description}
-                </p>
+                <h3 className="mb-1 font-serif text-xl text-[#153D28] sm:text-2xl">{ing.name}</h3>
+                <p className="mb-3 font-mono text-[11px] text-[#82936C]">{ing.botanical}</p>
+                <p className="text-xs leading-relaxed text-[#5E705F] sm:text-sm">{ing.description}</p>
               </div>
-
-            </div>
+            </article>
           ))}
         </div>
 
-        <div className="mt-8 sm:mt-10 max-w-4xl mx-auto">
-          <Image src="/brand/website/website/bomeli%20face%20wash%20infographics%203.png" alt="BOMELI face wash ingredient infographic" width={1600} height={1200} className="w-full h-auto rounded-2xl" />
+        <div className="mx-auto mt-8 max-w-4xl sm:mt-10">
+          <Image src="/brand/website/website/bomeli%20face%20wash%20infographics%203.png" alt="BOMELI face wash ingredient infographic" width={1600} height={1200} className="h-auto w-full rounded-2xl border border-white/70 shadow-sm" />
         </div>
-
       </div>
     </section>
   );
