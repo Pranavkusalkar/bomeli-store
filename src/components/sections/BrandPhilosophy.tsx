@@ -1,22 +1,22 @@
 import React from "react";
-import { Sparkles, HeartHandshake, Compass } from "lucide-react";
+import { Sparkles, Leaf, FlaskConical } from "lucide-react";
 
 export function BrandPhilosophy() {
   const pillars = [
     {
       icon: Sparkles,
       title: "Inspired by Korean Skincare",
-      description: "We admire the thoughtful routines, gentle cleansing and focus on hydration that have made Korean skincare an inspiration to beauty lovers around the world.",
+      description: "We take inspiration from Korea's thoughtful approach to daily skincare, with an emphasis on gentle cleansing, hydration and healthy-looking, radiant skin.",
     },
     {
-      icon: Compass,
+      icon: Leaf,
       title: "Rooted in Indian Botanical Heritage",
-      description: "India's rich Ayurvedic and botanical traditions inspire our appreciation for plant-based ingredients and generations of beauty rituals.",
+      description: "India's rich tradition of Ayurveda and plant-based beauty rituals inspires our appreciation for botanical ingredients such as aloe vera, green tea, cucumber and grapefruit.",
     },
     {
-      icon: HeartHandshake,
-      title: "Modern, Thoughtful Formulation",
-      description: "We bring botanical extracts and contemporary skincare ingredients together with a focus on considered products and enjoyable everyday rituals.",
+      icon: FlaskConical,
+      title: "Botanicals Meet Modern Skincare",
+      description: "Our face wash brings botanical extracts together with contemporary skincare ingredients, including niacinamide and kojic acid, in one considered daily cleansing ritual.",
     },
   ];
 
@@ -25,14 +25,14 @@ export function BrandPhilosophy() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div className="max-w-3xl mx-auto text-center space-y-4 mb-10 sm:mb-12">
           <span className="text-xs uppercase tracking-widest text-champagne-700 font-semibold px-3 py-1 bg-sage-200/50 rounded-full inline-block">
-            What guides us
+            Our story & values
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-forest-900 tracking-tight">
-            Two Traditions. One Beautiful Philosophy.
+            Beauty Begins With Your Daily Ritual
           </h2>
           <div className="w-16 h-0.5 bg-champagne-500 mx-auto mt-4 mb-4" />
           <p className="text-forest-700 text-sm sm:text-base leading-relaxed">
-            We don't believe you have to choose between modern skincare inspiration and traditional botanical wisdom. At BOMELI, we bring both into the everyday skincare conversation.
+            At BOMELI, we bring together inspiration from Korean skincare and India's botanical heritage to make everyday care feel thoughtful, simple and enjoyable.
           </p>
         </div>
 
