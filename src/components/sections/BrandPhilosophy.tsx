@@ -61,13 +61,6 @@ export function BrandPhilosophy() {
 
         </div>
 
-        {/* Temporary Copy Note Placeholder */}
-        <div className="mt-12 text-center">
-          <p className="text-[11px] text-forest-600/60 italic">
-            *Brand introductory copy is editable and will be updated as BOMELI releases its complete founder narrative.
-          </p>
-        </div>
-
       </div>
     </section>
   );
