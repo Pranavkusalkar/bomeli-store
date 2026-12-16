@@ -1,7 +1,7 @@
 import React from "react";
 import Image from "next/image";
 import { BOMELI_PRODUCT } from "@/data/products";
-import { Sparkles, ShieldCheck } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 export function IngredientsSection() {
   return (
@@ -54,22 +54,12 @@ export function IngredientsSection() {
                 </p>
               </div>
 
-              <div className="pt-5 mt-5 border-t border-forest-700/50 flex items-center gap-2 text-[11px] text-ivory-200/50">
-                <Sparkles className="w-3.5 h-3.5 text-champagne-400 flex-shrink-0" />
-                <span>Printed directly on BOMELI packaging</span>
-              </div>
             </div>
           ))}
         </div>
 
         <div className="mt-12 max-w-4xl mx-auto">
           <Image src="/brand/website/website/bomeli%20face%20wash%20infographics%203.png" alt="BOMELI face wash ingredient infographic" width={1600} height={1200} className="w-full h-auto rounded-2xl" />
-        </div>
-
-        {/* Clean Beauty Note */}
-        <div className="mt-14 max-w-xl mx-auto bg-forest-800/80 border border-forest-700 rounded-2xl p-4 text-center flex items-center justify-center gap-3 text-xs text-ivory-200/80">
-          <ShieldCheck className="w-4 h-4 text-champagne-400 flex-shrink-0" />
-          <span>Formulated without harsh parabens or heavy sulfates. Gentle for daily morning and evening use.</span>
         </div>
 
       </div>
