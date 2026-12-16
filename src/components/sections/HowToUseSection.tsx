@@ -35,7 +35,15 @@ export function HowToUseSection() {
                 <Sparkles className="w-4 h-4 text-forest-400" />
               </div>
               <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-4">
-                <Image src={`/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20REGIMEN%20CAROUSEL%20${Number(item.step)}.png`} alt={`BOMELI face wash ritual step ${item.step}`} fill className="object-cover" />
+                <Image
+                  src={item.step === "1"
+                    ? "/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20REGIMEN%20CAROUSEL%201.png"
+                    : `/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20REGIMEN%20CAROUSEL%20${Number(item.step)}%20(2).png`}
+                  alt={`BOMELI face wash ritual step ${item.step}`}
+                  fill
+                  sizes="(max-width: 768px) 90vw, 33vw"
+                  className="object-cover"
+                />
               </div>
               <h3 className="font-serif text-xl font-bold text-ivory-100">
                 {item.title}
