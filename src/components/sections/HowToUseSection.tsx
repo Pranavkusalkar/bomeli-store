@@ -47,12 +47,6 @@ export function HowToUseSection() {
           ))}
         </div>
 
-        <div className="mt-12 text-center">
-          <p className="text-xs text-ivory-200/60">
-            *Instructions can be customized to mirror updated packaging directions upon subsequent releases.
-          </p>
-        </div>
-
       </div>
     </section>
   );
