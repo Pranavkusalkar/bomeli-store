@@ -1,5 +1,3 @@
-import React from "react";
-import Image from "next/image";
 import { ProductShowcase } from "@/components/sections/ProductShowcase";
 import { IngredientsSection } from "@/components/sections/IngredientsSection";
 import { BrandPhilosophy } from "@/components/sections/BrandPhilosophy";
@@ -9,12 +7,6 @@ import { FutureExpansionSection } from "@/components/sections/FutureExpansionSec
 import { Star, ArrowRight, ShieldCheck, Truck } from "lucide-react";
 
 export default function HomePage() {
-  const heroQuestions = [
-    { text: "Ready for a Fresh Start?", link: "#product" },
-    { text: "Discover Your Daily Ritual.", link: "#product" },
-    { text: "A Better Cleansing Experience.", link: "#product" },
-  ];
-
   return (
     <>
       <section id="hero" className="relative overflow-hidden bg-forest-900 text-ivory-100">
