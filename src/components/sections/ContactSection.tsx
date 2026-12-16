@@ -1,102 +1,34 @@
-import React from "react";
-import { MessageCircle, Instagram, Clock, ShieldCheck, ArrowRight } from "lucide-react";
+"use client";
+
+import React, { FormEvent, useState } from "react";
+import { MessageCircle, Instagram, Mail, ArrowUpRight, Send } from "lucide-react";
+
+const WHATSAPP_NUMBER = "917028276964";
 
 export function ContactSection() {
+  const [name, setName] = useState("");
+  const [message, setMessage] = useState("");
+
+  const sendWhatsAppMessage = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    const text = encodeURIComponent(`Hello BOMELI, I'm ${name.trim()}. ${message.trim()}`);
+    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${text}`, "_blank", "noopener,noreferrer");
+  };
+
   return (
-    <section id="contact" className="py-24 bg-ivory-100 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs uppercase tracking-widest text-champagne-700 font-semibold px-3 py-1 bg-sage-200/50 rounded-full inline-block mb-3">
-            Official Concierge & Support
-          </span>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-forest-900 tracking-tight">
-            Connect With BOMELI
-          </h2>
-          <div className="w-16 h-0.5 bg-champagne-500 mx-auto mt-4 mb-4" />
-          <p className="text-forest-600/80 text-sm sm:text-base leading-relaxed">
-            Have questions about the Glass Skin Foaming Face Wash or need instant order assistance? Reach out directly through our official channels.
-          </p>
+    <section className="relative bg-ivory-100 py-16 sm:py-24">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto mb-12 max-w-2xl text-center"><span className="mb-3 inline-block rounded-full bg-sage-200/50 px-3 py-1 text-xs font-semibold uppercase tracking-widest text-champagne-700">Official customer support</span><h1 className="font-serif text-4xl tracking-tight text-forest-900 sm:text-5xl">We’re here to help.</h1><div className="mx-auto mb-4 mt-5 h-0.5 w-16 bg-champagne-500" /><p className="text-sm leading-7 text-forest-600/80 sm:text-base">Questions about a product, an order or your skincare routine? Choose a support channel or send us a WhatsApp message.</p></div>
+        <div className="mx-auto grid max-w-5xl gap-6 md:grid-cols-3">
+          <a href="https://wa.me/917028276964" target="_blank" rel="noopener noreferrer" className="group rounded-3xl border border-sage-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-[#25D366]/10 text-[#1FA855]"><MessageCircle className="h-6 w-6" /></span><h2 className="font-serif text-2xl text-forest-900">WhatsApp</h2><p className="mt-2 text-sm leading-6 text-forest-600">Chat with our team about products and orders.</p><span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-forest-800">+91 70282 76964 <ArrowUpRight className="h-4 w-4" /></span></a>
+          <a href="mailto:hello@bomeli.in?subject=BOMELI%20Customer%20Support" className="group rounded-3xl border border-sage-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-champagne-400/20 text-forest-800"><Mail className="h-6 w-6" /></span><h2 className="font-serif text-2xl text-forest-900">Email</h2><p className="mt-2 text-sm leading-6 text-forest-600">Write to us and include your order reference when relevant.</p><span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-forest-800">hello@bomeli.in <ArrowUpRight className="h-4 w-4" /></span></a>
+          <a href="https://www.instagram.com/Bomeli_Skincare/" target="_blank" rel="noopener noreferrer" className="group rounded-3xl border border-sage-200 bg-white p-7 shadow-sm transition hover:-translate-y-1 hover:shadow-lg"><span className="mb-5 flex h-12 w-12 items-center justify-center rounded-2xl bg-rose-100 text-rose-600"><Instagram className="h-6 w-6" /></span><h2 className="font-serif text-2xl text-forest-900">Instagram</h2><p className="mt-2 text-sm leading-6 text-forest-600">Follow BOMELI for product news and brand updates.</p><span className="mt-5 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-forest-800">@Bomeli_Skincare <ArrowUpRight className="h-4 w-4" /></span></a>
         </div>
-
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-4xl mx-auto">
-          
-          {/* WhatsApp Direct Card */}
-          <div className="bg-white p-8 rounded-3xl border border-sage-200 shadow-md flex flex-col justify-between space-y-6">
-            <div className="space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-[#25D366]/10 flex items-center justify-center text-[#25D366]">
-                <MessageCircle className="w-6 h-6" />
-              </div>
-              <h3 className="font-serif text-2xl font-bold text-forest-900">
-                Business WhatsApp
-              </h3>
-              <p className="text-xs sm:text-sm text-forest-700/80 leading-relaxed">
-                Connect directly with our skincare concierge for quick inquiries, bulk orders, shipping status, and instant checkout assistance.
-              </p>
-
-              <div className="space-y-2 pt-2 text-xs text-forest-800">
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-forest-900">Direct Number:</span>
-                  <span className="font-mono text-sm font-semibold">+91 7028276964</span>
-                </div>
-                <div className="flex items-center gap-2 text-forest-600/70">
-                  <Clock className="w-3.5 h-3.5" />
-                  <span>Available Monday through Saturday · Rapid Response</span>
-                </div>
-              </div>
-            </div>
-
-            <a
-              href="https://wa.me/917028276964?text=Hello%20BOMELI%20Skincare!%20I%20have%20an%20inquiry%20regarding%20the%20Glass%20Skin%20Foaming%20Face%20Wash."
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full py-3.5 bg-[#25D366] hover:bg-[#1fb355] text-white rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition duration-200 shadow-sm"
-            >
-              <MessageCircle className="w-4 h-4" />
-              <span>Chat on WhatsApp</span>
-              <ArrowRight className="w-4 h-4 ml-1" />
-            </a>
-          </div>
-
-          {/* Instagram Official Card */}
-          <div className="bg-white p-8 rounded-3xl border border-sage-200 shadow-md flex flex-col justify-between space-y-6">
-            <div className="space-y-4">
-              <div className="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 via-rose-500 to-purple-600 flex items-center justify-center text-white">
-                <Instagram className="w-6 h-6" />
-              </div>
-              <h3 className="font-serif text-2xl font-bold text-forest-900">
-                Official Instagram
-              </h3>
-              <p className="text-xs sm:text-sm text-forest-700/80 leading-relaxed">
-                Follow our official social community for botanical ritual inspiration, behind-the-scenes formulation moments, and brand updates.
-              </p>
-
-              <div className="space-y-2 pt-2 text-xs text-forest-800">
-                <div className="flex items-center gap-2">
-                  <span className="font-bold text-forest-900">Handle:</span>
-                  <span className="font-mono text-sm font-semibold text-rose-700">@Bomeli_Skincare</span>
-                </div>
-                <div className="flex items-center gap-2 text-forest-600/70">
-                  <ShieldCheck className="w-3.5 h-3.5" />
-                  <span>Official Verified Brand Profile</span>
-                </div>
-              </div>
-            </div>
-
-            <a
-              href="https://www.instagram.com/Bomeli_Skincare/"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full py-3.5 bg-gradient-to-r from-purple-700 via-rose-600 to-amber-600 hover:opacity-95 text-white rounded-xl text-xs font-semibold uppercase tracking-wider flex items-center justify-center gap-2 transition duration-200 shadow-sm"
-            >
-              <Instagram className="w-4 h-4" />
-              <span>Visit @Bomeli_Skincare</span>
-              <ArrowRight className="w-4 h-4 ml-1" />
-            </a>
-          </div>
-
-        </div>
-
+        <form onSubmit={sendWhatsAppMessage} className="mx-auto mt-8 max-w-3xl rounded-3xl border border-sage-200 bg-white p-6 shadow-sm sm:p-9">
+          <div className="mb-6"><h2 className="font-serif text-2xl text-forest-900">Send us a message</h2><p className="mt-1 text-sm text-forest-600">This form opens WhatsApp with your message ready to send.</p></div>
+          <div className="grid gap-4 sm:grid-cols-2"><label className="text-xs font-semibold text-forest-800">Your name<input required value={name} onChange={(event) => setName(event.target.value)} className="mt-2 w-full rounded-xl border border-sage-300 bg-ivory-50 px-4 py-3 text-sm font-normal outline-none focus:border-forest-700" placeholder="Enter your name" /></label><label className="text-xs font-semibold text-forest-800 sm:col-span-2">How can we help?<textarea required rows={4} value={message} onChange={(event) => setMessage(event.target.value)} className="mt-2 w-full rounded-xl border border-sage-300 bg-ivory-50 px-4 py-3 text-sm font-normal outline-none focus:border-forest-700" placeholder="Write your question or order query..." /></label></div>
+          <button type="submit" className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-xl bg-forest-800 px-6 py-4 text-xs font-semibold uppercase tracking-widest text-ivory-100 transition hover:bg-forest-700 sm:w-auto"><Send className="h-4 w-4" /> Continue on WhatsApp</button>
+        </form>
       </div>
     </section>
   );
