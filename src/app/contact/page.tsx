@@ -1,0 +1,22 @@
+import { StorefrontLayout } from "@/components/layout/StorefrontLayout";
+import { ContactSection } from "@/components/sections/ContactSection";
+
+export const metadata = {
+  title: "Contact | BOMELI Skin & Hair Care",
+  description: "Contact the BOMELI skincare team through our official WhatsApp and Instagram channels.",
+};
+
+export default function ContactPage() {
+  return (
+    <StorefrontLayout>
+      <div className="bg-ivory-100">
+        <section className="bg-forest-900 text-ivory-100 px-5 py-14 sm:py-18 text-center">
+          <p className="text-xs uppercase tracking-[0.28em] text-champagne-400 mb-3">We're here to help</p>
+          <h1 className="font-serif text-4xl sm:text-5xl">Let's talk skincare.</h1>
+          <p className="max-w-2xl mx-auto mt-4 text-sm sm:text-base text-ivory-200/75">Questions about a product or an order? Connect with the BOMELI team.</p>
+        </section>
+        <ContactSection />
+      </div>
+    </StorefrontLayout>
+  );
+}
