@@ -24,6 +24,7 @@ export function ShopCatalogue() {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [search, setSearch] = useState("");
+  const [category, setCategory] = useState("All");
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -35,11 +36,15 @@ export function ShopCatalogue() {
       .finally(() => setLoading(false));
   }, []);
 
+  const categories = useMemo(() => ["All", ...Array.from(new Set(products.map((product) => product.productType?.trim()).filter((value): value is string => Boolean(value)))], [products]);
   const filteredProducts = useMemo(() => {
     const term = search.trim().toLowerCase();
-    if (!term) return products;
-    return products.filter((product) => [product.title, product.description, product.productType].some((value) => value?.toLowerCase().includes(term)));
-  }, [products, search]);
+    return products.filter((product) => {
+      const matchesCategory = category === "All" || product.productType === category;
+      const matchesSearch = !term || [product.title, product.description, product.productType].some((value) => value?.toLowerCase().includes(term));
+      return matchesCategory && matchesSearch;
+    });
+  }, [products, search, category]);
 
   return (
     <section className="bg-ivory-100 py-14 sm:py-20">
@@ -54,6 +59,8 @@ export function ShopCatalogue() {
           <Search className="h-4 w-4 flex-shrink-0 text-forest-500" />
           <input value={search} onChange={(event) => setSearch(event.target.value)} placeholder="Search the collection" aria-label="Search products" className="w-full bg-transparent text-sm text-forest-900 outline-none placeholder:text-forest-500/60" />
         </div>
+
+        {!loading && !error && products.length > 0 && <div className="mt-5 flex flex-wrap justify-center gap-2">{categories.map((item) => <button key={item} type="button" onClick={() => setCategory(item)} className={`rounded-full border px-4 py-2 text-[10px] font-semibold uppercase tracking-widest transition ${category === item ? "border-forest-800 bg-forest-800 text-white" : "border-sage-300 bg-white text-forest-700 hover:border-forest-700"}`}>{item === "All" ? "All products" : item}</button>)}</div>}
 
         {loading && <div className="py-20 text-center text-sm text-forest-600">Loading the BOMELI collection…</div>}
         {!loading && error && <div className="mx-auto mt-12 max-w-xl rounded-2xl border border-sage-300 bg-white p-8 text-center"><h2 className="font-serif text-2xl text-forest-900">The collection is taking a moment</h2><p className="mt-2 text-sm text-forest-600">{error}</p><button type="button" onClick={() => window.location.reload()} className="mt-5 rounded-full bg-forest-800 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white">Try again</button></div>}
