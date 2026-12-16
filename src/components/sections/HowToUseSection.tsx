@@ -36,7 +36,7 @@ export function HowToUseSection() {
               </div>
               <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-4">
                 <Image
-                  src={item.step === "1"
+                  src={item.step === "01"
                     ? "/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20REGIMEN%20CAROUSEL%201.png"
                     : `/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20REGIMEN%20CAROUSEL%20${Number(item.step)}%20(2).png`}
                   alt={`BOMELI face wash ritual step ${item.step}`}
