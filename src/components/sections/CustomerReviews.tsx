@@ -85,7 +85,6 @@ export function CustomerReviews() {
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
-        <p className="mt-4 text-center text-[10px] uppercase tracking-[0.18em] text-[#C4D0C2]">A new set of stories every 6 seconds</p>
       </div>
     </section>
   );
