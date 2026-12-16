@@ -78,7 +78,7 @@ export function ShopCatalogue() {
               return (
                 <article key={product.id} className="group overflow-hidden rounded-3xl border border-sage-200 bg-white shadow-sm transition hover:-translate-y-1 hover:shadow-xl">
                   <Link href={`/products/${product.handle}`} className="block">
-                    <div className="relative aspect-[4/4.2] overflow-hidden bg-[#E8EDF4] p-8">
+                    <div className="relative aspect-[4/4.2] overflow-hidden bg-[#F8F5ED] p-8">
                       <Image src={image} alt={product.featuredImage?.altText || product.title} fill unoptimized sizes="(max-width: 768px) 90vw, 30vw" className="object-contain p-5 transition duration-500 group-hover:scale-[1.04]" />
                       {!product.availableForSale && <span className="absolute left-5 top-5 rounded-full bg-forest-900 px-3 py-1 text-[9px] font-semibold uppercase tracking-widest text-white">Sold out</span>}
                     </div>
