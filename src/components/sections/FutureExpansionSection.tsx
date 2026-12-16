@@ -56,7 +56,7 @@ export function FutureExpansionSection() {
 
                 {isAvailable ? (
                   <a
-                    href="#product"
+                    href="#product-details"
                     className="w-full py-2 bg-forest-800 hover:bg-forest-900 text-ivory-100 rounded-lg text-xs font-semibold uppercase tracking-wider text-center flex items-center justify-center gap-1.5 transition"
                   >
                     <span>View Product</span>
