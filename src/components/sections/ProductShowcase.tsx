@@ -116,7 +116,7 @@ export function ProductShowcase() {
           
           {/* Left: Product Real Image Frame */}
           <div className="lg:col-span-6 flex flex-col items-center">
-            <div className="relative w-full max-w-md aspect-[4/5] rounded-2xl bg-white p-4 sm:p-6 flex items-center justify-center border border-sage-200/60 shadow-inner group overflow-hidden">
+            <div className="relative w-full max-w-md aspect-[4/5] rounded-2xl bg-[#F7F6F0] p-4 sm:p-6 flex items-center justify-center border border-sage-200/60 shadow-inner group overflow-hidden">
               <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
                 <span className="bg-forest-800 text-ivory-100 text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full shadow-sm">
                   100% Genuine Formula
@@ -139,7 +139,7 @@ export function ProductShowcase() {
                       fill
                       priority={index === 0}
                       sizes="(max-width: 768px) 90vw, 40vw"
-                      className="object-contain"
+                      className="object-contain mix-blend-multiply"
                     />
                   </div>
                 ))}
