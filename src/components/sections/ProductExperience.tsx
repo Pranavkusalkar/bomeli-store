@@ -96,7 +96,7 @@ export function ProductExperience() {
                 <p className="text-[11px] text-ivory-200/80">pH balanced formula designed for both women & men</p>
               </div>
               <a
-                href="#product"
+                href="#product-details"
                 className="px-4 py-2 bg-champagne-500 hover:bg-champagne-600 text-forest-900 text-xs font-semibold rounded-lg uppercase tracking-wider transition whitespace-nowrap"
               >
                 Order — ₹449
