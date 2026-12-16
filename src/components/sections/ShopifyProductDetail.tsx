@@ -5,7 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import { BOMELI_PRODUCT } from "@/data/products";
-import { ArrowLeft, Check, Loader2, ShoppingBag, ShieldCheck, Truck } from "lucide-react";
+import { ArrowLeft, Check, Loader2, ShoppingBag, ShieldCheck, Truck, Star } from "lucide-react";
 
 type Variant = { id: string; title: string; availableForSale?: boolean; price?: { amount?: string; currencyCode?: string }; compareAtPrice?: { amount?: string; currencyCode?: string } | null };
 type Product = { id: string; handle: string; title: string; description?: string; availableForSale?: boolean; featuredImage?: { url: string; altText?: string } | null; variants?: { nodes: Variant[] } };
@@ -93,6 +93,7 @@ export function ShopifyProductDetail({ handle }: { handle: string }) {
           <div className="flex flex-col justify-center">
             <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-champagne-700">BOMELI skincare</p>
             <h1 className="mt-3 font-serif text-4xl leading-tight text-forest-900 sm:text-5xl">{product.title}</h1>
+            {isCurrentFlagship && <a href="/reviews" className="mb-3 inline-flex items-center gap-2 text-xs text-forest-700 transition hover:text-champagne-700"><span className="flex gap-0.5 text-champagne-600">{Array.from({ length: 5 }).map((_, index) => <Star key={index} className="h-3.5 w-3.5 fill-current" />)}</span><strong className="text-forest-900">4.9/5</strong><span>Customer rating · Read reviews</span></a>}
             <div className="mt-5 flex flex-wrap items-baseline gap-3 border-b border-sage-200 pb-5"><span className="font-serif text-3xl font-semibold text-forest-900">{money(price)}</span>{compareAt && Number(compareAt) > Number(price) && <span className="text-sm text-forest-500 line-through">{money(compareAt)}</span>}<span className="text-xs text-forest-600">Price shown by Shopify</span></div>
             {product.variants?.nodes && product.variants.nodes.length > 1 && <label className="mt-6 block text-xs font-semibold uppercase tracking-wider text-forest-800">Choose an option<select value={variantId} onChange={(event) => setVariantId(event.target.value)} className="mt-2 block w-full rounded-xl border border-sage-300 bg-white px-4 py-3 text-sm font-normal text-forest-900">{product.variants.nodes.map((variant) => <option key={variant.id} value={variant.id}>{variant.title} {variant.availableForSale ? "" : "— Sold out"}</option>)}</select></label>}
             <p className="mt-6 whitespace-pre-line text-sm leading-7 text-forest-700">{product.description || "Discover the BOMELI approach to everyday skincare."}</p>
