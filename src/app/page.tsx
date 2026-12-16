@@ -10,6 +10,7 @@ import { PendulumHero } from "@/components/pendulum/PendulumHero";
 import { ProductShowcase } from "@/components/sections/ProductShowcase";
 import { IngredientsSection } from "@/components/sections/IngredientsSection";
 import { BrandPhilosophy } from "@/components/sections/BrandPhilosophy";
+import { CustomerReviews } from "@/components/sections/CustomerReviews";
 import { HowToUseSection } from "@/components/sections/HowToUseSection";
 import { FutureExpansionSection } from "@/components/sections/FutureExpansionSection";
 import { NewsletterSection } from "@/components/sections/NewsletterSection";
@@ -94,6 +95,9 @@ export default function HomePage() {
 
         {/* Section F: BOMELI Brand Philosophy & Values */}
         <BrandPhilosophy />
+
+        {/* Customer Reviews — rotating design preview with clearly labelled sample content */}
+        <CustomerReviews />
 
         {/* Section G: Expanding Range (Future-Ready Scalable Architecture) */}
         <FutureExpansionSection />
