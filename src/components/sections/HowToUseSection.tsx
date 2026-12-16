@@ -22,7 +22,7 @@ export function HowToUseSection() {
         </div>
 
         {/* 3 Step Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 sm:gap-6">
           {BOMELI_PRODUCT.howToUse.map((item) => (
             <div
               key={item.step}
@@ -34,8 +34,16 @@ export function HowToUseSection() {
                 </span>
                 <Sparkles className="w-4 h-4 text-forest-400" />
               </div>
-              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-4">
-                <Image src={`/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20REGIMEN%20CAROUSEL%20${Number(item.step)}.png`} alt={`BOMELI face wash ritual step ${item.step}`} fill className="object-cover" />
+              <div className="relative w-full aspect-[2.44/1] rounded-2xl overflow-hidden mb-4">
+                <Image
+                  src={item.step === "01"
+                    ? "/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20REGIMEN%20CAROUSEL%201.png"
+                    : `/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20REGIMEN%20CAROUSEL%20${Number(item.step)}%20(2).png`}
+                  alt={`BOMELI face wash ritual step ${item.step}`}
+                  fill
+                  sizes="(max-width: 768px) 90vw, 33vw"
+                  className="object-cover"
+                />
               </div>
               <h3 className="font-serif text-xl font-bold text-ivory-100">
                 {item.title}

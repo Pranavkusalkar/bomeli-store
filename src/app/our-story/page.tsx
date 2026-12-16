@@ -172,6 +172,19 @@ export default function OurStoryPage() {
           </div>
         </section>
 
+        <section aria-label="BOMELI botanical skincare inspiration" className="bg-ivory-100 px-5 pb-12 sm:px-8 sm:pb-16">
+          <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-sage-200 shadow-sm">
+            <Image
+              src="/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20FULL%20IMAGE%202.png"
+              alt="BOMELI Glass Skin Foaming Face Wash presented with aloe vera, grapefruit and fresh botanical ingredients"
+              width={1464}
+              height={600}
+              sizes="(max-width: 1280px) 100vw, 1280px"
+              className="h-auto w-full"
+            />
+          </div>
+        </section>
+
         <section
           aria-labelledby="inspirations-title"
           className="bg-sage-100/55 px-5 py-16 sm:px-8 sm:py-20"

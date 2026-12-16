@@ -79,18 +79,23 @@ export const BOMELI_PRODUCT: Product = {
   howToUse: [
     {
       step: "01",
-      title: "Dispense Gentle Foam",
-      detail: "Pump 1 to 2 clouds of rich micro-foam onto damp palms using the precision ergonomic dispenser.",
+      title: "Wet Your Face",
+      detail: "Dampen your face with clean water and dispense the foam into your palms.",
     },
     {
       step: "02",
-      title: "Massage In Circles",
-      detail: "Gently massage across damp face and neck in circular motions for 30 to 45 seconds, avoiding direct eye contact.",
+      title: "Apply & Lather",
+      detail: "Work the foam gently between your palms and spread it across your face.",
     },
     {
       step: "03",
-      title: "Rinse With Lukewarm Water",
-      detail: "Thoroughly rinse with clean lukewarm water and pat dry with a soft clean towel. Follow with your preferred serum or moisturiser.",
+      title: "Massage Gently",
+      detail: "Massage over your face using gentle circular motions, avoiding the eye area.",
+    },
+    {
+      step: "04",
+      title: "Rinse & Pat Dry",
+      detail: "Rinse thoroughly with water and pat your skin dry with a clean, soft towel.",
     },
   ],
 };
