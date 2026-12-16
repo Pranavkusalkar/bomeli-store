@@ -34,9 +34,9 @@ export function CustomerReviews() {
   const next = () => setPage((current) => (current + 1) % pageCount);
 
   return (
-    <section id="reviews" className="relative overflow-hidden bg-[#173A2B] px-5 py-20 sm:px-8 lg:py-28">
+    <section id="reviews" className="relative overflow-hidden bg-[#173A2B] px-5 py-16 sm:px-8 sm:py-18 lg:py-20">
       <div className="mx-auto max-w-7xl">
-        <div className="mx-auto mb-10 max-w-2xl text-center">
+        <div className="mx-auto mb-8 max-w-2xl text-center">
           <p className="mb-4 text-[10px] font-semibold uppercase tracking-[0.32em] text-[#D7C49A]">The BOMELI experience</p>
           <h2 className="font-serif text-4xl leading-tight text-[#F7F3E8] sm:text-5xl" style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>
             A little love for your daily ritual.
@@ -46,7 +46,7 @@ export function CustomerReviews() {
           </p>
         </div>
 
-        <div className="mb-7 flex flex-col items-center justify-center gap-2 rounded-xl border border-[#D7C49A]/35 bg-[#244A38] px-4 py-3 text-center">
+        <div className="mb-5 flex flex-col items-center justify-center gap-2 rounded-xl border border-[#D7C49A]/35 bg-[#244A38] px-4 py-3 text-center">
           <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E3CF9F]">Website design preview</span>
           <p className="text-xs leading-5 text-[#E3E9DF]">These are fictional sample reviews and placeholder names/cities to demonstrate the layout. Replace them with genuine customer feedback before publishing.</p>
         </div>
@@ -72,7 +72,7 @@ export function CustomerReviews() {
           ))}
         </div>
 
-        <div className="mt-9 flex items-center justify-center gap-5">
+        <div className="mt-7 flex items-center justify-center gap-5">
           <button type="button" onClick={previous} aria-label="Previous reviews" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D7C49A]/70 text-[#F5EBD3] transition hover:bg-[#D7C49A] hover:text-[#173A2B]">
             <ChevronLeft className="h-4 w-4" />
           </button>
@@ -81,7 +81,7 @@ export function CustomerReviews() {
               <button key={index} type="button" onClick={() => setPage(index)} aria-label={`Show review group ${index + 1}`} aria-current={page === index ? "true" : undefined} className={`h-1.5 rounded-full transition-all ${page === index ? "w-7 bg-[#D7C49A]" : "w-1.5 bg-[#789080]"}`} />
             ))}
           </div>
-          <button type="button" onClick={next} aria-label="Next reviews" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#B8B5A8] text-[#294333] transition hover:bg-[#10291B] hover:text-white">
+          <button type="button" onClick={next} aria-label="Next reviews" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D7C49A]/70 text-[#F5EBD3] transition hover:bg-[#D7C49A] hover:text-[#173A2B]">
             <ChevronRight className="h-4 w-4" />
           </button>
         </div>
