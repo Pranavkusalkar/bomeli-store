@@ -19,53 +19,72 @@ export function CustomerReviews() {
   const [activeIndex, setActiveIndex] = useState(0);
 
   useEffect(() => {
-    const timer = window.setInterval(() => setActiveIndex((current) => (current + 1) % reviews.length), 6000);
+    const timer = window.setInterval(() => {
+      setActiveIndex((current) => (current + 1) % reviews.length);
+    }, 6000);
     return () => window.clearInterval(timer);
   }, []);
 
   const visibleReviews = [0, 1, 2].map((offset) => reviews[(activeIndex + offset) % reviews.length]);
-  const go = (direction: number) => setActiveIndex((current) => (current + direction + reviews.length) % reviews.length);
+  const go = (direction: number) => {
+    setActiveIndex((current) => (current + direction + reviews.length) % reviews.length);
+  };
 
   return (
-    <section id="reviews" className="relative overflow-hidden bg-[#14233D] px-5 py-16 sm:px-8 sm:py-20">
-      <div className="pointer-events-none absolute -right-32 -top-40 h-[28rem] w-[28rem] rounded-full bg-[#53647D]/30 blur-3xl" />
-      <div className="relative mx-auto max-w-6xl">
+    <section id="reviews" className="relative overflow-hidden bg-[#173A2B] px-5 py-12 sm:px-8 sm:py-14">
+      <div className="mx-auto max-w-6xl">
         <div className="text-center">
-          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.32em] text-[#C6AE83]">The BOMELI community</p>
-          <h2 className="font-serif text-4xl leading-tight text-white sm:text-5xl" style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>A little love for your daily ritual.</h2>
-          <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-[#D5DFEA] sm:text-base">Thoughtful skincare moments, shared by our growing community.</p>
+          <p className="mb-3 text-[10px] font-semibold uppercase tracking-[0.32em] text-[#D7C49A]">
+            The BOMELI community
+          </p>
+          <h2 className="font-serif text-4xl leading-tight text-[#F7F3E8] sm:text-5xl" style={{ fontFamily: "var(--font-playfair), Georgia, serif" }}>
+            A little love for your daily ritual.
+          </h2>
+          <p className="mx-auto mt-3 max-w-xl text-sm leading-7 text-[#D2DCCF] sm:text-base">
+            Thoughtful skincare moments, shared by our growing community.
+          </p>
         </div>
 
-        <div className="mx-auto mt-8 flex max-w-xl flex-wrap items-center justify-center gap-3">
-          <div className="flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-5 py-3">
-            <Users className="h-4 w-4 text-[#D8C7A6]" />
-            <span className="text-sm font-semibold text-white">1,500+ community</span>
+        <div className="mx-auto mt-7 flex max-w-xl flex-wrap items-center justify-center gap-3">
+          <div className="flex items-center gap-2 rounded-full border border-[#D7C49A]/35 bg-[#244A38] px-5 py-3">
+            <Users className="h-4 w-4 text-[#D7C49A]" />
+            <span className="text-sm font-semibold text-[#F7F3E8]">1,500+ community</span>
           </div>
-          <div className="flex items-center gap-2 rounded-full border border-white/15 bg-white/10 px-5 py-3">
-            <span className="flex gap-0.5 text-[#D8C7A6]" aria-label="Five stars">{Array.from({ length: 5 }).map((_, index) => <Star key={index} className="h-3.5 w-3.5 fill-current" />)}</span>
-            <span className="text-sm font-semibold text-white">4.9/5 customer rating</span>
+          <div className="flex items-center gap-2 rounded-full border border-[#D7C49A]/35 bg-[#244A38] px-5 py-3">
+            <span className="flex gap-0.5 text-[#D7C49A]" aria-label="Five stars">
+              {Array.from({ length: 5 }).map((_, index) => <Star key={index} className="h-3.5 w-3.5 fill-current" />)}
+            </span>
+            <span className="text-sm font-semibold text-[#F7F3E8]">4.9/5 customer rating</span>
           </div>
         </div>
 
-        <div className="mt-6 grid gap-4 md:grid-cols-3">
+        <div className="mt-5 grid gap-4 md:grid-cols-3">
           {visibleReviews.map((review) => (
-            <article key={review.name} className="flex min-h-[220px] flex-col rounded-2xl border border-white/70 bg-[#F5F7FA] p-6 text-left shadow-[0_14px_40px_rgba(3,12,28,0.16)]">
-              <div className="mb-5 flex gap-1 text-[#A8874D]" aria-label="Illustrative five-star styling">{Array.from({ length: 5 }).map((_, index) => <Star key={index} className="h-3.5 w-3.5 fill-current" />)}</div>
-              <p className="flex-1 font-serif text-[17px] leading-7 text-[#14233D]">“{review.text}”</p>
-              <div className="mt-6 border-t border-[#D5DFEA] pt-4">
-                <p className="text-sm font-semibold text-[#14233D]">{review.name}</p>
-                <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-[#687B95]">{review.city}</p>
+            <article key={review.name} className="flex min-h-[220px] flex-col rounded-2xl border border-[#D7C49A]/25 bg-[#F7F3E8] p-6 text-left shadow-[0_12px_35px_rgba(0,0,0,0.10)]">
+              <div className="mb-5 flex gap-1 text-[#A8874D]" aria-label="Illustrative five-star styling">
+                {Array.from({ length: 5 }).map((_, index) => <Star key={index} className="h-3.5 w-3.5 fill-current" />)}
+              </div>
+              <p className="flex-1 font-serif text-[17px] leading-7 text-[#26392E]">“{review.text}”</p>
+              <div className="mt-6 border-t border-[#D9D2C3] pt-4">
+                <p className="text-sm font-semibold text-[#26392E]">{review.name}</p>
+                <p className="mt-0.5 text-[10px] uppercase tracking-[0.16em] text-[#7C8278]">{review.city}</p>
               </div>
             </article>
           ))}
         </div>
 
-        <div className="mt-8 flex items-center justify-center gap-5">
-          <button type="button" onClick={() => go(-1)} aria-label="Previous reviews" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/35 text-white transition hover:bg-white hover:text-[#14233D]"><ChevronLeft className="h-4 w-4" /></button>
+        <div className="mt-7 flex items-center justify-center gap-5">
+          <button type="button" onClick={() => go(-1)} aria-label="Previous reviews" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D7C49A]/50 text-[#F7F3E8] transition hover:bg-[#D7C49A] hover:text-[#173A2B]">
+            <ChevronLeft className="h-4 w-4" />
+          </button>
           <div className="flex items-center gap-2" aria-label={`Review set ${activeIndex + 1} of ${reviews.length}`}>
-            {reviews.map((review, index) => <button key={review.name} type="button" onClick={() => setActiveIndex(index)} aria-label={`Show review set starting at ${index + 1}`} className={`h-1.5 rounded-full transition-all ${activeIndex === index ? "w-6 bg-[#D8C7A6]" : "w-1.5 bg-white/35 hover:bg-white/65"}`} />)}
+            {reviews.map((review, index) => (
+              <button key={review.name} type="button" onClick={() => setActiveIndex(index)} aria-label={`Show review set starting at ${index + 1}`} className={`h-1.5 rounded-full transition-all ${activeIndex === index ? "w-6 bg-[#D7C49A]" : "w-1.5 bg-[#D7C49A]/40 hover:bg-[#D7C49A]/75"}`} />
+            ))}
           </div>
-          <button type="button" onClick={() => go(1)} aria-label="Next reviews" className="flex h-10 w-10 items-center justify-center rounded-full border border-white/35 text-white transition hover:bg-white hover:text-[#14233D]"><ChevronRight className="h-4 w-4" /></button>
+          <button type="button" onClick={() => go(1)} aria-label="Next reviews" className="flex h-10 w-10 items-center justify-center rounded-full border border-[#D7C49A]/50 text-[#F7F3E8] transition hover:bg-[#D7C49A] hover:text-[#173A2B]">
+            <ChevronRight className="h-4 w-4" />
+          </button>
         </div>
       </div>
     </section>
