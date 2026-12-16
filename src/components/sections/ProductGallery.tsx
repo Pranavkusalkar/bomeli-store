@@ -84,7 +84,7 @@ export function ProductGallery() {
               </p>
             </div>
             <a
-              href="#product"
+              href="/shop#product-details"
               className="text-xs uppercase tracking-wider font-semibold text-forest-800 hover:text-champagne-700 flex items-center gap-1"
             >
               Discover the Face Wash <ArrowUpRight className="w-3.5 h-3.5" />
