@@ -58,10 +58,6 @@ export function CustomerReviews() {
           </div>
         </div>
 
-        <p className="mt-6 text-center text-[10px] uppercase tracking-[0.16em] text-[#D7C49A]/80">
-          Illustrative testimonial concepts
-        </p>
-
         <div className="mt-5 grid gap-4 md:grid-cols-3">
           {visibleReviews.map((review) => (
             <article key={review.name} className="flex min-h-[220px] flex-col rounded-2xl border border-[#D7C49A]/25 bg-[#F7F3E8] p-6 text-left shadow-[0_12px_35px_rgba(0,0,0,0.10)]">
