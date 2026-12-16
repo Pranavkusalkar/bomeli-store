@@ -37,13 +37,18 @@ export function ProductShowcase() {
   }, []);
 
   const productImages = [
-    { src: "/brand/bomeli-real-bottle-clean.png", alt: "BOMELI Glass Skin Foaming Face Wash bottle, front view" },
-    { src: "/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20FULL%20IMAGE%202.png", alt: "BOMELI face wash with aloe vera, grapefruit and botanical ingredients" },
-    { src: "/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20FULL%20IMAGE%203.png", alt: "A closer look at the botanical ingredients in BOMELI face wash" },
-    { src: "/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20REGIMEN%20CAROUSEL%201.png", alt: "Step one: wet your face and prepare for cleansing" },
-    { src: "/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20REGIMEN%20CAROUSEL%202%20(2).png", alt: "Step two: apply the foaming cleanser and lather gently" },
-    { src: "/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20REGIMEN%20CAROUSEL%203%20(2).png", alt: "Step three: massage the foam gently over your face" },
-    { src: "/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20REGIMEN%20CAROUSEL%204%20(2).png", alt: "Step four: rinse thoroughly and pat your skin dry" },
+    {
+      src: "/brand/website/website/bomeli%20face%20wash%20infographics%201.png",
+      alt: "BOMELI Glass Skin Foaming Face Wash — clear front-facing product bottle",
+    },
+    {
+      src: "/brand/website/website/bomeli%20face%20wash%20infographics%203.png",
+      alt: "BOMELI Glass Skin Foaming Face Wash featuring its six botanical and skincare ingredients",
+    },
+    {
+      src: "/brand/website/website/bomeli%20face%20wash%20infographics%205.png",
+      alt: "How to use BOMELI Glass Skin Foaming Face Wash in four simple cleansing steps",
+    },
   ];
 
   useEffect(() => {
