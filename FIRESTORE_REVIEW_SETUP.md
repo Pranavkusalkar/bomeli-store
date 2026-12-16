@@ -4,14 +4,14 @@ The Reviews page keeps its current featured-review carousel and adds a customer 
 
 ## Vercel environment variables
 
-Add these variables to the BOMELI Vercel project for the environments where the review form should work:
+These variables have now been added to the BOMELI Vercel project for Production, Preview and Development, using the existing Firebase project `bomeli-bc555`:
 
 - `FIREBASE_PROJECT_ID`: the Firebase project ID.
 - `FIREBASE_WEB_API_KEY`: the Firebase project's Web API key (Firebase Console → Project settings → General → Your apps).
 
 The Web API key identifies the Firebase project; it is not an admin credential. Do not put a service-account private key or other admin credential in a `NEXT_PUBLIC_*` variable.
 
-Redeploy after adding or changing environment variables.
+A fresh preview redeployment has been triggered after adding the variables.
 
 ## Deploy Firestore security rules
 
