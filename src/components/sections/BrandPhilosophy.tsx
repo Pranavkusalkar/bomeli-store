@@ -4,10 +4,10 @@ import { Sparkles, HeartHandshake, Compass } from "lucide-react";
 
 export function BrandPhilosophy() {
   return (
-    <section id="brand-philosophy" className="py-24 bg-ivory-100 relative">
+    <section id="brand-philosophy" className="py-16 sm:py-20 bg-ivory-100 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="max-w-3xl mx-auto text-center space-y-4 mb-16">
+        <div className="max-w-3xl mx-auto text-center space-y-4 mb-10 sm:mb-12">
           <span className="text-xs uppercase tracking-widest text-champagne-700 font-semibold px-3 py-1 bg-sage-200/50 rounded-full inline-block">
             Our Story & Values
           </span>
@@ -21,9 +21,9 @@ export function BrandPhilosophy() {
         </div>
 
         {/* 3 Pillar Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
           
-          <div className="bg-white p-8 rounded-3xl border border-sage-200 shadow-sm space-y-4 text-center flex flex-col items-center">
+          <div className="bg-white p-6 sm:p-7 rounded-3xl border border-sage-200 shadow-sm space-y-4 text-center flex flex-col items-center">
             <div className="w-12 h-12 rounded-full bg-sage-100 flex items-center justify-center text-forest-800">
               <Sparkles className="w-6 h-6 text-champagne-600" />
             </div>
