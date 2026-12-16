@@ -24,8 +24,8 @@ export function Navbar() {
     <>
       <header className="sticky top-0 z-40 bg-ivory-100/90 backdrop-blur-md border-b border-champagne-500/20 transition-all duration-300">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="flex items-center justify-between h-20">
-            <nav aria-label="Main navigation" className="hidden md:flex items-center space-x-8">
+          <div className="grid h-20 grid-cols-[1fr_auto_1fr] items-center">
+            <nav aria-label="Main navigation" className="hidden md:flex items-center justify-self-start space-x-8">
               {navLinks.slice(0, 2).map((link) => (
                 <Link key={link.label} href={link.href} className="text-xs uppercase tracking-widest text-forest-800 hover:text-champagne-700 font-medium transition duration-200">
                   {link.label}
@@ -33,7 +33,7 @@ export function Navbar() {
               ))}
             </nav>
 
-            <div className="flex-shrink-0 flex items-center justify-center">
+            <div className="col-start-2 row-start-1 flex items-center justify-center">
               <Link href="/" aria-label="BOMELI home" className="inline-block relative py-2 group">
                 <div className="relative w-44 sm:w-56 h-12 flex items-center justify-center">
                   <Image src="/brand/bomeli-logo-transparent.png" alt="BOMELI SKIN & HAIR CARE" fill priority className="object-contain transition-transform duration-300 group-hover:scale-[1.02]" />
@@ -41,7 +41,7 @@ export function Navbar() {
               </Link>
             </div>
 
-            <div className="hidden md:flex items-center space-x-7">
+            <div className="hidden md:flex items-center justify-self-end space-x-7">
               {navLinks.slice(2).map((link) => (
                 <Link key={link.label} href={link.href} className="text-xs uppercase tracking-widest text-forest-800 hover:text-champagne-700 font-medium transition duration-200">
                   {link.label}
@@ -57,7 +57,7 @@ export function Navbar() {
               </button>
             </div>
 
-            <div className="flex items-center space-x-3 md:hidden">
+            <div className="col-start-3 row-start-1 flex items-center justify-self-end space-x-3 md:hidden">
               <button onClick={() => setSearchOpen(!searchOpen)} className="text-forest-800 p-2" aria-label="Search"><Search className="w-4 h-4" /></button>
               <button onClick={openCart} className="relative p-2 text-forest-800" aria-label={`Open shopping bag, ${totalItems} items`}>
                 <ShoppingBag className="w-5 h-5" />
