@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useCart } from "@/context/CartContext";
 import { BOMELI_PRODUCT } from "@/data/products";
+import { CustomerReviews } from "@/components/sections/CustomerReviews";
 import { ArrowLeft, Check, Loader2, ShoppingBag, ShieldCheck, Truck, Star } from "lucide-react";
 
 type Variant = { id: string; title: string; availableForSale?: boolean; price?: { amount?: string; currencyCode?: string }; compareAtPrice?: { amount?: string; currencyCode?: string } | null };
@@ -85,6 +86,7 @@ export function ShopifyProductDetail({ handle }: { handle: string }) {
   if (error || !product) return <div className="bg-ivory-100 px-4 py-24 text-center"><h1 className="font-serif text-3xl text-forest-900">Product unavailable</h1><p className="mt-3 text-sm text-forest-600">{error || "This product is not available."}</p><Link href="/shop" className="mt-6 inline-flex rounded-full bg-forest-800 px-6 py-3 text-xs font-semibold uppercase tracking-wider text-white">Back to shop</Link></div>;
 
   return (
+    <>
     <section className="bg-ivory-100 py-10 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Link href="/shop" className="mb-7 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-forest-700 transition hover:text-champagne-700"><ArrowLeft className="h-4 w-4" /> Back to shop</Link>
@@ -110,5 +112,7 @@ export function ShopifyProductDetail({ handle }: { handle: string }) {
         </div>
       </div>
     </section>
+    <CustomerReviews />
+    </>
   );
 }
