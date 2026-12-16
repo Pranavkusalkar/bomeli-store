@@ -13,8 +13,6 @@ import { BrandPhilosophy } from "@/components/sections/BrandPhilosophy";
 import { CustomerReviews } from "@/components/sections/CustomerReviews";
 import { HowToUseSection } from "@/components/sections/HowToUseSection";
 import { FutureExpansionSection } from "@/components/sections/FutureExpansionSection";
-import { NewsletterSection } from "@/components/sections/NewsletterSection";
-import { ContactSection } from "@/components/sections/ContactSection";
 import { WhatsAppFAB } from "@/components/ui/WhatsAppFAB";
 import { ArrowDown, Sparkles } from "lucide-react";
 
@@ -101,12 +99,6 @@ export default function HomePage() {
 
         {/* Section G: Expanding Range (Future-Ready Scalable Architecture) */}
         <FutureExpansionSection />
-
-        {/* Section H: Newsletter / Private Community Circle */}
-        <NewsletterSection />
-
-        {/* Section I: Official Concierge, Support & WhatsApp */}
-        <ContactSection />
 
         {/* Footer */}
         <Footer />
