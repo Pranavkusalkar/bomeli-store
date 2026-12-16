@@ -1,7 +1,6 @@
 "use client";
 
 import React from "react";
-import { StorefrontLayout } from "@/components/layout/StorefrontLayout";
 import { PendulumHero } from "@/components/pendulum/PendulumHero";
 import { ProductShowcase } from "@/components/sections/ProductShowcase";
 import { IngredientsSection } from "@/components/sections/IngredientsSection";
@@ -19,7 +18,7 @@ export default function HomePage() {
   ];
 
   return (
-    <StorefrontLayout>
+    <>
       <div id="hero" className="relative">
         <PendulumHero
           questions={heroQuestions}
@@ -50,6 +49,6 @@ export default function HomePage() {
       {/* Existing testimonial and rating experience intentionally retained. */}
       <CustomerReviews />
       <FutureExpansionSection />
-    </StorefrontLayout>
+    </>
   );
 }
