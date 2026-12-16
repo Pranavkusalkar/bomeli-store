@@ -88,7 +88,7 @@ export function ProductShowcase() {
         </div>
 
         {/* Product Card / Showcase Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center bg-white rounded-3xl p-5 sm:p-8 lg:p-10 shadow-xl border border-sage-200/70">
+        <div id="product-details" className="scroll-mt-24 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center bg-white rounded-3xl p-5 sm:p-8 lg:p-10 shadow-xl border border-sage-200/70">
           
           {/* Left: Product Real Image Frame */}
           <div className="lg:col-span-6 flex flex-col items-center">
