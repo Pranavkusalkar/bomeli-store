@@ -18,9 +18,9 @@ import { Sparkles } from "lucide-react";
 
 export default function HomePage() {
   const heroQuestions = [
-    { text: "Ready for a Fresh Start?", link: "#product" },
-    { text: "Discover Your Daily Ritual.", link: "#product" },
-    { text: "A Better Cleansing Experience.", link: "#product" },
+    { text: "Ready for a Fresh Start?", link: "#product-details" },
+    { text: "Discover Your Daily Ritual.", link: "#product-details" },
+    { text: "A Better Cleansing Experience.", link: "#product-details" },
   ];
 
   return (
@@ -35,7 +35,7 @@ export default function HomePage() {
           <PendulumHero
             questions={heroQuestions}
             answer="WE GOT YOU."
-            answerLink="#product"
+            answerLink="#product-details"
             speed={1.0}
             tileScale={1.0}
             letters="B"
@@ -59,7 +59,7 @@ export default function HomePage() {
               
               <div className="flex items-center gap-4">
                 <a
-                  href="#product"
+                  href="#product-details"
                   className="px-8 py-3.5 rounded-full bg-champagne-500 hover:bg-champagne-400 text-forest-900 font-bold text-xs uppercase tracking-widest transition duration-300 shadow-xl flex items-center gap-2"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
