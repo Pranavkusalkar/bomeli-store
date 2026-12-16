@@ -36,7 +36,7 @@ export function PendulumHero({ font, tracking, className, children, ...options }
     engine.current?.update(options);
   }, [key]);
 
-  const questions = first.questions || [{ text: "READY FOR A FRESH START?", link: "#product" }];
+  const questions = first.questions || [{ text: "READY FOR A FRESH START?", link: "#product-details" }];
   const answer = first.answer || "WE GOT YOU.";
 
   return (
@@ -66,7 +66,7 @@ export function PendulumHero({ font, tracking, className, children, ...options }
         </p>
       </div>
 
-      <a className="pd-hit" href={first.answerLink || "#product"} aria-label={answer} />
+      <a className="pd-hit" href={first.answerLink || "#product-details"} aria-label={answer} />
       <div className="pd-shadow" aria-hidden="true" />
       
       {/* The authentic cord & knot */}
