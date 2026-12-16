@@ -65,7 +65,7 @@ export function ProductShowcase() {
   };
 
   return (
-    <section id="product" className="py-24 bg-ivory-100 relative overflow-hidden">
+    <section id="product" className="py-16 sm:py-20 bg-ivory-100 relative overflow-hidden">
       {/* Decorative background foliage accents */}
       <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-sage-200/40 blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 rounded-full bg-champagne-400/20 blur-3xl pointer-events-none" />
@@ -73,7 +73,7 @@ export function ProductShowcase() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Section Header */}
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-forest-900 tracking-tight">
             Meet BOMELI Glass Skin Foaming Face Wash
           </h2>
@@ -83,12 +83,12 @@ export function ProductShowcase() {
           </p>
         </div>
 
-        <div className="mb-12 max-w-5xl mx-auto">
+        <div className="mb-8 sm:mb-10 max-w-5xl mx-auto">
           <Image src="/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20FULL%20IMAGE%201.png" alt="BOMELI Glass Skin Foaming Face Wash premium product creative" width={1800} height={1200} priority className="w-full h-auto rounded-2xl shadow-lg" />
         </div>
 
         {/* Product Card / Showcase Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center bg-white rounded-3xl p-6 sm:p-10 lg:p-12 shadow-xl border border-sage-200/70">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center bg-white rounded-3xl p-5 sm:p-8 lg:p-10 shadow-xl border border-sage-200/70">
           
           {/* Left: Product Real Image Frame */}
           <div className="lg:col-span-6 flex flex-col items-center">
