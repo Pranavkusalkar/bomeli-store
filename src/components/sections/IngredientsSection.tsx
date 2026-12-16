@@ -5,14 +5,14 @@ import { Sparkles } from "lucide-react";
 
 export function IngredientsSection() {
   return (
-    <section id="ingredients" className="py-24 bg-forest-900 text-ivory-100 relative overflow-hidden">
+    <section id="ingredients" className="py-16 sm:py-20 bg-forest-900 text-ivory-100 relative overflow-hidden">
       {/* Background radial glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-forest-800/40 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           <span className="text-xs uppercase tracking-widest text-champagne-400 font-semibold px-3 py-1 bg-forest-800 rounded-full inline-block mb-3 border border-forest-700">
             Official Formulation
           </span>
@@ -26,7 +26,7 @@ export function IngredientsSection() {
         </div>
 
         {/* Ingredients Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {BOMELI_PRODUCT.ingredients.map((ing, idx) => (
             <div
               key={ing.name}
@@ -58,7 +58,7 @@ export function IngredientsSection() {
           ))}
         </div>
 
-        <div className="mt-12 max-w-4xl mx-auto">
+        <div className="mt-8 sm:mt-10 max-w-4xl mx-auto">
           <Image src="/brand/website/website/bomeli%20face%20wash%20infographics%203.png" alt="BOMELI face wash ingredient infographic" width={1600} height={1200} className="w-full h-auto rounded-2xl" />
         </div>
 
