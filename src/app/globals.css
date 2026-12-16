@@ -4,51 +4,46 @@
 
 @layer base {
   :root {
-    --bg-ivory: #F7F6F1;
-    --forest-green: #10291B;
-    --botanical-green: #24442E;
-    --champagne-gold: #D7C49A;
-    --soft-sage: #DCE5D3;
+    --brand-navy: #14233D;
+    --brand-navy-soft: #243B5E;
+    --brand-ice: #E8EDF4;
+    --brand-white: #FFFFFF;
+    --brand-slate: #53647D;
+    --brand-champagne: #C6AE83;
   }
-  
+
   html {
     scroll-behavior: smooth;
     overflow-x: clip;
   }
 
   body {
-    background-color: #F7F6F1;
-    color: #10291B;
+    background-color: var(--brand-ice);
+    color: var(--brand-navy);
     font-family: var(--font-sans, system-ui, sans-serif);
     -webkit-font-smoothing: antialiased;
     margin: 0;
   }
+
+  ::selection {
+    background: var(--brand-navy);
+    color: var(--brand-white);
+  }
 }
 
-/* Custom Scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-::-webkit-scrollbar-track {
-  background: #F7F6F1;
-}
-::-webkit-scrollbar-thumb {
-  background: #D7C49A;
-  border-radius: 4px;
-}
-::-webkit-scrollbar-thumb:hover {
-  background: #24442E;
-}
+::-webkit-scrollbar { width: 8px; }
+::-webkit-scrollbar-track { background: var(--brand-ice); }
+::-webkit-scrollbar-thumb { background: #B8C5D7; border-radius: 4px; }
+::-webkit-scrollbar-thumb:hover { background: var(--brand-navy-soft); }
 
-/* Glassmorphism helpers */
 .glass-panel {
-  background: rgba(247, 246, 241, 0.85);
+  background: rgba(255, 255, 255, 0.86);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
 
 .dark-glass-panel {
-  background: rgba(16, 41, 27, 0.85);
+  background: rgba(20, 35, 61, 0.88);
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
