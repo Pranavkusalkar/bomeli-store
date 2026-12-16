@@ -56,5 +56,5 @@ export default function HomePage() {
       <CustomerReviews />
       <FutureExpansionSection />
     </>
-
+  );
 }
