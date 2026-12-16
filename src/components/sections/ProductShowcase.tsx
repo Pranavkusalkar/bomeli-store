@@ -39,15 +39,35 @@ export function ProductShowcase() {
   const productImages = [
     {
       src: "/brand/website/website/bomeli%20face%20wash%20infographics%201.png",
-      alt: "BOMELI Glass Skin Foaming Face Wash — clear front-facing product bottle",
+      alt: "BOMELI Glass Skin Foaming Face Wash bottle, front-facing product photograph",
+    },
+    {
+      src: "/brand/website/website/bomeli%20face%20wash%20infographics%202.png",
+      alt: "BOMELI Glass Skin Foaming Face Wash lifestyle image with foaming cleanser",
     },
     {
       src: "/brand/website/website/bomeli%20face%20wash%20infographics%203.png",
-      alt: "BOMELI Glass Skin Foaming Face Wash featuring its six botanical and skincare ingredients",
+      alt: "BOMELI face wash six key ingredients: aloe vera, grapefruit, green tea, cucumber, kojic acid and niacinamide",
+    },
+    {
+      src: "/brand/website/website/bomeli%20face%20wash%20infographics%204.png",
+      alt: "BOMELI Glass Skin Foaming Face Wash product benefits infographic",
     },
     {
       src: "/brand/website/website/bomeli%20face%20wash%20infographics%205.png",
-      alt: "How to use BOMELI Glass Skin Foaming Face Wash in four simple cleansing steps",
+      alt: "How to use BOMELI Glass Skin Foaming Face Wash: wet, lather, massage and rinse",
+    },
+    {
+      src: "/brand/website/website/bomeli%20face%20wash%20infographics%206.png",
+      alt: "BOMELI face wash skin comparison infographic",
+    },
+    {
+      src: "/brand/website/website/bomeli%20face%20wash%20infographics%207.png",
+      alt: "BOMELI face wash formulation and care information infographic",
+    },
+    {
+      src: "/brand/website/website/bomeli%20face%20wash%20infographics%208.png",
+      alt: "BOMELI Glass Skin Foaming Face Wash skin suitability infographic",
     },
   ];
 
