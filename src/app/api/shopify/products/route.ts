@@ -5,43 +5,29 @@ export const dynamic = "force-dynamic";
 
 const PRODUCTS_QUERY = `
   query BomeliProducts {
-    products(first: 20, sortKey: TITLE) {
+    products(first: 50, sortKey: TITLE) {
       nodes {
         id
         handle
         title
         description
+        productType
+        tags
         availableForSale
-        featuredImage {
-          url
-          altText
-        }
+        featuredImage { url altText }
         priceRange {
-          minVariantPrice {
-            amount
-            currencyCode
-          }
+          minVariantPrice { amount currencyCode }
         }
         compareAtPriceRange {
-          maxVariantPrice {
-            amount
-            currencyCode
-          }
+          maxVariantPrice { amount currencyCode }
         }
-        variants(first: 20) {
+        variants(first: 50) {
           nodes {
             id
             title
             availableForSale
-            quantityAvailable
-            price {
-              amount
-              currencyCode
-            }
-            compareAtPrice {
-              amount
-              currencyCode
-            }
+            price { amount currencyCode }
+            compareAtPrice { amount currencyCode }
           }
         }
       }
@@ -62,10 +48,7 @@ export async function GET() {
   } catch (error) {
     console.error("Shopify products request failed:", error);
     return NextResponse.json(
-      {
-        error: "Unable to load products from Shopify.",
-        details: error instanceof Error ? error.message : "Unknown Shopify error.",
-      },
+      { error: "Unable to load products from Shopify.", details: error instanceof Error ? error.message : "Unknown Shopify error." },
       { status: 502 }
     );
   }
