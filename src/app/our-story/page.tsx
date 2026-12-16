@@ -3,7 +3,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { ArrowRight, Leaf, Sparkles, FlaskConical } from "lucide-react";
 import { StorefrontLayout } from "@/components/layout/StorefrontLayout";
-import { BrandPhilosophy } from "@/components/sections/BrandPhilosophy";
 
 export const metadata: Metadata = {
   title: "Our Story | BOMELI Skin & Hair Care",
@@ -160,9 +159,9 @@ export default function OurStoryPage() {
               </p>
               <p>
                 We bring these influences together with contemporary cosmetic
-                ingredients and formulation practices. This is an approach inspired
-                by both worlds—not a claim that our products are Korean-made or
-                Ayurvedic treatments.
+                ingredients and formulation practices. The result is BOMELI's own
+                modern approach to everyday skincare, shaped by ideas we value
+                from both traditions.
               </p>
               <p>
                 We believe the result should be uncomplicated: products with a
@@ -220,7 +219,6 @@ export default function OurStoryPage() {
           </div>
         </section>
 
-        <BrandPhilosophy />
 
         <section
           aria-labelledby="values-title"
