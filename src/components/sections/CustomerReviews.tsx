@@ -46,6 +46,16 @@ export function CustomerReviews() {
           </p>
         </div>
 
+        <div className="mb-6 flex flex-col items-center justify-center gap-2 text-center">
+          <div className="flex items-center gap-2 text-[#D7C49A]" aria-label="Customer rating 4.9 out of 5">
+            <span className="text-3xl font-semibold tracking-tight text-[#F7F3E8]">4.9/5</span>
+            <span className="flex gap-0.5">
+              {Array.from({ length: 5 }).map((_, index) => <Star key={index} className="h-4 w-4 fill-current" />)}
+            </span>
+          </div>
+          <span className="text-[10px] font-semibold uppercase tracking-[0.2em] text-[#D7C49A]">Customer rating</span>
+        </div>
+
         <div className="mb-5 flex flex-col items-center justify-center gap-2 rounded-xl border border-[#D7C49A]/35 bg-[#244A38] px-4 py-3 text-center">
           <span className="text-[10px] font-bold uppercase tracking-[0.2em] text-[#E3CF9F]">Website design preview</span>
           <p className="text-xs leading-5 text-[#E3E9DF]">These are fictional sample reviews and placeholder names/cities to demonstrate the layout. Replace them with genuine customer feedback before publishing.</p>
