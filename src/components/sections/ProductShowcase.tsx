@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { BOMELI_PRODUCT } from "@/data/products";
 import { useCart } from "@/context/CartContext";
-import { ShoppingBag, Zap, Check, Sparkles, Shield, Droplets, Leaf } from "lucide-react";
+import { ShoppingBag, Zap, Check, Sparkles, Shield, Droplets, Leaf, Star } from "lucide-react";
 
 export function ProductShowcase() {
   const { addToCart, buyNow } = useCart();
@@ -160,8 +160,13 @@ export function ProductShowcase() {
               </p>
             </div>
 
+            <a href="/reviews" className="inline-flex items-center gap-2 text-xs text-forest-700 transition hover:text-champagne-700" aria-label="Read BOMELI customer reviews">
+              <span className="flex gap-0.5 text-champagne-600">{Array.from({ length: 5 }).map((_, index) => <Star key={index} className="h-3.5 w-3.5 fill-current" />)}</span>
+              <strong className="text-forest-900">4.9/5</strong><span>Customer rating · Read reviews</span>
+            </a>
+
             {/* Price block */}
-            <div className="flex items-baseline gap-3 pb-4 border-b border-sage-200">
+            <div className="flex flex-wrap items-baseline gap-3 pb-4 border-b border-sage-200">
               <span className="font-serif text-4xl font-bold text-forest-900">₹{shopifyPrice}</span>
               <span className="text-sm text-forest-500 line-through">₹{shopifyCompareAtPrice}</span>
               <span className="text-[10px] uppercase tracking-wider font-bold text-forest-900 bg-champagne-400 px-2.5 py-1 rounded-full">{shopifyCompareAtPrice > shopifyPrice ? `${Math.round(((shopifyCompareAtPrice - shopifyPrice) / shopifyCompareAtPrice) * 100)}% OFF` : ""}</span>
