@@ -74,9 +74,6 @@ export function ProductShowcase() {
         
         {/* Section Header */}
         <div className="text-center max-w-2xl mx-auto mb-16">
-          <span className="text-xs uppercase tracking-widest text-champagne-700 font-semibold px-3 py-1 bg-sage-200/50 rounded-full inline-block mb-3">
-            Confirmed Star Product
-          </span>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-forest-900 tracking-tight">
             Meet BOMELI Glass Skin Foaming Face Wash
           </h2>
@@ -142,9 +139,6 @@ export function ProductShowcase() {
               </button>
             </div>
 
-            <p className="text-[11px] text-forest-600/70 mt-3 text-center">
-              *Actual BOMELI product packaging photograph. Built-in micro-foamer pump for optimal lather.
-            </p>
           </div>
 
           {/* Right: Product Details, Pricing, & Commerce Actions */}
@@ -259,21 +253,6 @@ export function ProductShowcase() {
                 </button>
               </div>
 
-              {/* Quick WhatsApp order link */}
-              <div className="text-center pt-2">
-                <a
-                  href={`https://wa.me/917028276964?text=${encodeURIComponent(
-                    `Hello BOMELI! I want to order ${quantity}x BOMELI Glass Skin Foaming Face Wash (₹${
-                      BOMELI_PRODUCT.price * quantity
-                    } INR). Please confirm delivery.`
-                  )}`}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-xs text-forest-700 hover:text-forest-900 underline underline-offset-4 font-medium"
-                >
-                  Prefer ordering directly over WhatsApp? Click here (+91 7028276964)
-                </a>
-              </div>
             </div>
 
           </div>
