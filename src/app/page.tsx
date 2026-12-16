@@ -10,12 +10,11 @@ import { PendulumHero } from "@/components/pendulum/PendulumHero";
 import { ProductShowcase } from "@/components/sections/ProductShowcase";
 import { IngredientsSection } from "@/components/sections/IngredientsSection";
 import { BrandPhilosophy } from "@/components/sections/BrandPhilosophy";
+import { CustomerReviews } from "@/components/sections/CustomerReviews";
 import { HowToUseSection } from "@/components/sections/HowToUseSection";
 import { FutureExpansionSection } from "@/components/sections/FutureExpansionSection";
-import { NewsletterSection } from "@/components/sections/NewsletterSection";
-import { ContactSection } from "@/components/sections/ContactSection";
 import { WhatsAppFAB } from "@/components/ui/WhatsAppFAB";
-import { ArrowDown, Sparkles } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 export default function HomePage() {
   const heroQuestions = [
@@ -74,11 +73,6 @@ export default function HomePage() {
                   Explore Ingredients
                 </a>
               </div>
-
-              <div className="text-[11px] text-ivory-200/60 flex items-center gap-1.5 pt-1">
-                <ArrowDown className="w-3 h-3 text-champagne-400 animate-bounce" />
-                <span>Interactive 3D pendulum · Grab and throw the tile</span>
-              </div>
             </div>
           </PendulumHero>
         </div>
@@ -95,14 +89,11 @@ export default function HomePage() {
         {/* Section F: BOMELI Brand Philosophy & Values */}
         <BrandPhilosophy />
 
+        {/* Customer Reviews — rotating design preview with clearly labelled sample content */}
+        <CustomerReviews />
+
         {/* Section G: Expanding Range (Future-Ready Scalable Architecture) */}
         <FutureExpansionSection />
-
-        {/* Section H: Newsletter / Private Community Circle */}
-        <NewsletterSection />
-
-        {/* Section I: Official Concierge, Support & WhatsApp */}
-        <ContactSection />
 
         {/* Footer */}
         <Footer />

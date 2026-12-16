@@ -5,10 +5,10 @@ import { Sparkles } from "lucide-react";
 
 export function HowToUseSection() {
   return (
-    <section id="how-to-use" className="py-24 bg-forest-900 text-ivory-100 relative">
+    <section id="how-to-use" className="py-16 sm:py-20 bg-forest-900 text-ivory-100 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
           <span className="text-xs uppercase tracking-widest text-champagne-400 font-semibold px-3 py-1 bg-forest-800 rounded-full inline-block mb-3 border border-forest-700">
             Daily Ritual Guide
           </span>
@@ -22,11 +22,11 @@ export function HowToUseSection() {
         </div>
 
         {/* 3 Step Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
           {BOMELI_PRODUCT.howToUse.map((item) => (
             <div
               key={item.step}
-              className="bg-forest-800/60 border border-forest-700 rounded-3xl p-8 relative space-y-4 hover:border-champagne-500/40 transition"
+              className="bg-forest-800/60 border border-forest-700 rounded-3xl p-6 sm:p-7 relative space-y-3 hover:border-champagne-500/40 transition"
             >
               <div className="flex items-center justify-between">
                 <span className="font-serif text-3xl font-bold text-champagne-400">
@@ -45,12 +45,6 @@ export function HowToUseSection() {
               </p>
             </div>
           ))}
-        </div>
-
-        <div className="mt-12 text-center">
-          <p className="text-xs text-ivory-200/60">
-            *Instructions can be customized to mirror updated packaging directions upon subsequent releases.
-          </p>
         </div>
 
       </div>

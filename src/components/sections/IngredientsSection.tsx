@@ -1,18 +1,18 @@
 import React from "react";
 import Image from "next/image";
 import { BOMELI_PRODUCT } from "@/data/products";
-import { Sparkles, ShieldCheck } from "lucide-react";
+import { Sparkles } from "lucide-react";
 
 export function IngredientsSection() {
   return (
-    <section id="ingredients" className="py-24 bg-forest-900 text-ivory-100 relative overflow-hidden">
+    <section id="ingredients" className="py-16 sm:py-20 bg-forest-900 text-ivory-100 relative overflow-hidden">
       {/* Background radial glow */}
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-forest-800/40 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-16">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
           <span className="text-xs uppercase tracking-widest text-champagne-400 font-semibold px-3 py-1 bg-forest-800 rounded-full inline-block mb-3 border border-forest-700">
             Official Formulation
           </span>
@@ -26,7 +26,7 @@ export function IngredientsSection() {
         </div>
 
         {/* Ingredients Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
           {BOMELI_PRODUCT.ingredients.map((ing, idx) => (
             <div
               key={ing.name}
@@ -54,22 +54,12 @@ export function IngredientsSection() {
                 </p>
               </div>
 
-              <div className="pt-5 mt-5 border-t border-forest-700/50 flex items-center gap-2 text-[11px] text-ivory-200/50">
-                <Sparkles className="w-3.5 h-3.5 text-champagne-400 flex-shrink-0" />
-                <span>Printed directly on BOMELI packaging</span>
-              </div>
             </div>
           ))}
         </div>
 
-        <div className="mt-12 max-w-4xl mx-auto">
+        <div className="mt-8 sm:mt-10 max-w-4xl mx-auto">
           <Image src="/brand/website/website/bomeli%20face%20wash%20infographics%203.png" alt="BOMELI face wash ingredient infographic" width={1600} height={1200} className="w-full h-auto rounded-2xl" />
-        </div>
-
-        {/* Clean Beauty Note */}
-        <div className="mt-14 max-w-xl mx-auto bg-forest-800/80 border border-forest-700 rounded-2xl p-4 text-center flex items-center justify-center gap-3 text-xs text-ivory-200/80">
-          <ShieldCheck className="w-4 h-4 text-champagne-400 flex-shrink-0" />
-          <span>Formulated without harsh parabens or heavy sulfates. Gentle for daily morning and evening use.</span>
         </div>
 
       </div>
