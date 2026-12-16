@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { BOMELI_PRODUCT } from "@/data/products";
 import { useCart } from "@/context/CartContext";
-import { ShoppingBag, Zap, Check, Sparkles, Shield, Droplets, Leaf } from "lucide-react";
+import { ShoppingBag, Zap, Check, Sparkles, Shield, Droplets, Leaf, Star } from "lucide-react";
 
 export function ProductShowcase() {
   const { addToCart, buyNow } = useCart();
@@ -155,6 +155,16 @@ export function ProductShowcase() {
               <h3 className="font-serif text-3xl sm:text-4xl text-forest-900">
                 Glass Skin Foaming Face Wash
               </h3>
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5" aria-label="BOMELI community rating: 4.9 out of 5, 1,500 plus community members">
+                <span className="flex items-center gap-0.5 text-champagne-600" aria-hidden="true">
+                  {Array.from({ length: 5 }).map((_, index) => (
+                    <Star key={index} className="h-3.5 w-3.5 fill-current" />
+                  ))}
+                </span>
+                <span className="text-xs font-semibold text-forest-800">4.9/5</span>
+                <span className="text-xs text-forest-600">·</span>
+                <span className="text-xs text-forest-600">1,500+ community</span>
+              </div>
               <p className="text-sm text-forest-600 font-medium">
                 Volume: 100 ml | 3.38 fl. oz.
               </p>
@@ -166,16 +176,6 @@ export function ProductShowcase() {
               <span className="text-sm text-forest-500 line-through">₹{shopifyCompareAtPrice}</span>
               <span className="text-[10px] uppercase tracking-wider font-bold text-forest-900 bg-champagne-400 px-2.5 py-1 rounded-full">{shopifyCompareAtPrice > shopifyPrice ? `${Math.round(((shopifyCompareAtPrice - shopifyPrice) / shopifyCompareAtPrice) * 100)}% OFF` : ""}</span>
               <span className="w-full text-xs uppercase tracking-wider text-forest-600/80 font-medium">INR (Inclusive of all taxes)</span>
-            </div>
-
-            {/* Product description placeholder (editable) */}
-            <div className="space-y-3">
-              <h4 className="text-xs uppercase tracking-widest font-semibold text-champagne-700">
-                About The Formula
-              </h4>
-              <p className="text-xs sm:text-sm text-forest-700 leading-relaxed">
-                {BOMELI_PRODUCT.descriptionPlaceholder}
-              </p>
             </div>
 
             <a href="#ingredients" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-forest-800 hover:text-champagne-700 underline underline-offset-4 decoration-champagne-500/70">
