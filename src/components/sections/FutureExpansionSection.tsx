@@ -5,10 +5,10 @@ import { Sparkles, ArrowRight, Lock } from "lucide-react";
 
 export function FutureExpansionSection() {
   return (
-    <section className="py-24 bg-ivory-100 relative">
+    <section className="py-16 sm:py-20 bg-ivory-100 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center max-w-2xl mx-auto mb-16">
+        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-forest-900 tracking-tight">
             The Expanding BOMELI Range
           </h2>
@@ -19,13 +19,13 @@ export function FutureExpansionSection() {
         </div>
 
         {/* Categories Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-6">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4 sm:gap-5">
           {FUTURE_CATEGORIES.map((cat) => {
             const isAvailable = cat.status === "active";
             return (
               <div
                 key={cat.id}
-                className={`rounded-2xl p-6 border flex flex-col justify-between transition-all duration-300 ${
+                className={`rounded-2xl p-5 sm:p-6 border flex flex-col justify-between transition-all duration-300 ${
                   isAvailable
                     ? "bg-white border-champagne-500 shadow-lg ring-1 ring-champagne-500/30"
                     : "bg-ivory-50/70 border-sage-200/70 opacity-80"
