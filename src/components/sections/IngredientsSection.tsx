@@ -5,22 +5,22 @@ import { Sparkles } from "lucide-react";
 
 export function IngredientsSection() {
   return (
-    <section id="ingredients" className="py-16 sm:py-20 bg-forest-900 text-ivory-100 relative overflow-hidden">
+    <section id="ingredients" className="py-16 sm:py-20 bg-[#E8EDF4] text-[#14233D] relative overflow-hidden">
       {/* Background radial glow */}
-      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-forest-800/40 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-white/80 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header */}
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
-          <span className="text-xs uppercase tracking-widest text-champagne-400 font-semibold px-3 py-1 bg-forest-800 rounded-full inline-block mb-3 border border-forest-700">
+          <span className="text-xs uppercase tracking-widest text-[#53647D] font-semibold px-3 py-1 bg-white rounded-full inline-block mb-3 border border-[#D5DFEA]">
             Official Formulation
           </span>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-ivory-100 tracking-tight">
+          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-[#14233D] tracking-tight">
             Enriched With 6 Active Botanicals
           </h2>
           <div className="w-16 h-0.5 bg-champagne-500 mx-auto mt-4 mb-4" />
-          <p className="text-ivory-200/70 text-sm sm:text-base leading-relaxed">
+          <p className="text-[#53647D] text-sm sm:text-base leading-relaxed">
             True to the bottle label. Each ingredient is intentionally chosen to cleanse gently, promote skin clarity, and nourish every day.
           </p>
         </div>
@@ -30,26 +30,26 @@ export function IngredientsSection() {
           {BOMELI_PRODUCT.ingredients.map((ing, idx) => (
             <div
               key={ing.name}
-              className="bg-forest-800/60 backdrop-blur-sm border border-forest-700/70 rounded-2xl p-6 sm:p-7 hover:border-champagne-500/50 transition duration-300 flex flex-col justify-between group"
+              className="bg-forest-800/60 backdrop-blur-sm border border-[#D5DFEA]/70 rounded-2xl p-6 sm:p-7 hover:border-[#AEBBCD] transition duration-300 flex flex-col justify-between group"
             >
               <div>
                 <div className="flex items-center justify-between mb-4">
-                  <span className="text-[11px] font-mono text-champagne-400 font-semibold px-2 py-0.5 bg-forest-900/80 rounded-md border border-forest-700">
+                  <span className="text-[11px] font-mono text-[#53647D] font-semibold px-2 py-0.5 bg-[#E8EDF4] rounded-md border border-[#D5DFEA]">
                     0{idx + 1}
                   </span>
-                  <span className="text-[10px] uppercase tracking-wider text-forest-300 bg-forest-700/50 px-2 py-0.5 rounded-full">
+                  <span className="text-[10px] uppercase tracking-wider text-[#53647D] bg-[#E8EDF4] px-2 py-0.5 rounded-full">
                     {ing.highlight}
                   </span>
                 </div>
 
-                <h3 className="font-serif text-xl sm:text-2xl text-ivory-100 mb-1 group-hover:text-champagne-300 transition">
+                <h3 className="font-serif text-xl sm:text-2xl text-[#14233D] mb-1 group-hover:text-[#243B5E] transition">
                   {ing.name}
                 </h3>
-                <p className="text-xs text-champagne-500/80 font-mono mb-3">
+                <p className="text-xs text-[#687B95] font-mono mb-3">
                   {ing.botanical}
                 </p>
 
-                <p className="text-xs sm:text-sm text-ivory-200/70 leading-relaxed">
+                <p className="text-xs sm:text-sm text-[#53647D] leading-relaxed">
                   {ing.description}
                 </p>
               </div>
