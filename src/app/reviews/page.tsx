@@ -1,5 +1,6 @@
 import { StorefrontLayout } from "@/components/layout/StorefrontLayout";
 import { CustomerReviews } from "@/components/sections/CustomerReviews";
+import { ReviewSubmissionForm } from "@/components/sections/ReviewSubmissionForm";
 
 export const metadata = {
   title: "Reviews | BOMELI Skin & Hair Care",
@@ -16,6 +17,7 @@ export default function ReviewsPage() {
           <p className="max-w-2xl mx-auto mt-4 text-sm sm:text-base text-ivory-200/75">Explore the feedback and community reflections featured by BOMELI.</p>
         </section>
         <CustomerReviews />
+        <ReviewSubmissionForm />
       </div>
     </StorefrontLayout>
   );
