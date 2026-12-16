@@ -95,7 +95,7 @@ export default function OurStoryPage() {
               </p>
               <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
                 <Link
-                  href="/shop"
+                  href="/shop#product-details"
                   className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-champagne-500 px-7 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-forest-900 transition hover:bg-champagne-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-300"
                 >
                   Discover our skincare <ArrowRight className="h-4 w-4" />
@@ -274,7 +274,7 @@ export default function OurStoryPage() {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Link
-                href="/shop"
+                href="/shop#product-details"
                 className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-champagne-500 px-7 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-forest-900 transition hover:bg-champagne-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-300"
               >
                 Explore the face wash <ArrowRight className="h-4 w-4" />
