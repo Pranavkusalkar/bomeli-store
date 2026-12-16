@@ -5,48 +5,30 @@ import { Sparkles } from "lucide-react";
 
 export function HowToUseSection() {
   return (
-    <section id="how-to-use" className="py-16 sm:py-20 bg-forest-900 text-ivory-100 relative">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
-          <span className="text-xs uppercase tracking-widest text-champagne-400 font-semibold px-3 py-1 bg-forest-800 rounded-full inline-block mb-3 border border-forest-700">
-            Daily Ritual Guide
-          </span>
-          <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-ivory-100 tracking-tight">
-            How to Use BOMELI Foaming Wash
-          </h2>
-          <div className="w-16 h-0.5 bg-champagne-500 mx-auto mt-4 mb-4" />
-          <p className="text-ivory-200/70 text-sm sm:text-base leading-relaxed">
-            Follow this simple three-step morning and evening ritual to unlock clean, soft, radiant glass skin.
-          </p>
+    <section id="how-to-use" className="relative bg-[#F8F5ED] py-16 sm:py-20">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div className="mx-auto mb-10 max-w-2xl text-center sm:mb-12">
+          <span className="mb-3 inline-flex items-center gap-2 rounded-full border border-[#DCE5CC] bg-white px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.2em] text-[#315B3B]"><Sparkles className="h-3.5 w-3.5" /> Daily ritual guide</span>
+          <h2 className="font-sans text-3xl font-extrabold uppercase tracking-tight text-[#153D28] sm:text-4xl lg:text-5xl">A simple daily ritual</h2>
+          <div className="mx-auto mb-4 mt-4 h-0.5 w-16 bg-[#8EA96A]" />
+          <p className="text-sm leading-relaxed text-[#5E705F] sm:text-base">Three simple steps to make cleansing part of your morning and evening routine.</p>
         </div>
 
-        {/* 3 Step Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 gap-5 md:grid-cols-3 sm:gap-6">
           {BOMELI_PRODUCT.howToUse.map((item) => (
-            <div
-              key={item.step}
-              className="bg-forest-800/60 border border-forest-700 rounded-3xl p-6 sm:p-7 relative space-y-3 hover:border-champagne-500/40 transition"
-            >
+            <article key={item.step} className="relative space-y-3 overflow-hidden rounded-3xl border border-[#DCE5CC] bg-white p-6 shadow-[0_12px_34px_rgba(35,71,43,0.05)] transition hover:-translate-y-1 hover:shadow-[0_18px_42px_rgba(35,71,43,0.10)] sm:p-7">
               <div className="flex items-center justify-between">
-                <span className="font-serif text-3xl font-bold text-champagne-400">
-                  {item.step}
-                </span>
-                <Sparkles className="w-4 h-4 text-forest-400" />
+                <span className="font-serif text-3xl font-semibold text-[#527451]">{item.step}</span>
+                <Sparkles className="h-4 w-4 text-[#9AB477]" />
               </div>
-              <div className="relative w-full aspect-[4/3] rounded-2xl overflow-hidden mb-4">
+              <div className="relative mb-4 aspect-[4/3] w-full overflow-hidden rounded-2xl bg-[#E9F0D8]">
                 <Image src={`/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20REGIMEN%20CAROUSEL%20${Number(item.step)}.png`} alt={`BOMELI face wash ritual step ${item.step}`} fill className="object-cover" />
               </div>
-              <h3 className="font-serif text-xl font-bold text-ivory-100">
-                {item.title}
-              </h3>
-              <p className="text-xs sm:text-sm text-ivory-200/75 leading-relaxed">
-                {item.detail}
-              </p>
-            </div>
+              <h3 className="font-serif text-xl font-semibold text-[#153D28]">{item.title}</h3>
+              <p className="text-xs leading-relaxed text-[#5E705F] sm:text-sm">{item.detail}</p>
+            </article>
           ))}
         </div>
-
       </div>
     </section>
   );
