@@ -67,7 +67,7 @@ export function ProductShowcase() {
   return (
     <section id="product" className="py-16 sm:py-20 bg-ivory-100 relative overflow-hidden">
       {/* Decorative background foliage accents */}
-      <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-[#D5DFEA]/70 blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-0 -mr-20 -mt-20 w-96 h-96 rounded-full bg-[#DCE5D3]/70 blur-3xl pointer-events-none" />
       <div className="absolute bottom-0 left-0 -ml-20 -mb-20 w-96 h-96 rounded-full bg-white/80 blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -88,16 +88,16 @@ export function ProductShowcase() {
         </div>
 
         {/* Product Card / Showcase Grid */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center bg-white rounded-3xl p-5 sm:p-8 lg:p-10 shadow-xl border border-[#D5DFEA]">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center bg-white rounded-3xl p-5 sm:p-8 lg:p-10 shadow-xl border border-[#DCE5D3]">
           
           {/* Left: Product Real Image Frame */}
           <div className="lg:col-span-6 flex flex-col items-center">
-            <div className="relative w-full max-w-md aspect-[4/5] rounded-2xl bg-white p-4 sm:p-6 flex items-center justify-center border border-[#D5DFEA] shadow-inner group overflow-hidden">
+            <div className="relative w-full max-w-md aspect-[4/5] rounded-2xl bg-white p-4 sm:p-6 flex items-center justify-center border border-[#DCE5D3] shadow-inner group overflow-hidden">
               <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
                 <span className="bg-forest-800 text-ivory-100 text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full shadow-sm">
                   100% Genuine Formula
                 </span>
-                <span className="bg-[#E8EDF4] text-[#14233D] text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full shadow-sm">
+                <span className="bg-[#F8F5ED] text-[#153D28] text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full shadow-sm">
                   100 ml / 3.38 fl. oz.
                 </span>
               </div>
@@ -234,11 +234,11 @@ export function ProductShowcase() {
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                 <button
                   onClick={handleAddToCart}
-                  className="w-full py-4 px-6 rounded-xl bg-[#14233D] hover:bg-[#243B5E] text-white font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2.5 shadow-lg shadow-forest-900/15 transition duration-200 transform active:scale-[0.98]"
+                  className="w-full py-4 px-6 rounded-xl bg-[#153D28] hover:bg-[#1D4A30] text-white font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2.5 shadow-lg shadow-forest-900/15 transition duration-200 transform active:scale-[0.98]"
                 >
                   {addedAnimation ? (
                     <>
-                      <Check className="w-4 h-4 text-[#D8C7A6]" />
+                      <Check className="w-4 h-4 text-[#E6D8BA]" />
                       <span>Added to Bag</span>
                     </>
                   ) : (
@@ -251,7 +251,7 @@ export function ProductShowcase() {
 
                 <button
                   onClick={handleBuyNow}
-                  className="w-full py-4 px-6 rounded-xl bg-[#243B5E] hover:bg-[#14233D] text-white font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2.5 shadow-md transition duration-200 transform active:scale-[0.98]"
+                  className="w-full py-4 px-6 rounded-xl bg-[#1D4A30] hover:bg-[#153D28] text-white font-semibold text-xs uppercase tracking-widest flex items-center justify-center gap-2.5 shadow-md transition duration-200 transform active:scale-[0.98]"
                 >
                   <Zap className="w-4 h-4 fill-forest-900" />
                   <span>Buy Now</span>
