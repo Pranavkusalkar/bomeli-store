@@ -79,7 +79,7 @@ export function ProductShowcase() {
           </h2>
           <div className="w-16 h-0.5 bg-champagne-500 mx-auto mt-4 mb-4" />
           <p className="text-forest-600/80 text-sm sm:text-base leading-relaxed">
-            Crafted for an effortless morning awakening and a calming evening cleanse. Infused with 6 active botanicals for radiant glass skin clarity.
+            Crafted for an effortless morning awakening and a calming evening cleanse. Blending botanical extracts with modern skincare actives for a thoughtful daily cleanse.
           </p>
         </div>
 
@@ -178,11 +178,15 @@ export function ProductShowcase() {
               </p>
             </div>
 
+            <a href="#ingredients" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-forest-800 hover:text-champagne-700 underline underline-offset-4 decoration-champagne-500/70">
+              Discover what's inside <span aria-hidden="true">→</span>
+            </a>
+
             {/* Quick feature pill highlights */}
             <div className="grid grid-cols-2 gap-3 pt-2">
               <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-ivory-50 border border-sage-200/80 text-xs text-forest-800">
                 <Leaf className="w-4 h-4 text-forest-600 flex-shrink-0" />
-                <span>6 Natural Botanicals</span>
+                <span>6 Thoughtful Ingredients</span>
               </div>
               <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-ivory-50 border border-sage-200/80 text-xs text-forest-800">
                 <Droplets className="w-4 h-4 text-forest-600 flex-shrink-0" />
