@@ -10,28 +10,28 @@ const config: Config = {
     extend: {
       colors: {
         forest: {
-          900: "#0b1c12",
-          800: "#10291B", // Primary Forest Green
-          700: "#183b27",
-          600: "#24442E", // Botanical Green
-          500: "#2d5439",
+          900: "#14233D",
+          800: "#14233D",
+          700: "#243B5E",
+          600: "#344B6D",
+          500: "#53647D",
         },
         sage: {
-          100: "#f1f5ee",
-          200: "#DCE5D3", // Soft Sage
-          300: "#c7d7ba",
+          100: "#F5F7FA",
+          200: "#E8EDF4",
+          300: "#D5DFEA",
         },
         ivory: {
-          50: "#faf9f6",
-          100: "#F7F6F1", // Warm Ivory
-          200: "#eeeae1",
-          300: "#e0d9cb",
+          50: "#FFFFFF",
+          100: "#E8EDF4",
+          200: "#DDE5EF",
+          300: "#C9D5E3",
         },
         champagne: {
-          400: "#e5d7b5",
-          500: "#D7C49A", // Champagne Gold
-          600: "#bfa87a",
-          700: "#9d8355",
+          400: "#D8C7A6",
+          500: "#C6AE83",
+          600: "#B39462",
+          700: "#8E744D",
         },
       },
       fontFamily: {
