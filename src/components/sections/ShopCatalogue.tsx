@@ -36,7 +36,10 @@ export function ShopCatalogue() {
       .finally(() => setLoading(false));
   }, []);
 
-  const categories = useMemo(() => ["All", ...Array.from(new Set(products.map((product) => product.productType?.trim()).filter((value): value is string => Boolean(value)))], [products]);
+  const categories = useMemo(() => {
+    const uniqueCategories = Array.from(new Set(products.map((product) => product.productType?.trim()).filter((value): value is string => Boolean(value))));
+    return ["All", ...uniqueCategories];
+  }, [products]);
   const filteredProducts = useMemo(() => {
     const term = search.trim().toLowerCase();
     return products.filter((product) => {
