@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { ProductShowcase } from "@/components/sections/ProductShowcase";
 import { IngredientsSection } from "@/components/sections/IngredientsSection";
 import { BrandPhilosophy } from "@/components/sections/BrandPhilosophy";
