@@ -1,67 +1,71 @@
 import React from "react";
-import Image from "next/image";
 import { BOMELI_PRODUCT } from "@/data/products";
-import { Sparkles } from "lucide-react";
+import { Sparkles, Leaf, Droplets, ShieldCheck } from "lucide-react";
+
+const ingredientIcons = [Droplets, Sparkles, ShieldCheck, Droplets, Sparkles, ShieldCheck];
 
 export function IngredientsSection() {
   return (
-    <section id="ingredients" className="py-16 sm:py-20 bg-forest-900 text-ivory-100 relative overflow-hidden">
-      {/* Background radial glow */}
+    <section id="ingredients" className="py-16 sm:py-24 bg-forest-900 text-ivory-100 relative overflow-hidden scroll-mt-24">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-forest-800/40 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        
-        {/* Header */}
-        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-12">
+        <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
           <span className="text-xs uppercase tracking-widest text-champagne-400 font-semibold px-3 py-1 bg-forest-800 rounded-full inline-block mb-3 border border-forest-700">
-            Official Formulation
+            Thoughtfully selected ingredients
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-ivory-100 tracking-tight">
-            Enriched With 6 Active Botanicals
+            The Science Behind Our Ingredients
           </h2>
           <div className="w-16 h-0.5 bg-champagne-500 mx-auto mt-4 mb-4" />
-          <p className="text-ivory-200/70 text-sm sm:text-base leading-relaxed">
-            True to the bottle label. Each ingredient is intentionally chosen to cleanse gently, promote skin clarity, and nourish every day.
+          <p className="text-ivory-200/75 text-sm sm:text-base leading-relaxed">
+            Six ingredients. One thoughtful skincare ritual. Discover the role each botanical extract and modern skincare active plays in our daily cleanser.
           </p>
         </div>
 
-        {/* Ingredients Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-6">
-          {BOMELI_PRODUCT.ingredients.map((ing, idx) => (
-            <div
-              key={ing.name}
-              className="bg-forest-800/60 backdrop-blur-sm border border-forest-700/70 rounded-2xl p-6 sm:p-7 hover:border-champagne-500/50 transition duration-300 flex flex-col justify-between group"
-            >
-              <div>
-                <div className="flex items-center justify-between mb-4">
-                  <span className="text-[11px] font-mono text-champagne-400 font-semibold px-2 py-0.5 bg-forest-900/80 rounded-md border border-forest-700">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-5">
+          {BOMELI_PRODUCT.ingredients.map((ing, idx) => {
+            const IngredientIcon = ingredientIcons[idx] ?? Leaf;
+            return (
+              <article
+                key={ing.name}
+                className="group bg-forest-800/65 border border-forest-700/80 rounded-2xl p-6 sm:p-7 hover:border-champagne-500/60 hover:bg-forest-800 transition duration-300 flex flex-col min-h-[230px]"
+              >
+                <div className="flex items-center justify-between mb-5">
+                  <span className="text-[11px] font-mono text-champagne-400 font-semibold px-2.5 py-1 bg-forest-900/80 rounded-md border border-forest-700">
                     0{idx + 1}
                   </span>
-                  <span className="text-[10px] uppercase tracking-wider text-forest-300 bg-forest-700/50 px-2 py-0.5 rounded-full">
-                    {ing.highlight}
-                  </span>
+                  <IngredientIcon aria-hidden="true" className="w-5 h-5 text-champagne-400/90" />
                 </div>
-
                 <h3 className="font-serif text-xl sm:text-2xl text-ivory-100 mb-1 group-hover:text-champagne-300 transition">
                   {ing.name}
                 </h3>
-                <p className="text-xs text-champagne-500/80 font-mono mb-3">
+                <p className="text-[11px] text-champagne-400/90 font-medium tracking-wide mb-3">
                   {ing.botanical}
                 </p>
-
-                <p className="text-xs sm:text-sm text-ivory-200/70 leading-relaxed">
+                <span className="self-start text-[10px] uppercase tracking-wider text-forest-100 bg-forest-700/80 border border-forest-600/70 px-2.5 py-1 rounded-full mb-3">
+                  {ing.highlight}
+                </span>
+                <p className="text-sm text-ivory-200/75 leading-relaxed">
                   {ing.description}
                 </p>
-              </div>
-
-            </div>
-          ))}
+              </article>
+            );
+          })}
         </div>
 
-        <div className="mt-8 sm:mt-10 max-w-4xl mx-auto">
-          <Image src="/brand/website/website/bomeli%20face%20wash%20infographics%203.png" alt="BOMELI face wash ingredient infographic" width={1600} height={1200} className="w-full h-auto rounded-2xl" />
+        <div className="mt-10 sm:mt-12 max-w-3xl mx-auto text-center">
+          <div className="w-12 h-px bg-champagne-500/70 mx-auto mb-5" />
+          <p className="font-serif text-2xl sm:text-3xl text-ivory-100 mb-3">
+            Thoughtfully chosen. Beautifully combined.
+          </p>
+          <p className="text-sm text-ivory-200/70 leading-relaxed">
+            Botanical inspiration meets modern skincare ingredients — a considered approach to your everyday cleansing ritual.
+          </p>
+          <p className="text-[11px] text-ivory-200/45 leading-relaxed mt-5 max-w-2xl mx-auto">
+            Ingredient benefits are based on general cosmetic ingredient properties. Results depend on the complete formulation, ingredient concentration and use; this is a rinse-off cleanser, not a leave-on treatment.
+          </p>
         </div>
-
       </div>
     </section>
   );
