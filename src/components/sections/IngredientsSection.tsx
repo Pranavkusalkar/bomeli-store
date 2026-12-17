@@ -59,10 +59,6 @@ export function IngredientsSection() {
                     className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-forest-950/35 via-transparent to-transparent pointer-events-none" />
-                  <span className="absolute left-3 top-3 text-[11px] font-mono text-champagne-100 font-semibold px-2.5 py-1 bg-forest-950/75 rounded-md border border-champagne-100/20 backdrop-blur-sm">
-                    0{idx + 1}
-                  </span>
-                  <IngredientIcon aria-hidden="true" className="absolute right-3 top-3 w-5 h-5 text-white drop-shadow" />
                 </div>
                 <h3 className="font-serif text-xl sm:text-2xl text-ivory-100 mb-1 group-hover:text-champagne-300 transition">
                   {ing.name}
