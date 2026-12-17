@@ -51,10 +51,6 @@ export function Footer() {
             <h5 className="font-serif text-sm tracking-wider uppercase text-champagne-400 font-semibold">Collections</h5>
             <ul className="space-y-2 text-xs text-ivory-200/80">
               <li><Link href="/shop#product-details" className="hover:text-champagne-300 transition">Face Wash <span className="ml-1 text-[10px] bg-champagne-500/20 text-champagne-300 px-1.5 py-0.5 rounded">Available</span></Link></li>
-              <li className="text-ivory-200/40">Serums — Coming Soon</li>
-              <li className="text-ivory-200/40">Moisturisers — Coming Soon</li>
-              <li className="text-ivory-200/40">Sunscreen — Coming Soon</li>
-              <li className="text-ivory-200/40">Haircare — Coming Soon</li>
             </ul>
           </div>
 
