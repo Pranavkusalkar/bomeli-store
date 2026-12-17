@@ -194,7 +194,7 @@ export function ProductShowcase() {
 
             {/* Price block */}
             <div className="flex items-baseline gap-3 pb-4 border-b border-sage-200">
-              <span className="font-serif text-5xl sm:text-6xl font-bold leading-none text-forest-900">₹{shopifyPrice}</span>
+              <span className="font-serif text-5xl sm:text-6xl font-normal leading-none tracking-tight text-forest-900">₹{shopifyPrice}</span>
               <span className="text-sm text-forest-500 line-through">₹{shopifyCompareAtPrice}</span>
               <span className="text-[10px] uppercase tracking-wider font-bold text-forest-900 bg-champagne-400 px-2.5 py-1 rounded-full">{shopifyCompareAtPrice > shopifyPrice ? `${Math.round(((shopifyCompareAtPrice - shopifyPrice) / shopifyCompareAtPrice) * 100)}% OFF` : ""}</span>
               <span className="w-full text-xs uppercase tracking-wider text-forest-600/80 font-medium">INR (Inclusive of all taxes)</span>
