@@ -3,7 +3,15 @@ import { ContactSection } from "@/components/sections/ContactSection";
 
 export const metadata = {
   title: "Contact | BOMELI Skin & Hair Care",
-  description: "Contact the BOMELI skincare team through our official WhatsApp and Instagram channels.",
+  description: "Need help with a BOMELI product or order? Contact our customer-care team by WhatsApp, email or Instagram.",
+  alternates: { canonical: "/contact" },
+  openGraph: {
+    title: "Contact BOMELI | Customer Care",
+    description: "Get help with product questions and orders from the BOMELI customer-care team.",
+    url: "/contact",
+    siteName: "BOMELI Skin & Hair Care",
+    type: "website",
+  },
 };
 
 export default function ContactPage() {
