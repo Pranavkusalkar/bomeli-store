@@ -7,8 +7,8 @@ type CartLineInput = {
 };
 
 const CREATE_CART_MUTATION = `
-  mutation BomeliCreateCart($lines: [CartLineInput!]) {
-    cartCreate(input: { lines: $lines }) {
+  mutation BomeliCreateCart($lines: [CartLineInput!], $discountCodes: [String!]) {
+    cartCreate(input: { lines: $lines, discountCodes: $discountCodes }) {
       cart {
         id
         checkoutUrl
@@ -50,8 +50,9 @@ const CREATE_CART_MUTATION = `
 
 export async function POST(request: Request) {
   try {
-    const body = (await request.json()) as { lines?: CartLineInput[] };
+    const body = (await request.json()) as { lines?: CartLineInput[]; discountCodes?: string[] };
     const lines = body.lines;
+    const discountCodes = Array.isArray(body.discountCodes) ? body.discountCodes.filter((code) => code === "BOMELI2FOR699") : [];
 
     if (!Array.isArray(lines) || lines.length === 0 || lines.length > 50) {
       return NextResponse.json(
@@ -93,7 +94,7 @@ export async function POST(request: Request) {
         } | null;
         userErrors: { field: string[] | null; message: string }[];
       };
-    }>(CREATE_CART_MUTATION, { lines: validLines });
+    }>(CREATE_CART_MUTATION, { lines: validLines, discountCodes });
 
     if (data.cartCreate.userErrors.length || !data.cartCreate.cart) {
       return NextResponse.json(
