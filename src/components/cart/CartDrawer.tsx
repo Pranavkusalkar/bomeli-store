@@ -10,6 +10,9 @@ export function CartDrawer() {
   const { cart, isOpen, closeCart, updateQuantity, removeFromCart, subtotal, totalItems, isCheckoutOpen, openCheckout, closeCheckout } = useCart();
   const [shopifyLoading, setShopifyLoading] = useState(false);
   const [shopifyError, setShopifyError] = useState("");
+  const hasBundleOffer = totalItems >= 2 && cart.length === 1 && cart[0].quantity >= 2;
+  const bundleDiscount = hasBundleOffer ? 199 : 0;
+  const displayedTotal = subtotal - bundleDiscount;
 
   const handleCheckoutClick = async () => {
     setShopifyError("");
@@ -23,7 +26,7 @@ export function CartDrawer() {
       const response = await fetch("/api/shopify/cart", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ lines }),
+        body: JSON.stringify({ lines, discountCodes: totalItems >= 2 ? ["BOMELI2FOR699"] : [] }),
       });
       const result = await response.json();
       if (!response.ok || !result.cart?.checkoutUrl) throw new Error(result.error || "Shopify checkout could not be started.");
@@ -152,6 +155,18 @@ export function CartDrawer() {
             {/* Footer & Checkout */}
             {cart.length > 0 && (
               <div className="p-6 bg-white border-t border-sage-200 space-y-4">
+              {cart.length === 1 && cart[0].quantity === 1 && (
+                <div className="rounded-2xl border border-champagne-500/70 bg-[#F5F0E4] p-4 shadow-sm">
+                  <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-forest-700">A little extra, just for your bag</p>
+                  <h3 className="mt-1 font-serif text-xl text-forest-900">BUY 1 + GET 1</h3>
+                  <p className="mt-1 text-sm leading-6 text-forest-700">Add a second 100 ml face wash and get both for <strong>₹699</strong>.</p>
+                  <div className="mt-3 flex items-center justify-between gap-3">
+                    <div><span className="font-serif text-2xl text-forest-900">₹699</span><span className="ml-2 text-xs text-forest-500 line-through">₹898</span><p className="text-[11px] font-semibold text-forest-700">You save ₹199</p></div>
+                    <button type="button" onClick={() => updateQuantity(cart[0].product.id, 2)} className="rounded-full bg-forest-800 px-4 py-2.5 text-xs font-semibold uppercase tracking-wider text-ivory-100 transition hover:bg-forest-900">Add second</button>
+                  </div>
+                </div>
+              )}
+              {hasBundleOffer && <div className="rounded-xl border border-sage-200 bg-sage-50 p-3 text-sm text-forest-800"><div className="flex items-center justify-between"><span className="font-semibold">BOMELI 2-bottle bundle</span><span className="font-semibold">₹699</span></div><p className="mt-1 text-xs text-forest-600">₹199 bundle saving applied at checkout.</p></div>}
                 <div className="space-y-1.5">
                   <div className="flex justify-between text-sm text-forest-600">
                     <span>Subtotal</span>
@@ -161,9 +176,10 @@ export function CartDrawer() {
                     <span>Shipping</span>
                     <span className="text-forest-700 font-medium">Free (Promotional)</span>
                   </div>
+                  {bundleDiscount > 0 && <div className="flex justify-between text-sm text-forest-700"><span>Bundle saving</span><span>−₹{bundleDiscount.toLocaleString("en-IN")} INR</span></div>}
                   <div className="flex justify-between text-base font-serif font-bold text-forest-900 pt-2 border-t border-sage-200">
                     <span>Total</span>
-                    <span>₹{subtotal.toLocaleString("en-IN")} INR</span>
+                    <span>₹{displayedTotal.toLocaleString("en-IN")} INR</span>
                   </div>
                 </div>
 
