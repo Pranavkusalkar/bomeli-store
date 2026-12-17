@@ -30,6 +30,7 @@ const jakarta = Plus_Jakarta_Sans({
 const rupee = Noto_Serif_Devanagari({
   subsets: ["devanagari"],
   weight: "400",
+  variable: "--font-rupee",
   display: "swap",
 });
 
@@ -77,7 +78,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${anton.variable} ${archivo.variable} ${playfair.variable} ${jakarta.variable} ${rupee.className}`}>
+    <html lang="en" className={`${anton.variable} ${archivo.variable} ${playfair.variable} ${jakarta.variable} ${rupee.variable}`}>
       <body className="antialiased selection:bg-champagne-500 selection:text-forest-900">
         {children}
       </body>
