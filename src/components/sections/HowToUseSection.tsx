@@ -13,7 +13,7 @@ export function HowToUseSection() {
             Daily Ritual Guide
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-ivory-100 tracking-tight">
-            How to Use BOMELI Foaming Wash
+            How to use your face wash
           </h2>
           <div className="w-16 h-0.5 bg-champagne-500 mx-auto mt-4 mb-4" />
           <p className="text-ivory-200/70 text-sm sm:text-base leading-relaxed">
