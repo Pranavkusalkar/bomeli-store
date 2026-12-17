@@ -81,18 +81,6 @@ export function IngredientsSection() {
           })}
         </div>
 
-        <div className="mt-7 sm:mt-8 max-w-3xl mx-auto text-center">
-          <div className="w-12 h-px bg-champagne-500/70 mx-auto mb-5" />
-          <p className="font-serif text-2xl sm:text-3xl text-ivory-100 mb-3">
-            Thoughtfully chosen. Beautifully combined.
-          </p>
-          <p className="text-sm text-ivory-200/70 leading-relaxed">
-            Botanical inspiration meets modern skincare ingredients — a considered approach to your everyday cleansing ritual.
-          </p>
-          <p className="text-[11px] text-ivory-200/45 leading-relaxed mt-5 max-w-2xl mx-auto">
-            Ingredient benefits are based on general cosmetic ingredient properties. Results depend on the complete formulation, ingredient concentration and use; this is a rinse-off cleanser, not a leave-on treatment.
-          </p>
-        </div>
       </div>
     </section>
   );
