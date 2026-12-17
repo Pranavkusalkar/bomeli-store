@@ -76,8 +76,6 @@ export default function OurStoryPage() {
           aria-labelledby="story-hero-title"
           className="relative isolate bg-forest-900 text-ivory-100"
         >
-          <div className="pointer-events-none absolute -right-32 -top-40 h-[28rem] w-[28rem] rounded-full border border-champagne-500/15" />
-          <div className="pointer-events-none absolute -right-16 -top-24 h-[22rem] w-[22rem] rounded-full border border-champagne-500/10" />
           <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:px-10 lg:py-24">
             <div className="max-w-2xl text-center lg:text-left">
               <p className="mb-5 inline-flex rounded-full border border-champagne-500/30 bg-forest-800/70 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.25em] text-champagne-400 sm:text-xs">
@@ -114,8 +112,6 @@ export default function OurStoryPage() {
             <div className="relative mx-auto w-full max-w-[560px] lg:max-w-[590px]">
               <div aria-hidden="true" className="absolute -inset-8 rounded-[3rem] bg-[radial-gradient(ellipse_at_center,rgba(215,196,154,0.24),transparent_68%)] blur-2xl" />
               <div className="relative isolate min-h-[390px] overflow-hidden rounded-[2rem] border border-champagne-300/25 bg-[radial-gradient(ellipse_at_50%_42%,#f7f3e9_0%,#e8e4d5_58%,#cbd6c2_100%)] shadow-[0_34px_90px_rgba(0,0,0,0.34)] sm:min-h-[500px]">
-                <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[78%] w-[78%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-forest-900/10" />
-                <div aria-hidden="true" className="absolute left-1/2 top-1/2 h-[63%] w-[63%] -translate-x-1/2 -translate-y-1/2 rounded-full border border-champagne-700/20" />
                 <div className="absolute inset-0 bg-[linear-gradient(135deg,rgba(255,255,255,0.48),transparent_42%,rgba(16,41,27,0.07))]" />
                 <Image
                   src="/brand/website/website/bomeli%20face%20wash%20infographics%201.png"
@@ -125,16 +121,6 @@ export default function OurStoryPage() {
                   sizes="(max-width: 1024px) 92vw, 590px"
                   className="relative z-10 object-contain p-5 mix-blend-multiply sm:p-7"
                 />
-                <div className="absolute bottom-5 left-5 right-5 z-20 flex items-end justify-between gap-4 sm:bottom-7 sm:left-7 sm:right-7">
-                  <div className="rounded-full border border-forest-900/10 bg-white/65 px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-forest-900 shadow-sm backdrop-blur">
-                    BOMELI · Daily cleanser
-                  </div>
-                  <span className="font-serif text-sm italic text-forest-800/75">100 ml</span>
-                </div>
-              </div>
-              <div className="relative z-20 ml-auto mt-4 flex w-fit items-center gap-3 rounded-full border border-white/15 bg-forest-800/80 px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-champagne-200 shadow-lg backdrop-blur-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-champagne-300" />
-                Inspired by botanicals · Made for everyday
               </div>
             </div>
           </div>
