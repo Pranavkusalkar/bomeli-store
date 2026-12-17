@@ -17,7 +17,7 @@ export function HowToUseSection() {
           </h2>
           <div className="w-16 h-0.5 bg-champagne-500 mx-auto mt-4 mb-4" />
           <p className="text-ivory-200/70 text-sm sm:text-base leading-relaxed">
-            Follow this simple three-step morning and evening ritual to unlock clean, soft, radiant glass skin.
+            Use as the cleansing step in your routine. Follow the directions on the product label, and avoid direct contact with the eyes.
           </p>
         </div>
 
