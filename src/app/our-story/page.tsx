@@ -114,7 +114,7 @@ export default function OurStoryPage() {
               <div className="absolute aspect-square w-[72%] rounded-full border border-champagne-400/15" />
               <div className="relative z-10 w-[68%] max-w-[330px] drop-shadow-[0_24px_35px_rgba(0,0,0,0.28)]">
                 <Image
-                  src="/brand/product-bottle.png"
+                  src="/brand/website/website/bomeli%20face%20wash%20infographics%201.png"
                   alt="BOMELI Glass Skin Foaming Face Wash"
                   width={561}
                   height={701}
