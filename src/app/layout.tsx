@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Anton, Archivo, Playfair_Display, Plus_Jakarta_Sans } from "next/font/google";
+import { Anton, Archivo, Playfair_Display, Plus_Jakarta_Sans, Noto_Serif_Devanagari } from "next/font/google";
 import "./globals.css";
 
 const anton = Anton({
@@ -24,6 +24,12 @@ const playfair = Playfair_Display({
 const jakarta = Plus_Jakarta_Sans({
   subsets: ["latin"],
   variable: "--font-sans",
+  display: "swap",
+});
+
+const rupee = Noto_Serif_Devanagari({
+  subsets: ["devanagari"],
+  weight: "400",
   display: "swap",
 });
 
@@ -71,7 +77,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }) {
   return (
-    <html lang="en" className={`${anton.variable} ${archivo.variable} ${playfair.variable} ${jakarta.variable}`}>
+    <html lang="en" className={`${anton.variable} ${archivo.variable} ${playfair.variable} ${jakarta.variable} ${rupee.className}`}>
       <body className="antialiased selection:bg-champagne-500 selection:text-forest-900">
         {children}
       </body>
