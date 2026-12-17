@@ -12,7 +12,6 @@ import { IngredientsSection } from "@/components/sections/IngredientsSection";
 import { BrandPhilosophy } from "@/components/sections/BrandPhilosophy";
 import { CustomerReviews } from "@/components/sections/CustomerReviews";
 import { HowToUseSection } from "@/components/sections/HowToUseSection";
-import { FutureExpansionSection } from "@/components/sections/FutureExpansionSection";
 import { WhatsAppFAB } from "@/components/ui/WhatsAppFAB";
 import { Sparkles } from "lucide-react";
 
@@ -91,9 +90,6 @@ export default function HomePage() {
 
         {/* Customer Reviews — rotating design preview with clearly labelled sample content */}
         <CustomerReviews />
-
-        {/* Section G: Expanding Range (Future-Ready Scalable Architecture) */}
-        <FutureExpansionSection />
 
         {/* Footer */}
         <Footer />
