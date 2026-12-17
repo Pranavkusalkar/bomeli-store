@@ -24,7 +24,7 @@ const ingredientImageAlts = [
 
 export function IngredientsSection() {
   return (
-    <section id="ingredients" className="py-16 sm:py-24 bg-forest-900 text-ivory-100 relative overflow-hidden scroll-mt-24">
+    <section id="ingredients" className="pt-16 pb-8 sm:pt-20 sm:pb-8 bg-forest-900 text-ivory-100 relative overflow-hidden scroll-mt-24">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-forest-800/40 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -81,7 +81,7 @@ export function IngredientsSection() {
           })}
         </div>
 
-        <div className="mt-10 sm:mt-12 max-w-3xl mx-auto text-center">
+        <div className="mt-7 sm:mt-8 max-w-3xl mx-auto text-center">
           <div className="w-12 h-px bg-champagne-500/70 mx-auto mb-5" />
           <p className="font-serif text-2xl sm:text-3xl text-ivory-100 mb-3">
             Thoughtfully chosen. Beautifully combined.
