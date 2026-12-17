@@ -117,10 +117,10 @@ export default function OurStoryPage() {
               <div aria-hidden="true" className="absolute -bottom-6 -left-6 h-32 w-32 rounded-full border border-champagne-300/20" />
               <div className="relative overflow-hidden rounded-[1.75rem] border border-champagne-300/35 bg-[#e9e2d2] p-2 shadow-[0_34px_90px_rgba(0,0,0,0.38)] sm:p-3">
                 <Image
-                  src="/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20FULL%20IMAGE%202.png"
+                  src="/brand/website/website/bomeli-story-product-panel.webp"
                   alt="BOMELI Glass Skin Foaming Face Wash presented with aloe vera, grapefruit and botanical ingredients"
-                  width={1464}
-                  height={600}
+                  width={480}
+                  height={355}
                   priority
                   sizes="(max-width: 1024px) 92vw, 590px"
                   className="relative z-10 h-auto w-full rounded-[1.2rem]"
