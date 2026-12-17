@@ -4,9 +4,27 @@ import { Sparkles, Leaf, Droplets, ShieldCheck } from "lucide-react";
 
 const ingredientIcons = [Droplets, Sparkles, ShieldCheck, Droplets, Sparkles, ShieldCheck];
 
+const ingredientImages = [
+  "https://horeecosmetiques.com/cdn/shop/articles/POLYSACCHARIDE-ALOE-VERA_e87be5ac-64db-458b-980a-dbc7f740f7a6.png?v=1751553243",
+  "https://strapi.bellouet.surpuissant.io/uploads/2508_BELLOUET_2_aeabdf7ded.jpeg",
+  "https://us.amorepacific.com/cdn/shop/files/image_01_Art_of_Science.jpg?v=1633034651&width=1200",
+  "https://sexsea.in/cdn/shop/files/2151364854.jpg?v=1753296379&width=1200",
+  "https://www.nouvellepharmac.com/storage/01KF3PJXY4HQ2K42Z5VVD6T2MZ.png",
+  "https://cdn.shopify.com/s/files/1/0697/7037/9419/files/niacinamide-by-soft-edit-skin_1000x.png?v=1768641663",
+];
+
+const ingredientImageAlts = [
+  "Fresh aloe vera leaf with translucent gel",
+  "Fresh pink grapefruit slices with green leaves",
+  "Dew-kissed green tea leaves",
+  "Fresh cucumber slices with water droplets",
+  "Kojic acid powder in a glass laboratory dish",
+  "Clear niacinamide serum in a glass dropper",
+];
+
 export function IngredientsSection() {
   return (
-    <section id="ingredients" className="py-16 sm:py-24 bg-forest-900 text-ivory-100 relative overflow-hidden scroll-mt-24">
+    <section id="ingredients" className="pt-16 pb-8 sm:pt-20 sm:pb-8 bg-forest-900 text-ivory-100 relative overflow-hidden scroll-mt-24">
       <div className="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[700px] h-[700px] bg-forest-800/40 rounded-full blur-3xl pointer-events-none" />
 
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
@@ -29,13 +47,18 @@ export function IngredientsSection() {
             return (
               <article
                 key={ing.name}
-                className="group bg-forest-800/65 border border-forest-700/80 rounded-2xl p-6 sm:p-7 hover:border-champagne-500/60 hover:bg-forest-800 transition duration-300 flex flex-col min-h-[230px]"
+                className="group bg-forest-800/65 border border-forest-700/80 rounded-2xl p-4 sm:p-5 hover:border-champagne-500/60 hover:bg-forest-800 transition duration-300 flex flex-col min-h-[390px]"
               >
-                <div className="flex items-center justify-between mb-5">
-                  <span className="text-[11px] font-mono text-champagne-400 font-semibold px-2.5 py-1 bg-forest-900/80 rounded-md border border-forest-700">
-                    0{idx + 1}
-                  </span>
-                  <IngredientIcon aria-hidden="true" className="w-5 h-5 text-champagne-400/90" />
+                <div className="relative w-full aspect-[16/9] overflow-hidden rounded-xl mb-4 bg-forest-900">
+                  <img
+                    src={ingredientImages[idx]}
+                    alt={ingredientImageAlts[idx]}
+                    loading="lazy"
+                    width="900"
+                    height="506"
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-[1.03]"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-forest-950/35 via-transparent to-transparent pointer-events-none" />
                 </div>
                 <h3 className="font-serif text-xl sm:text-2xl text-ivory-100 mb-1 group-hover:text-champagne-300 transition">
                   {ing.name}
@@ -54,18 +77,6 @@ export function IngredientsSection() {
           })}
         </div>
 
-        <div className="mt-10 sm:mt-12 max-w-3xl mx-auto text-center">
-          <div className="w-12 h-px bg-champagne-500/70 mx-auto mb-5" />
-          <p className="font-serif text-2xl sm:text-3xl text-ivory-100 mb-3">
-            Thoughtfully chosen. Beautifully combined.
-          </p>
-          <p className="text-sm text-ivory-200/70 leading-relaxed">
-            Botanical inspiration meets modern skincare ingredients — a considered approach to your everyday cleansing ritual.
-          </p>
-          <p className="text-[11px] text-ivory-200/45 leading-relaxed mt-5 max-w-2xl mx-auto">
-            Ingredient benefits are based on general cosmetic ingredient properties. Results depend on the complete formulation, ingredient concentration and use; this is a rinse-off cleanser, not a leave-on treatment.
-          </p>
-        </div>
       </div>
     </section>
   );
