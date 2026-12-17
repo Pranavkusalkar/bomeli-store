@@ -5,12 +5,12 @@ import { Sparkles, Leaf, Droplets, ShieldCheck } from "lucide-react";
 const ingredientIcons = [Droplets, Sparkles, ShieldCheck, Droplets, Sparkles, ShieldCheck];
 
 const ingredientImages = [
-  "https://savara-skincare.com/cdn/shop/files/a-serene-flat-lay-photograph-of-a-fresh-_EAbeiG72RNKnqiv4QcefEg_hzKEPsZ7Qxu4KY70HIB26A.png?v=1766944411&width=1445",
+  "https://horeecosmetiques.com/cdn/shop/articles/POLYSACCHARIDE-ALOE-VERA_e87be5ac-64db-458b-980a-dbc7f740f7a6.png?v=1751553243",
   "https://strapi.bellouet.surpuissant.io/uploads/2508_BELLOUET_2_aeabdf7ded.jpeg",
   "https://us.amorepacific.com/cdn/shop/files/image_01_Art_of_Science.jpg?v=1633034651&width=1200",
   "https://sexsea.in/cdn/shop/files/2151364854.jpg?v=1753296379&width=1200",
   "https://www.nouvellepharmac.com/storage/01KF3PJXY4HQ2K42Z5VVD6T2MZ.png",
-  "https://skinnlabglobal.com/cdn/shop/files/niacinamide-rcovery-serum-2.png?v=1691375091&width=1200",
+  "https://cdn.shopify.com/s/files/1/0697/7037/9419/files/niacinamide-by-soft-edit-skin_1000x.png?v=1768641663",
 ];
 
 const ingredientImageAlts = [
