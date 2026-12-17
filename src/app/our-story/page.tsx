@@ -66,72 +66,23 @@ const values = [
   },
 ];
 
-
-
 export default function OurStoryPage() {
   return (
     <StorefrontLayout>
       <div className="overflow-hidden bg-ivory-100">
         <section
-          aria-labelledby="story-hero-title"
-          className="relative isolate bg-forest-900 text-ivory-100"
+          aria-label="BOMELI brand story — inspired by Korea, rooted in India"
+          className="relative w-full overflow-hidden bg-forest-900"
         >
-          <div className="pointer-events-none absolute -right-32 -top-40 h-[28rem] w-[28rem] rounded-full border border-champagne-500/15" />
-          <div className="pointer-events-none absolute -right-16 -top-24 h-[22rem] w-[22rem] rounded-full border border-champagne-500/10" />
-          <div className="relative mx-auto grid max-w-7xl items-center gap-8 px-5 py-16 sm:px-8 sm:py-20 lg:grid-cols-[1.1fr_0.9fr] lg:gap-12 lg:px-10 lg:py-24">
-            <div className="max-w-2xl text-center lg:text-left">
-              <p className="mb-5 inline-flex rounded-full border border-champagne-500/30 bg-forest-800/70 px-4 py-2 text-[10px] font-semibold uppercase tracking-[0.25em] text-champagne-400 sm:text-xs">
-                The story behind BOMELI
-              </p>
-              <h1
-                id="story-hero-title"
-                className="font-serif text-4xl leading-[1.12] tracking-tight text-ivory-100 sm:text-5xl lg:text-6xl"
-              >
-                Inspired by Korea.
-                <span className="mt-1 block text-champagne-300">Rooted in India.</span>
-              </h1>
-              <p className="mx-auto mt-6 max-w-xl text-sm leading-7 text-ivory-200/80 sm:text-base sm:leading-8 lg:mx-0">
-                Two rich skincare perspectives come together in one simple belief:
-                caring for your skin should feel thoughtful, balanced and part of
-                everyday life.
-              </p>
-              <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row lg:justify-start">
-                <Link
-                  href="/shop#product-details"
-                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-champagne-500 px-7 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-forest-900 transition hover:bg-champagne-400 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-300"
-                >
-                  Discover our skincare <ArrowRight className="h-4 w-4" />
-                </Link>
-                <Link
-                  href="/shop#ingredients"
-                  className="inline-flex min-h-12 items-center justify-center rounded-full border border-ivory-100/35 px-7 py-3 text-xs font-semibold uppercase tracking-[0.14em] text-ivory-100 transition hover:border-champagne-400 hover:text-champagne-300 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne-300"
-                >
-                  Explore ingredients
-                </Link>
-              </div>
-            </div>
-
-            <div className="relative mx-auto w-full max-w-[560px] lg:max-w-[590px]">
-              <div aria-hidden="true" className="absolute -inset-7 rounded-[2.5rem] bg-[radial-gradient(ellipse_at_center,rgba(215,196,154,0.26),transparent_68%)] blur-2xl" />
-              <div aria-hidden="true" className="absolute -right-5 -top-5 h-28 w-28 rounded-full border border-champagne-300/30" />
-              <div aria-hidden="true" className="absolute -bottom-6 -left-6 h-32 w-32 rounded-full border border-champagne-300/20" />
-              <div className="relative overflow-hidden rounded-[1.75rem] border border-champagne-300/35 bg-[#e9e2d2] p-2 shadow-[0_34px_90px_rgba(0,0,0,0.38)] sm:p-3">
-                <Image
-                  src="/brand/website/website/bomeli-story-product-panel.webp"
-                  alt="BOMELI Glass Skin Foaming Face Wash presented with aloe vera, grapefruit and botanical ingredients"
-                  width={480}
-                  height={355}
-                  priority
-                  sizes="(max-width: 1024px) 92vw, 590px"
-                  className="relative z-10 h-auto w-full rounded-[1.2rem]"
-                />
-              </div>
-              <div className="relative z-20 ml-auto mt-4 flex w-fit items-center gap-3 rounded-full border border-white/15 bg-forest-800/80 px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-champagne-200 shadow-lg backdrop-blur-sm">
-                <span className="h-1.5 w-1.5 rounded-full bg-champagne-300" />
-                Inspired by botanicals · Made for everyday
-              </div>
-            </div>
-          </div>
+          <Image
+            src="/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20FULL%20IMAGE%202.png"
+            alt="BOMELI Glass Skin Foaming Face Wash with aloe vera, grapefruit and botanical ingredients, inspired by Korea and rooted in India"
+            width={1950}
+            height={750}
+            priority
+            sizes="100vw"
+            className="block h-auto w-full"
+          />
         </section>
 
         <section
@@ -222,7 +173,6 @@ export default function OurStoryPage() {
             </div>
           </div>
         </section>
-
 
         <section
           aria-labelledby="values-title"
