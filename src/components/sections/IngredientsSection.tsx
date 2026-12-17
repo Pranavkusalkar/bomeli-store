@@ -30,14 +30,14 @@ export function IngredientsSection() {
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         <div className="text-center max-w-3xl mx-auto mb-10 sm:mb-14">
           <span className="text-xs uppercase tracking-widest text-champagne-400 font-semibold px-3 py-1 bg-forest-800 rounded-full inline-block mb-3 border border-forest-700">
-            Thoughtfully selected ingredients
+            INSIDE THE FORMULA
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-ivory-100 tracking-tight">
-            The Science Behind Our Ingredients
+            Six ingredients, chosen with purpose
           </h2>
           <div className="w-16 h-0.5 bg-champagne-500 mx-auto mt-4 mb-4" />
           <p className="text-ivory-200/75 text-sm sm:text-base leading-relaxed">
-            Six ingredients. One thoughtful skincare ritual. Discover the role each botanical extract and modern skincare active plays in our daily cleanser.
+            A closer look at the botanical extracts and skincare ingredients featured in the BOMELI foaming face wash.
           </p>
         </div>
 
