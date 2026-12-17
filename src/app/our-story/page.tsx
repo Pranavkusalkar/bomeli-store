@@ -111,24 +111,36 @@ export default function OurStoryPage() {
               </div>
             </div>
 
-            <div className="relative mx-auto flex w-full max-w-md items-center justify-center lg:max-w-none">
-              <div className="absolute aspect-square w-[88%] rounded-full border border-champagne-400/25 bg-forest-800/60" />
-              <div className="absolute aspect-square w-[72%] rounded-full border border-champagne-400/15" />
-              <div className="relative z-10 flex h-[min(68vh,440px)] w-full items-center justify-center">
+            <div className="relative mx-auto w-full max-w-[430px] lg:max-w-[460px]">
+              <div
+                aria-hidden="true"
+                className="absolute -inset-6 rounded-[3rem] bg-[radial-gradient(ellipse_at_center,rgba(215,196,154,0.18),transparent_68%)] blur-2xl"
+              />
+              <div className="relative isolate flex aspect-[4/5] items-center justify-center overflow-hidden rounded-[2rem] border border-champagne-400/25 bg-[linear-gradient(145deg,#f5f0e6_0%,#e9e0cf_52%,#d9cbb0_100%)] shadow-[0_30px_80px_rgba(0,0,0,0.28)]">
+                <div
+                  aria-hidden="true"
+                  className="absolute -left-12 top-8 h-64 w-40 rotate-[-24deg] rounded-full bg-[radial-gradient(ellipse,rgba(89,119,73,0.18),transparent_70%)] blur-2xl"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute -right-12 bottom-8 h-64 w-40 rotate-[24deg] rounded-full bg-[radial-gradient(ellipse,rgba(89,119,73,0.16),transparent_70%)] blur-2xl"
+                />
+                <div className="absolute bottom-[9%] left-[18%] right-[18%] h-8 rounded-full bg-forest-900/15 blur-xl" />
                 <Image
                   src={bottleCutout}
-                  alt="BOMELI Glass Skin Foaming Face Wash bottle"
+                  alt="BOMELI Glass Skin Foaming Face Wash, 100 ml"
                   width={150}
                   height={514}
                   priority
                   unoptimized
-                  sizes="(max-width: 1024px) 48vw, 220px"
-                  className="h-full w-auto max-w-[48%] object-contain drop-shadow-[0_24px_35px_rgba(0,0,0,0.28)]"
+                  sizes="(max-width: 1024px) 72vw, 330px"
+                  className="relative z-10 h-[82%] w-auto max-w-[58%] object-contain drop-shadow-[0_22px_24px_rgba(22,35,24,0.26)]"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-[#c9b895]/30 to-transparent"
                 />
               </div>
-              <p className="absolute bottom-1 left-1/2 z-20 w-full -translate-x-1/2 text-center text-[9px] font-medium uppercase tracking-[0.24em] text-champagne-300/80 sm:bottom-0">
-                A thoughtful daily skincare ritual
-              </p>
             </div>
           </div>
         </section>
