@@ -5,10 +5,10 @@ import { Sparkles } from "lucide-react";
 
 export function HowToUseSection() {
   return (
-    <section id="how-to-use" className="py-16 sm:py-20 bg-forest-900 text-ivory-100 relative">
+    <section id="how-to-use" className="pt-8 pb-14 sm:pt-10 sm:pb-16 bg-forest-900 text-ivory-100 relative">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
-        <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
+        <div className="text-center max-w-2xl mx-auto mb-8 sm:mb-9">
           <span className="text-xs uppercase tracking-widest text-champagne-400 font-semibold px-3 py-1 bg-forest-800 rounded-full inline-block mb-3 border border-forest-700">
             Daily Ritual Guide
           </span>
@@ -22,11 +22,11 @@ export function HowToUseSection() {
         </div>
 
         {/* 3 Step Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-5 sm:gap-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-4 gap-4 sm:gap-5">
           {BOMELI_PRODUCT.howToUse.map((item) => (
             <div
               key={item.step}
-              className="bg-forest-800/60 border border-forest-700 rounded-3xl p-6 sm:p-7 relative space-y-3 hover:border-champagne-500/40 transition"
+              className="bomeli-step-card bg-forest-800/60 border border-forest-700 rounded-3xl p-5 sm:p-6 relative space-y-3 hover:border-champagne-500/40 transition"
             >
               <div className="flex items-center justify-between">
                 <span className="font-serif text-3xl font-bold text-champagne-400">
@@ -42,7 +42,7 @@ export function HowToUseSection() {
                   alt={`BOMELI face wash ritual step ${item.step}`}
                   fill
                   sizes="(max-width: 768px) 90vw, 33vw"
-                  className="object-cover"
+                  className="object-cover transition-transform duration-700 hover:scale-105"
                 />
               </div>
               <h3 className="font-serif text-xl font-bold text-ivory-100">
