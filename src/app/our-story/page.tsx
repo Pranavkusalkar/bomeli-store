@@ -111,31 +111,25 @@ export default function OurStoryPage() {
               </div>
             </div>
 
-            <div className="relative mx-auto w-full max-w-[430px] lg:max-w-[460px]">
-              <div
-                aria-hidden="true"
-                className="absolute -inset-8 rounded-[3rem] bg-[radial-gradient(ellipse_at_center,rgba(215,196,154,0.28),transparent_66%)] blur-2xl"
-              />
-              <div className="absolute -right-5 top-8 z-20 h-28 w-28 rounded-full border border-champagne-300/35" aria-hidden="true" />
-              <div className="relative isolate aspect-[4/5] overflow-hidden rounded-[2rem] border border-champagne-300/40 bg-[#e9e2d2] shadow-[0_34px_90px_rgba(0,0,0,0.38)]">
+            <div className="relative mx-auto w-full max-w-[560px] lg:max-w-[590px]">
+              <div aria-hidden="true" className="absolute -inset-7 rounded-[2.5rem] bg-[radial-gradient(ellipse_at_center,rgba(215,196,154,0.26),transparent_68%)] blur-2xl" />
+              <div aria-hidden="true" className="absolute -right-5 -top-5 h-28 w-28 rounded-full border border-champagne-300/30" />
+              <div aria-hidden="true" className="absolute -bottom-6 -left-6 h-32 w-32 rounded-full border border-champagne-300/20" />
+              <div className="relative overflow-hidden rounded-[1.75rem] border border-champagne-300/35 bg-[#e9e2d2] p-2 shadow-[0_34px_90px_rgba(0,0,0,0.38)] sm:p-3">
                 <Image
                   src="/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20FULL%20IMAGE%202.png"
-                  alt="BOMELI Glass Skin Foaming Face Wash with aloe vera and botanical ingredients"
-                  fill
+                  alt="BOMELI Glass Skin Foaming Face Wash presented with aloe vera, grapefruit and botanical ingredients"
+                  width={1464}
+                  height={600}
                   priority
-                  sizes="(max-width: 1024px) 82vw, 430px"
-                  className="object-cover object-left"
+                  sizes="(max-width: 1024px) 92vw, 590px"
+                  className="relative z-10 h-auto w-full rounded-[1.2rem]"
                 />
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-forest-950/55 via-transparent to-ivory-100/5" />
-                <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-3">
-                  <div>
-                    <p className="text-[9px] font-semibold uppercase tracking-[0.24em] text-white/75">BOMELI · DAILY CLEANSER</p>
-                    <p className="mt-1 font-serif text-xl text-white">Botanical meets modern care.</p>
-                  </div>
-                  <span className="shrink-0 rounded-full border border-white/45 bg-forest-950/35 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.14em] text-white backdrop-blur-sm">100 ml</span>
-                </div>
               </div>
-              <div className="absolute -bottom-5 -left-5 -z-0 h-24 w-24 rounded-full border border-champagne-300/25" aria-hidden="true" />
+              <div className="relative z-20 ml-auto mt-4 flex w-fit items-center gap-3 rounded-full border border-white/15 bg-forest-800/80 px-4 py-2 text-[9px] font-semibold uppercase tracking-[0.2em] text-champagne-200 shadow-lg backdrop-blur-sm">
+                <span className="h-1.5 w-1.5 rounded-full bg-champagne-300" />
+                Inspired by botanicals · Made for everyday
+              </div>
             </div>
           </div>
         </section>
@@ -179,19 +173,6 @@ export default function OurStoryPage() {
                 rituals that help you care for yourself.
               </p>
             </div>
-          </div>
-        </section>
-
-        <section aria-label="BOMELI botanical skincare inspiration" className="bg-ivory-100 px-5 pb-12 sm:px-8 sm:pb-16">
-          <div className="mx-auto max-w-7xl overflow-hidden rounded-3xl border border-sage-200 shadow-sm">
-            <Image
-              src="/brand/website/website/bomeli%20facewash%20a%2B%20%20PREMIUM%20FULL%20IMAGE%202.png"
-              alt="BOMELI Glass Skin Foaming Face Wash presented with aloe vera, grapefruit and fresh botanical ingredients"
-              width={1464}
-              height={600}
-              sizes="(max-width: 1280px) 100vw, 1280px"
-              className="h-auto w-full"
-            />
           </div>
         </section>
 
