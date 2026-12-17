@@ -38,7 +38,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://bomeli.in"),
   title: "BOMELI SKIN & HAIR CARE — Botanical Luxury Skincare",
   description:
-    "Discover BOMELI Glass Skin Foaming Face Wash (100ml / ₹449). Enriched with Aloe Vera, Grapefruit, Green Tea, Cucumber, Kojic Acid, and Niacinamide for effortless daily radiance.",
+    "Meet BOMELI Glass Skin Foaming Face Wash, a 100 ml daily cleanser featuring aloe vera, grapefruit, green tea, cucumber, kojic acid and niacinamide.",
   keywords: [
     "BOMELI",
     "BOMELI Skin & Hair Care",
@@ -50,7 +50,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "BOMELI SKIN & HAIR CARE — Glass Skin Foaming Face Wash",
     description:
-      "A more thoughtful daily ritual. 100ml botanical micro-foaming face wash enriched with 6 active skin-nourishing extracts.",
+      "A daily foaming face wash featuring six selected botanical and skincare ingredients.",
     url: "https://bomeli.in",
     siteName: "BOMELI SKIN & HAIR CARE",
     images: [

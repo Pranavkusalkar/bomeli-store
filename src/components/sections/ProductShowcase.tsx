@@ -4,7 +4,7 @@ import React, { useEffect, useState } from "react";
 import Image from "next/image";
 import { BOMELI_PRODUCT } from "@/data/products";
 import { useCart } from "@/context/CartContext";
-import { ShoppingBag, Zap, Check, Sparkles, Shield, Droplets, Leaf, Star } from "lucide-react";
+import { ShoppingBag, Zap, Check, Sparkles, Shield, Droplets, Leaf } from "lucide-react";
 
 export function ProductShowcase() {
   const { addToCart, buyNow } = useCart();
@@ -103,7 +103,7 @@ export function ProductShowcase() {
           </h2>
           <div className="w-16 h-0.5 bg-champagne-500 mx-auto mt-4 mb-4" />
           <p className="text-forest-600/80 text-sm sm:text-base leading-relaxed">
-            Crafted for an effortless morning awakening and a calming evening cleanse. Blending botanical extracts with modern skincare actives for a thoughtful daily cleanse.
+            A daily foaming cleanser featuring six selected ingredients: aloe vera, grapefruit, green tea, cucumber, kojic acid and niacinamide.
           </p>
         </div>
 
@@ -115,7 +115,7 @@ export function ProductShowcase() {
             <div className="relative w-full max-w-md aspect-[4/5] rounded-2xl bg-white p-4 sm:p-6 flex items-center justify-center border border-sage-200/60 shadow-inner group overflow-hidden">
               <div className="absolute top-4 left-4 z-10 flex flex-col gap-2">
                 <span className="bg-forest-800 text-ivory-100 text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full shadow-sm">
-                  100% Genuine Formula
+                  Daily foaming cleanser
                 </span>
                 <span className="bg-champagne-500/90 text-forest-900 text-[10px] font-bold tracking-widest uppercase px-3 py-1 rounded-full shadow-sm">
                   100 ml / 3.38 fl. oz.
@@ -175,21 +175,12 @@ export function ProductShowcase() {
               <h3 className="font-serif text-3xl sm:text-4xl text-forest-900">
                 Glass Skin Foaming Face Wash
               </h3>
-              <div className="flex flex-wrap items-center justify-between gap-3" aria-label="BOMELI community rating: 4.9 out of 5, 1,500 plus community members">
-                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
-                  <span className="flex items-center gap-0.5 text-champagne-600" aria-hidden="true">
-                    {Array.from({ length: 5 }).map((_, index) => (
-                      <Star key={index} className="h-4 w-4 fill-current" />
-                    ))}
-                  </span>
-                  <span className="text-sm font-semibold text-forest-800">4.9/5</span>
-                  <span className="text-sm text-forest-600">·</span>
-                  <span className="text-sm text-forest-600">1,500+ community</span>
-                </div>
-                <span className="inline-flex items-center rounded-full border border-sage-200 bg-ivory-50 px-3 py-1.5 text-xs font-semibold tracking-wide text-forest-700">
-                  100 ml / 3.38 fl. oz.
-                </span>
-              </div>
+              <p className="text-sm leading-7 text-forest-600">
+                A simple first step in your daily routine, made for a fresh, comfortable-feeling cleanse.
+              </p>
+              <span className="inline-flex items-center rounded-full border border-sage-200 bg-ivory-50 px-3 py-1.5 text-xs font-semibold tracking-wide text-forest-700">
+                100 ml / 3.38 fl. oz.
+              </span>
             </div>
 
             {/* Price block */}
@@ -212,15 +203,15 @@ export function ProductShowcase() {
               </div>
               <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-ivory-50 border border-sage-200/80 text-xs text-forest-800">
                 <Droplets className="w-4 h-4 text-forest-600 flex-shrink-0" />
-                <span>Micro-Foaming Action</span>
+                <span>Foaming pump format</span>
               </div>
               <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-ivory-50 border border-sage-200/80 text-xs text-forest-800">
                 <Sparkles className="w-4 h-4 text-forest-600 flex-shrink-0" />
-                <span>Glass Skin Radiance</span>
+                <span>Fresh, clean-feeling skin</span>
               </div>
               <div className="flex items-center gap-2.5 p-2.5 rounded-xl bg-ivory-50 border border-sage-200/80 text-xs text-forest-800">
                 <Shield className="w-4 h-4 text-forest-600 flex-shrink-0" />
-                <span>pH Balanced & Gentle</span>
+                <span>Made for daily cleansing</span>
               </div>
             </div>
 

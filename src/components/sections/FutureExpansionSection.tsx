@@ -10,11 +10,11 @@ export function FutureExpansionSection() {
         
         <div className="text-center max-w-2xl mx-auto mb-10 sm:mb-12">
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-forest-900 tracking-tight">
-            The Expanding BOMELI Range
+            The BOMELI collection
           </h2>
           <div className="w-16 h-0.5 bg-champagne-500 mx-auto mt-4 mb-4" />
           <p className="text-forest-600/80 text-sm sm:text-base leading-relaxed">
-            While our flagship Glass Skin Foaming Face Wash is currently the single available confirmed product, BOMELI is expanding into full luxury skincare and haircare routines.
+            Our first available product is the Glass Skin Foaming Face Wash. We’ll share updates here as new products become available.
           </p>
         </div>
 

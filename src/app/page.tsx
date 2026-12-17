@@ -12,15 +12,14 @@ import { IngredientsSection } from "@/components/sections/IngredientsSection";
 import { BrandPhilosophy } from "@/components/sections/BrandPhilosophy";
 import { CustomerReviews } from "@/components/sections/CustomerReviews";
 import { HowToUseSection } from "@/components/sections/HowToUseSection";
-import { FutureExpansionSection } from "@/components/sections/FutureExpansionSection";
 import { WhatsAppFAB } from "@/components/ui/WhatsAppFAB";
 import { Sparkles } from "lucide-react";
 
 export default function HomePage() {
   const heroQuestions = [
-    { text: "Ready for a Fresh Start?", link: "#product-details" },
-    { text: "Discover Your Daily Ritual.", link: "#product-details" },
-    { text: "A Better Cleansing Experience.", link: "#product-details" },
+    { text: "A softer cleanse.", link: "#product-details" },
+    { text: "Botanicals meet modern care.", link: "#product-details" },
+    { text: "Make room for a daily ritual.", link: "#product-details" },
   ];
 
   return (
@@ -34,7 +33,7 @@ export default function HomePage() {
         <div id="hero" className="relative">
           <PendulumHero
             questions={heroQuestions}
-            answer="WE GOT YOU."
+            answer="MEET YOUR DAILY CLEANSER."
             answerLink="#product-details"
             speed={1.0}
             tileScale={1.0}
@@ -63,14 +62,14 @@ export default function HomePage() {
                   className="px-8 py-3.5 rounded-full bg-champagne-500 hover:bg-champagne-400 text-forest-900 font-bold text-xs uppercase tracking-widest transition duration-300 shadow-xl flex items-center gap-2"
                 >
                   <Sparkles className="w-3.5 h-3.5" />
-                  <span>Discover The Face Wash</span>
+                  <span>Shop the face wash</span>
                 </a>
 
                 <a
                   href="#ingredients"
                   className="px-7 py-3.5 rounded-full border border-champagne-500/50 hover:bg-forest-800 text-ivory-100 font-medium text-xs uppercase tracking-widest transition duration-300"
                 >
-                  Explore Ingredients
+                  Meet the ingredients
                 </a>
               </div>
             </div>
@@ -91,9 +90,6 @@ export default function HomePage() {
 
         {/* Customer Reviews — rotating design preview with clearly labelled sample content */}
         <CustomerReviews />
-
-        {/* Section G: Expanding Range (Future-Ready Scalable Architecture) */}
-        <FutureExpansionSection />
 
         {/* Footer */}
         <Footer />

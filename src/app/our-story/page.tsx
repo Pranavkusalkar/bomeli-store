@@ -175,13 +175,13 @@ export default function OurStoryPage() {
           <div className="mx-auto max-w-7xl">
             <div className="mx-auto mb-10 max-w-3xl text-center sm:mb-14">
               <p className="text-[10px] font-semibold uppercase tracking-[0.25em] text-champagne-700 sm:text-xs">
-                Two traditions. One thoughtful approach.
+                The influences behind BOMELI
               </p>
               <h2
                 id="inspirations-title"
                 className="mt-4 font-serif text-3xl leading-tight text-forest-900 sm:text-4xl lg:text-5xl"
               >
-                Where our inspiration comes from.
+                A point of view shaped by two traditions.
               </h2>
               <p className="mt-5 text-sm leading-7 text-forest-700 sm:text-base">
                 These are the ideas that guide the way we think about everyday

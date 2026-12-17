@@ -13,11 +13,11 @@ export function HowToUseSection() {
             Daily Ritual Guide
           </span>
           <h2 className="font-serif text-3xl sm:text-4xl lg:text-5xl text-ivory-100 tracking-tight">
-            How to Use BOMELI Foaming Wash
+            How to use your face wash
           </h2>
           <div className="w-16 h-0.5 bg-champagne-500 mx-auto mt-4 mb-4" />
           <p className="text-ivory-200/70 text-sm sm:text-base leading-relaxed">
-            Follow this simple three-step morning and evening ritual to unlock clean, soft, radiant glass skin.
+            Use as the cleansing step in your routine. Follow the directions on the product label, and avoid direct contact with the eyes.
           </p>
         </div>
 
