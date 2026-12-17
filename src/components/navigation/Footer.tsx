@@ -10,15 +10,15 @@ export function Footer() {
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-3 gap-6 text-center md:text-left">
           <div className="flex items-center justify-center md:justify-start gap-3">
             <div className="w-10 h-10 rounded-full bg-forest-700/60 flex items-center justify-center text-champagne-400"><ShieldCheck className="w-5 h-5" /></div>
-            <div><h4 className="text-sm font-semibold text-ivory-100 font-serif">Original Botanical Formulation</h4><p className="text-xs text-ivory-200/60">6 authentic herbal and skin-clarifying extracts</p></div>
+            <div><h4 className="text-sm font-semibold text-ivory-100 font-serif">Six featured ingredients</h4><p className="text-xs text-ivory-200/60">Botanical extracts and modern skincare actives</p></div>
           </div>
           <div className="flex items-center justify-center md:justify-start gap-3">
             <div className="w-10 h-10 rounded-full bg-forest-700/60 flex items-center justify-center text-champagne-400"><MessageCircle className="w-5 h-5" /></div>
-            <div><h4 className="text-sm font-semibold text-ivory-100 font-serif">Direct WhatsApp Concierge</h4><p className="text-xs text-ivory-200/60">+91 7028276964 for personal order assistance</p></div>
+            <div><h4 className="text-sm font-semibold text-ivory-100 font-serif">Customer care on WhatsApp</h4><p className="text-xs text-ivory-200/60">+91 7028276964 for product and order support</p></div>
           </div>
           <div className="flex items-center justify-center md:justify-start gap-3">
             <div className="w-10 h-10 rounded-full bg-forest-700/60 flex items-center justify-center text-champagne-400"><HeartHandshake className="w-5 h-5" /></div>
-            <div><h4 className="text-sm font-semibold text-ivory-100 font-serif">Made for Everyday Rituals</h4><p className="text-xs text-ivory-200/60">Gentle pH-balanced formula suited for men & women</p></div>
+            <div><h4 className="text-sm font-semibold text-ivory-100 font-serif">A simple daily cleanse</h4><p className="text-xs text-ivory-200/60">A foaming face wash for your daily routine</p></div>
           </div>
         </div>
       </div>
@@ -29,7 +29,7 @@ export function Footer() {
             <Link href="/" aria-label="BOMELI home" className="relative block w-52 h-14">
               <Image src="/brand/bomeli-logo-transparent.png" alt="BOMELI SKIN & HAIR CARE" fill className="object-contain filter brightness-0 invert" />
             </Link>
-            <p className="text-xs leading-relaxed text-ivory-200/75 max-w-sm">BOMELI is dedicated to thoughtful daily skincare rituals. Powered by botanicals and skin-nurturing vitamins, crafted to inspire quiet confidence and effortless glass skin radiance.</p>
+            <p className="text-xs leading-relaxed text-ivory-200/75 max-w-sm">BOMELI brings together Korean skincare inspiration, India's botanical heritage and contemporary cosmetic ingredients. Our aim is simple: thoughtful products for everyday care.</p>
             <div className="flex items-center gap-4 pt-2">
               <a href="https://www.instagram.com/Bomeli_Skincare/" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-forest-800 flex items-center justify-center text-champagne-400 hover:bg-forest-700 hover:text-ivory-100 transition" aria-label="Follow BOMELI on Instagram"><Instagram className="w-4 h-4" /></a>
               <a href="https://wa.me/917028276964" target="_blank" rel="noopener noreferrer" className="w-9 h-9 rounded-full bg-forest-800 flex items-center justify-center text-[#25D366] hover:bg-[#25D366] hover:text-white transition" aria-label="Chat with BOMELI on WhatsApp"><MessageCircle className="w-4 h-4" /></a>
@@ -72,7 +72,7 @@ export function Footer() {
         </div>
         <div className="mt-14 pt-8 border-t border-forest-800 text-xs text-ivory-200/50 flex flex-col md:flex-row items-center justify-between gap-4">
           <p>© {new Date().getFullYear()} BOMELI SKIN & HAIR CARE. All rights reserved.</p>
-          <p className="text-[11px] text-ivory-200/40">Crafted for pure, luminous everyday skin. Online-only exclusive store.</p>
+          <p className="text-[11px] text-ivory-200/40">Thoughtful skincare, made for everyday.</p>
         </div>
       </div>
     </footer>
