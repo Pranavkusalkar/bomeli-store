@@ -56,6 +56,6 @@
 
 /* Serif rupee glyph: prevents the browser from substituting a mismatched fallback symbol. */
 .font-rupee-symbol {
-  font-family: "Noto Serif Devanagari", serif;
+  font-family: var(--font-rupee), serif;
   font-weight: 400;
 }
