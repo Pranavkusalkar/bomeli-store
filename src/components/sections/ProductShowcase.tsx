@@ -193,11 +193,11 @@ export function ProductShowcase() {
             </div>
 
             {/* Price block */}
-            <div className="flex items-baseline gap-3 pb-4 border-b border-sage-200">
-              <span className="font-serif text-5xl sm:text-6xl font-normal leading-none tracking-tight text-forest-900"><span className="font-rupee-symbol">₹</span>{shopifyPrice}</span>
-              <span className="text-sm text-forest-500 line-through"><span className="font-rupee-symbol">₹</span>{shopifyCompareAtPrice}</span>
-              <span className="text-[10px] uppercase tracking-wider font-bold text-forest-900 bg-champagne-400 px-2.5 py-1 rounded-full">{shopifyCompareAtPrice > shopifyPrice ? `${Math.round(((shopifyCompareAtPrice - shopifyPrice) / shopifyCompareAtPrice) * 100)}% OFF` : ""}</span>
-              <span className="w-full text-xs uppercase tracking-wider text-forest-600/80 font-medium">INR (Inclusive of all taxes)</span>
+            <div className="flex flex-wrap items-center gap-x-3 gap-y-2 pb-4 border-b border-sage-200">
+              <span className="inline-flex items-baseline whitespace-nowrap font-serif text-4xl sm:text-4xl font-normal leading-none tracking-tight text-forest-900">₹{shopifyPrice}</span>
+              <span className="inline-flex items-baseline whitespace-nowrap text-sm font-medium text-forest-500 line-through">₹{shopifyCompareAtPrice}</span>
+              <span className="shrink-0 text-[10px] uppercase tracking-wider font-bold text-forest-900 bg-champagne-400 px-2.5 py-1 rounded-full">{shopifyCompareAtPrice > shopifyPrice ? `${Math.round(((shopifyCompareAtPrice - shopifyPrice) / shopifyCompareAtPrice) * 100)}% OFF` : ""}</span>
+              <span className="text-[11px] uppercase tracking-wider text-forest-600/80 font-medium">INR (Inclusive of all taxes)</span>
             </div>
 
             <a href="#ingredients" className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-widest text-forest-800 hover:text-champagne-700 underline underline-offset-4 decoration-champagne-500/70">
