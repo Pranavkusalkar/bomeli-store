@@ -52,3 +52,10 @@
   backdrop-filter: blur(16px);
   -webkit-backdrop-filter: blur(16px);
 }
+
+
+/* Serif rupee glyph: prevents the browser from substituting a mismatched fallback symbol. */
+.font-rupee-symbol {
+  font-family: "Noto Serif Devanagari", serif;
+  font-weight: 400;
+}
