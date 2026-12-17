@@ -175,24 +175,26 @@ export function ProductShowcase() {
               <h3 className="font-serif text-3xl sm:text-4xl text-forest-900">
                 Glass Skin Foaming Face Wash
               </h3>
-              <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5" aria-label="BOMELI community rating: 4.9 out of 5, 1,500 plus community members">
-                <span className="flex items-center gap-0.5 text-champagne-600" aria-hidden="true">
-                  {Array.from({ length: 5 }).map((_, index) => (
-                    <Star key={index} className="h-3.5 w-3.5 fill-current" />
-                  ))}
+              <div className="flex flex-wrap items-center justify-between gap-3" aria-label="BOMELI community rating: 4.9 out of 5, 1,500 plus community members">
+                <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5">
+                  <span className="flex items-center gap-0.5 text-champagne-600" aria-hidden="true">
+                    {Array.from({ length: 5 }).map((_, index) => (
+                      <Star key={index} className="h-4 w-4 fill-current" />
+                    ))}
+                  </span>
+                  <span className="text-sm font-semibold text-forest-800">4.9/5</span>
+                  <span className="text-sm text-forest-600">·</span>
+                  <span className="text-sm text-forest-600">1,500+ community</span>
+                </div>
+                <span className="inline-flex items-center rounded-full border border-sage-200 bg-ivory-50 px-3 py-1.5 text-xs font-semibold tracking-wide text-forest-700">
+                  100 ml / 3.38 fl. oz.
                 </span>
-                <span className="text-xs font-semibold text-forest-800">4.9/5</span>
-                <span className="text-xs text-forest-600">·</span>
-                <span className="text-xs text-forest-600">1,500+ community</span>
               </div>
-              <p className="text-sm text-forest-600 font-medium">
-                Volume: 100 ml | 3.38 fl. oz.
-              </p>
             </div>
 
             {/* Price block */}
             <div className="flex items-baseline gap-3 pb-4 border-b border-sage-200">
-              <span className="font-serif text-4xl font-bold text-forest-900">₹{shopifyPrice}</span>
+              <span className="font-serif text-5xl sm:text-6xl font-bold leading-none text-forest-900">₹{shopifyPrice}</span>
               <span className="text-sm text-forest-500 line-through">₹{shopifyCompareAtPrice}</span>
               <span className="text-[10px] uppercase tracking-wider font-bold text-forest-900 bg-champagne-400 px-2.5 py-1 rounded-full">{shopifyCompareAtPrice > shopifyPrice ? `${Math.round(((shopifyCompareAtPrice - shopifyPrice) / shopifyCompareAtPrice) * 100)}% OFF` : ""}</span>
               <span className="w-full text-xs uppercase tracking-wider text-forest-600/80 font-medium">INR (Inclusive of all taxes)</span>
