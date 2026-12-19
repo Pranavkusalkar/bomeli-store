@@ -73,7 +73,7 @@ export function CartDrawer() {
             </div>
 
             {/* Cart Contents */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-6">
+            <div className="flex-1 overflow-y-auto p-5 space-y-4">
               {cart.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-12">
                   <div className="w-16 h-16 rounded-full bg-sage-200/50 flex items-center justify-center text-forest-600 mb-4">
@@ -95,7 +95,7 @@ export function CartDrawer() {
                   {cart.map((item) => (
                     <div
                       key={item.product.id}
-                      className="p-4 bg-white rounded-xl border border-sage-200/60 shadow-sm flex gap-4 items-center"
+                      className="p-3 bg-white rounded-xl border border-sage-200/60 flex gap-3 items-center"
                     >
                       <div className="relative w-16 h-20 bg-ivory-200/60 rounded-lg overflow-hidden flex-shrink-0 flex items-center justify-center">
                         <Image
@@ -150,41 +150,40 @@ export function CartDrawer() {
                 </div>
               )}
               {totalItems === 1 && (
-                <div className="relative overflow-hidden rounded-2xl border border-champagne-500/60 bg-gradient-to-br from-forest-800 via-forest-800 to-forest-900 p-5 text-ivory-100 shadow-lg">
-                  <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full border border-champagne-400/20" />
-                  <div className="relative">
-                    <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-champagne-300/40 bg-champagne-300/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-champagne-200">
-                      <Sparkles className="h-3.5 w-3.5" /> Christmas · New Year Special
-                    </div>
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-champagne-300">The season of giving looks good on you</p>
-                    <h3 className="mt-2 font-serif text-3xl leading-tight">Double the glow.<br />Celebrate for less.</h3>
-                    <p className="mt-2 text-sm text-ivory-100/85">Add one more Glass Skin Foaming Face Wash and enjoy both bottles at a festive price.</p>
-                    <div className="mt-3 flex items-baseline gap-2">
-                      <span className="font-serif text-3xl font-bold text-champagne-300">₹699</span>
-                      <span className="text-sm text-ivory-100/60 line-through">₹898</span>
-                      <span className="rounded-full bg-champagne-400/15 px-2 py-1 text-[10px] font-semibold text-champagne-200">SAVE ₹199</span>
-                    </div>
-                    <button
-                      onClick={() => updateQuantity(cart[0].product.id, 2)}
-                      className="mt-4 w-full rounded-xl bg-champagne-400 px-4 py-3 text-sm font-bold tracking-wide text-forest-900 transition hover:bg-champagne-300"
-                    >
-                      Unlock festive offer · ₹699 <ArrowRight className="ml-1 inline h-4 w-4" />
-                    </button>
-                    <p className="mt-2 text-center text-[10px] font-medium tracking-wide text-ivory-100/70">A limited-season treat · Free standard delivery on prepaid orders</p>
+                <div className="rounded-xl border border-champagne-500/50 bg-[#f3eddb] p-4 text-forest-900">
+                  <div className="flex items-center justify-between gap-2">
+                    <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-forest-700">Christmas & New Year special</span>
+                    <span className="rounded-full bg-forest-800 px-2 py-1 text-[9px] font-semibold uppercase tracking-wide text-champagne-200">Save ₹199</span>
                   </div>
+                  <div className="mt-2 flex items-center justify-between gap-3">
+                    <div className="min-w-0">
+                      <h3 className="font-serif text-xl leading-tight">A festive duo for ₹699</h3>
+                      <p className="mt-1 text-xs text-forest-700/80">Add one more bottle. That’s two for less.</p>
+                    </div>
+                    <div className="shrink-0 text-right">
+                      <p className="font-serif text-2xl font-semibold text-forest-900">₹699</p>
+                      <p className="text-[11px] text-forest-600/70 line-through">₹898</p>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => updateQuantity(cart[0].product.id, 2)}
+                    className="mt-3 w-full rounded-lg bg-forest-800 px-4 py-2.5 text-xs font-semibold tracking-wide text-ivory-100 transition hover:bg-forest-900"
+                  >
+                    Add second bottle <ArrowRight className="ml-1 inline h-3.5 w-3.5" />
+                  </button>
                 </div>
               )}
               {totalItems >= 2 && (
-                <div className="rounded-xl border border-sage-300 bg-sage-100/70 p-3 text-sm text-forest-800">
-                  <p className="font-semibold">✨ Christmas & New Year offer unlocked!</p>
-                  <p className="mt-0.5 text-xs text-forest-700/80">Two bottles for ₹699 · You save ₹199. One festive offer applies per order.</p>
+                <div className="flex items-center justify-between rounded-lg border border-sage-300 bg-sage-100/70 px-3 py-2.5 text-xs text-forest-800">
+                  <span className="font-semibold">Christmas & New Year offer applied</span>
+                  <span className="font-bold">You save ₹199</span>
                 </div>
               )}
             </div>
 
             {/* Footer & Checkout */}
             {cart.length > 0 && (
-              <div className="p-6 bg-white border-t border-sage-200 space-y-4">
+              <div className="p-5 bg-white border-t border-sage-200 space-y-3">
                 <div className="space-y-1.5">
                   <div className="flex justify-between text-sm text-forest-600">
                     <span>Subtotal</span>
@@ -206,7 +205,7 @@ export function CartDrawer() {
                   {!shopifyLoading && <ArrowRight className="w-4 h-4 text-champagne-400" />}
                 </button>
 
-                <div className="flex items-center justify-center gap-2 text-[11px] text-forest-600/70 pt-1">
+                <div className="flex items-center justify-center gap-2 text-[10px] text-forest-600/70 pt-0.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-champagne-600" />
                   <span>100% Genuine Botanical Formulation · Secure SSL Checkout</span>
                 </div>
