@@ -57,80 +57,29 @@ export function FestiveOfferPopup() {
         className="festive-card relative z-10 w-full max-w-[620px] overflow-hidden rounded-[24px] border border-[#d7c49a] bg-[#fbf8ef] text-forest-900 shadow-[0_25px_90px_rgba(0,0,0,0.45)]"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="christmas-hero relative h-[330px] overflow-hidden bg-[#102c3d] text-white sm:h-[360px]">
-          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 760 430" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Snowy Christmas night with mountains, pine forest, a cabin and a decorated Christmas tree">
-            <defs>
-              <linearGradient id="winterSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#173d58"/><stop offset=".58" stopColor="#39718d"/><stop offset="1" stopColor="#9cc4d2"/></linearGradient>
-              <linearGradient id="snowGround" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stopColor="#f8fbf7"/><stop offset="1" stopColor="#dce9e7"/></linearGradient>
-              <linearGradient id="cabinWood" x1="0" y1="0" x2="1" y2="1"><stop stopColor="#9a6745"/><stop offset="1" stopColor="#4c342a"/></linearGradient>
-              <linearGradient id="pineGreen" x1="0" y1="0" x2="1" y2="0"><stop stopColor="#315d4b"/><stop offset="1" stopColor="#102f2c"/></linearGradient>
-              <filter id="softGlow"><feGaussianBlur stdDeviation="5"/></filter>
-            </defs>
-            <rect width="760" height="430" fill="url(#winterSky)"/>
-            <circle cx="595" cy="75" r="39" fill="#f6e8c5" opacity=".18" filter="url(#softGlow)"/>
-            <circle cx="595" cy="75" r="21" fill="#fff4d9" opacity=".9"/>
-            <path d="M0 225 112 92l54 64 90-117 114 159 95-121 103 128 93-100 99 120v205H0Z" fill="#b8d3dc"/>
-            <path d="m65 148 47-56 32 39-21-7-11 13-14-8-15 19Z M211 75l45-36 44 61-25-16-17 8-19-11-13 13Z M416 177l49-100 55 70-25-15-16 12-15-12-18 24Z M614 145l47-50 44 55-22-12-16 9-18-10-15 13Z" fill="#f7fbfa"/>
-            <path d="M0 235 115 174l82 53 104-93 104 102 105-79 105 77 85-53 60 49v200H0Z" fill="#315c61" opacity=".9"/>
-            <path d="M0 270 98 209l79 56 94-79 86 84 93-70 91 74 90-66 129 79v143H0Z" fill="#173f3a"/>
-            <g opacity=".95" fill="#12362f">
-              <path d="m20 285 31-77 31 77H62v50H40v-50Z"/><path d="m82 300 37-93 37 93h-26v62h-23v-62Z"/>
-              <path d="m165 294 29-72 29 72h-19v49h-20v-49Z"/><path d="m250 299 38-96 38 96h-27v66h-23v-66Z"/>
-              <path d="m345 298 33-82 33 82h-23v58h-20v-58Z"/><path d="m450 300 39-98 39 98h-28v70h-23v-70Z"/>
-              <path d="m545 297 31-78 31 78h-22v57h-19v-57Z"/><path d="m650 300 39-97 39 97h-27v70h-24v-70Z"/>
-            </g>
-            <g transform="translate(520 205)">
-              <path d="M0 78 73 15l89 63v104H0Z" fill="url(#cabinWood)" stroke="#ead9c2" strokeWidth="4"/>
-              <path d="m-13 82 86-75 101 75-11 15L73 28 0 96Z" fill="#3e302b" stroke="#e8e1d3" strokeWidth="4"/>
-              <path d="M55 182v-64q18-28 37 0v64" fill="#52372b" stroke="#d5b18a" strokeWidth="3"/>
-              <rect x="18" y="102" width="32" height="32" rx="2" fill="#f4d99b" stroke="#f8eee0" strokeWidth="4"/>
-              <path d="M34 102v32M18 118h32" stroke="#79533c" strokeWidth="3"/>
-              <rect x="111" y="102" width="31" height="32" rx="2" fill="#f4d99b" stroke="#f8eee0" strokeWidth="4"/>
-              <path d="M126 102v32M111 118h31" stroke="#79533c" strokeWidth="3"/>
-              <path d="M12 77q22-12 43 0M101 72q22-13 48 0" stroke="#fff" strokeWidth="8" strokeLinecap="round"/>
-              <path d="M122 12v-27h17v40" fill="#553d31" stroke="#e9e4d8" strokeWidth="3"/>
-              <path d="M118-13q12-12 27 0" stroke="#fff" strokeWidth="8" strokeLinecap="round"/>
-            </g>
-            <g transform="translate(350 170)">
-              <path d="M50 0 17 63h19L8 105h22L0 151h100l-30-46h22L64 63h19Z" fill="url(#pineGreen)" stroke="#c5d8c9" strokeWidth="2"/>
-              <path d="M50 150v30" stroke="#76533c" strokeWidth="10" strokeLinecap="round"/>
-              <path d="M50-4 55 8l-5 9-5-9Z" fill="#f7df9b"/>
-              <path d="M22 91q27 17 56 0M13 130q37 20 74 0" fill="none" stroke="#e9d7a9" strokeWidth="2.5" opacity=".8"/>
-              <circle cx="33" cy="72" r="5" fill="#e9b85c"/><circle cx="68" cy="83" r="5" fill="#f4e8ca"/><circle cx="44" cy="112" r="5" fill="#d98e6d"/><circle cx="72" cy="129" r="5" fill="#e9b85c"/><circle cx="28" cy="139" r="4" fill="#f4e8ca"/>
-              <path d="M50 31v8m-4-4h8M17 111v7m-3.5-3.5h7M83 104v7m-3.5-3.5h7" stroke="#f9edc9" strokeWidth="2"/>
-            </g>
-            <path d="M0 324q112-30 222-2t212-1q105-35 195 1t131 0v108H0Z" fill="url(#snowGround)"/>
-            <path d="M0 356q120-25 225 0t222-2q120-27 313 2" fill="none" stroke="#fff" strokeWidth="9" opacity=".8"/>
-            <g fill="#fff" opacity=".9">
-              <circle cx="56" cy="48" r="2.4"/><circle cx="153" cy="31" r="2"/><circle cx="298" cy="55" r="2.5"/><circle cx="435" cy="32" r="2"/><circle cx="496" cy="100" r="2.5"/><circle cx="707" cy="52" r="2.5"/><circle cx="245" cy="150" r="2"/><circle cx="678" cy="177" r="2"/>
-            </g>
-          </svg>
-          <div className="snowfall-layer" aria-hidden="true">
-            {Array.from({ length: 24 }, (_, i) => <span key={i} style={{ left: `${(i * 41 + 7) % 100}%`, animationDelay: `${(i % 9) * -.7}s`, animationDuration: `${5 + (i % 5)}s` }} />)}
-          </div>
-          <div className="absolute bottom-3 left-4 z-10 flex h-[225px] w-[118px] items-center justify-center overflow-hidden rounded-xl border border-white/80 bg-[#f8f7f1] shadow-[0_12px_30px_rgba(0,0,0,.3)] sm:bottom-4 sm:left-6 sm:h-[255px] sm:w-[142px]">
-            <img
-              src="/brand/website/website/bomeli%20face%20wash%20infographics%201.png"
-              alt="Original BOMELI Glass Skin Foaming Face Wash bottle"
-              className="h-full w-full object-contain p-1"
-            />
-          </div>
-          <div className="absolute right-5 top-5 z-10 rounded-md border border-white/35 bg-[#102c3d]/55 px-3 py-1.5 text-[10px] font-semibold tracking-[0.2em] text-white backdrop-blur-sm sm:right-7 sm:top-6">
-            BOMELI <span className="ml-1 text-[8px] font-normal tracking-[0.18em] text-white/75">SKIN & HAIR CARE</span>
-          </div>
-          <button onClick={close} aria-label="Close festive offer" className="absolute right-4 top-4 z-20 rounded-full bg-[#102c3d]/35 p-2 text-white transition hover:bg-[#102c3d]/65">
+        <div className="christmas-hero relative flex h-[280px] items-center overflow-hidden bg-[#10291f] px-7 text-[#f8f4e9] sm:h-[320px] sm:px-12">
+          <div aria-hidden="true" className="absolute inset-0 bg-[radial-gradient(ellipse_at_82%_22%,rgba(213,184,123,.22),transparent_34%),radial-gradient(ellipse_at_12%_100%,rgba(99,125,91,.3),transparent_42%),linear-gradient(125deg,#10291f_0%,#183c2d_58%,#0c211a_100%)]" />
+          <div aria-hidden="true" className="absolute -right-16 -top-24 h-[360px] w-[360px] rounded-full border border-[#d8c394]/20 sm:-right-10 sm:h-[430px] sm:w-[430px]" />
+          <div aria-hidden="true" className="absolute -right-5 -top-12 h-[270px] w-[270px] rounded-full border border-[#d8c394]/15 sm:h-[330px] sm:w-[330px]" />
+          <div aria-hidden="true" className="absolute right-[13%] top-[18%] h-2 w-2 rounded-full bg-[#e7d4a6] shadow-[0_0_22px_7px_rgba(231,212,166,.28)]" />
+          <div aria-hidden="true" className="absolute right-[27%] bottom-[22%] h-1.5 w-1.5 rounded-full bg-[#e7d4a6]/80 shadow-[0_0_18px_5px_rgba(231,212,166,.2)]" />
+          <div aria-hidden="true" className="absolute right-[9%] bottom-[35%] h-1 w-1 rounded-full bg-white/80" />
+          <button onClick={close} aria-label="Close festive offer" className="absolute right-4 top-4 z-20 rounded-full border border-white/20 bg-white/10 p-2 text-white/90 transition hover:bg-white/20">
             <X className="h-5 w-5" />
           </button>
-          <div className="absolute left-6 top-6 z-10 max-w-[300px] pl-[125px] sm:left-8 sm:top-8 sm:pl-[150px]">
-            <div className="inline-flex items-center gap-2 rounded-full border border-white/45 bg-[#102c3d]/35 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.17em] text-white backdrop-blur-sm">
-              <Sparkles className="h-3 w-3" /> Christmas · New Year
+          <div className="relative z-10 max-w-[460px]">
+            <div className="inline-flex items-center gap-2 border-b border-[#d8c394]/50 pb-2 text-[9px] font-semibold uppercase tracking-[0.28em] text-[#e5d2a6] sm:text-[10px]">
+              <Sparkles className="h-3 w-3" /> The BOMELI festive edit
             </div>
-            <p className="mt-5 font-serif text-3xl leading-[1.02] text-white drop-shadow-md sm:text-5xl">Merry Christmas</p>
-            <p className="mt-2 max-w-[210px] text-[11px] leading-relaxed text-white/90 drop-shadow sm:text-sm">A season of giving, glowing and little moments of joy.</p>
-            <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-[10px] font-medium text-white backdrop-blur-sm">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#f3d58f]" /> A special gift from BOMELI
-            </div>
+            <h2 id="festive-offer-title" className="mt-5 font-serif text-[42px] leading-[.98] tracking-[-0.035em] text-[#fbf7ed] sm:text-[58px]">
+              A season<br /><span className="italic text-[#e5d2a6]">of giving.</span>
+            </h2>
+            <p className="mt-4 max-w-[310px] text-xs leading-6 text-[#f5f0e4]/75 sm:text-sm">
+              Share a little glow. Keep one for your daily ritual and gift the other to someone special.
+            </p>
+            <p className="mt-5 text-[9px] font-medium uppercase tracking-[0.24em] text-[#e5d2a6]/90">A thoughtful gift from BOMELI</p>
           </div>
+          <div aria-hidden="true" className="pointer-events-none absolute bottom-0 right-[7%] h-[3px] w-[34%] bg-gradient-to-r from-transparent via-[#d8c394]/50 to-transparent" />
         </div>
         <div className="px-6 pb-6 pt-5">
           <div className="flex items-end justify-between gap-3">
