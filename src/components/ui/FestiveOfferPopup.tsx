@@ -105,22 +105,22 @@ export function FestiveOfferPopup() {
           <div className="xmas-snow" aria-hidden="true">{Array.from({length:28},(_,i)=><i key={i} style={{left:`${(i*31+9)%100}%`,animationDelay:`${(i%10)*-.8}s`,animationDuration:`${5+(i%5)}s`}} />)}</div>
           <button onClick={close} aria-label="Close festive offer" className="absolute right-3 top-3 z-20 rounded-full border border-white/30 bg-[#071b43]/55 p-2 text-white backdrop-blur-sm"><X className="h-4 w-4" /></button>
         </div>
-        <div className="bg-[#071b43] px-5 pb-6 pt-5 text-center text-white sm:px-8">
-          <p className="font-serif text-lg font-semibold text-[#f7e4bd]">Santa Claus is bringing a little extra glow</p>
-          <p className="mt-1 text-[11px] text-blue-100/75">A festive treat for your skin and someone you love.</p>
+        <div className="bg-[#102b50] px-5 pb-6 pt-5 text-center text-white sm:px-8">
+          <p className="font-serif text-lg font-semibold text-[#ffe7b4]">Santa Claus is bringing a little extra glow</p>
+          <p className="mt-1 text-[11px] text-[#f3f6fb]">A festive treat for your skin and someone you love.</p>
           <div className="mx-auto mt-4 grid max-w-[430px] grid-cols-3 gap-2">
-            <div className="rounded-xl border border-white/15 bg-white/[0.06] px-2 py-3"><div className="text-xl">🎁</div><p className="mt-1 text-[10px] font-semibold">Festive Duo</p><p className="mt-1 text-[9px] text-blue-100/65">2 face washes</p></div>
+            <div className="rounded-xl border border-[#e5d7b8] bg-[#f8f5eb] px-2 py-3 text-[#173a2d]"><div className="text-xl">🎁</div><p className="mt-1 text-[10px] font-semibold">Festive Duo</p><p className="mt-1 text-[9px] text-[#52685d]">2 face washes</p></div>
             <div className="rounded-xl border border-white/15 bg-white/[0.06] px-2 py-3"><div className="text-xl">✨</div><p className="mt-1 text-[10px] font-semibold">Save ₹199</p><p className="mt-1 text-[9px] text-blue-100/65">Special bundle</p></div>
             <div className="rounded-xl border border-white/15 bg-white/[0.06] px-2 py-3"><div className="text-xl">❄️</div><p className="mt-1 text-[10px] font-semibold">Free delivery</p><p className="mt-1 text-[9px] text-blue-100/65">On prepaid orders</p></div>
           </div>
-          <div className="mt-5 rounded-2xl bg-[#fbf8ef] px-4 py-4 text-left text-[#10291f]">
+          <div className="mt-5 rounded-2xl bg-[#fffdf5] px-4 py-4 text-left text-[#10291f] ring-1 ring-[#e6d8b7]">
             <div className="flex items-center justify-between gap-3">
-              <div><p className="text-[9px] font-bold uppercase tracking-[0.17em] text-[#5b6c55]">Christmas & New Year special</p><p className="mt-1 font-serif text-3xl font-semibold">₹699 <span className="align-middle text-sm font-normal text-[#82907c] line-through">₹898</span></p></div>
-              <span className="rounded-full bg-[#e6eedf] px-3 py-1.5 text-[10px] font-bold text-[#1e432e]">SAVE ₹199</span>
+              <div><p className="text-[9px] font-bold uppercase tracking-[0.17em] text-[#425b4d]">Christmas & New Year special</p><p className="mt-1 font-serif text-3xl font-semibold">₹699 <span className="align-middle text-sm font-normal text-[#657469] line-through">₹898</span></p></div>
+              <span className="rounded-full bg-[#e2edda] px-3 py-1.5 text-[10px] font-extrabold text-[#173a2d]">SAVE ₹199</span>
             </div>
-            <a href="#product-details" onClick={close} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#10291f] px-5 py-3 text-sm font-semibold text-white shadow transition hover:bg-[#1a4430]">Get the festive duo <ArrowRight className="h-4 w-4" /></a>
+            <a href="#product-details" onClick={close} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#123d2c] px-5 py-3 text-sm font-bold text-white shadow transition hover:bg-[#1a4430]">Get the festive duo <ArrowRight className="h-4 w-4" /></a>
           </div>
-          <button onClick={close} className="mt-3 w-full py-1 text-[11px] text-blue-100/60 transition hover:text-white">Maybe later</button>
+          <button onClick={close} className="mt-3 w-full py-1 text-[11px] text-[#e4edf6] transition hover:text-white">Maybe later</button>
         </div>
       </section>
       <style jsx>{`
