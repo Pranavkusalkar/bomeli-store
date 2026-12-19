@@ -14,6 +14,7 @@ import { CustomerReviews } from "@/components/sections/CustomerReviews";
 import { HowToUseSection } from "@/components/sections/HowToUseSection";
 import { FutureExpansionSection } from "@/components/sections/FutureExpansionSection";
 import { WhatsAppFAB } from "@/components/ui/WhatsAppFAB";
+import { FestiveOfferPopup } from "@/components/ui/FestiveOfferPopup";
 import { Sparkles } from "lucide-react";
 
 export default function HomePage() {
@@ -27,6 +28,9 @@ export default function HomePage() {
     <CartProvider>
       <div className="min-h-screen flex flex-col bg-ivory-100 selection:bg-champagne-500 selection:text-forest-900">
         
+        {/* First-visit Christmas & New Year offer popup */}
+        <FestiveOfferPopup />
+
         {/* Navigation Bar */}
         <Navbar />
 
