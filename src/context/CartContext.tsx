@@ -2,6 +2,7 @@
 
 import React, { createContext, useContext, useState, useEffect } from "react";
 import { BOMELI_PRODUCT, Product } from "@/data/products";
+import { trackMetaEvent } from "@/lib/metaPixel";
 
 export interface CartItem {
   product: Product;
@@ -67,6 +68,14 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   const closeCheckout = () => setIsCheckoutOpen(false);
 
   const addToCart = (product: Product = BOMELI_PRODUCT, quantity = 1) => {
+    trackMetaEvent("AddToCart", {
+      content_name: product.name,
+      content_ids: [product.shopifyVariantId || product.id],
+      content_type: "product",
+      value: product.price * quantity,
+      currency: "INR",
+      num_items: quantity,
+    });
     setCart((prev) => {
       const existing = prev.find((item) => item.product.id === product.id);
       if (existing) {
@@ -89,6 +98,18 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   };
 
   const updateQuantity = (productId: string, quantity: number) => {
+    const existingItem = cart.find((item) => item.product.id === productId);
+    if (existingItem && quantity > existingItem.quantity) {
+      const addedQuantity = quantity - existingItem.quantity;
+      trackMetaEvent("AddToCart", {
+        content_name: existingItem.product.name,
+        content_ids: [existingItem.product.shopifyVariantId || existingItem.product.id],
+        content_type: "product",
+        value: existingItem.product.price * addedQuantity,
+        currency: "INR",
+        num_items: addedQuantity,
+      });
+    }
     if (quantity <= 0) {
       removeFromCart(productId);
       return;
