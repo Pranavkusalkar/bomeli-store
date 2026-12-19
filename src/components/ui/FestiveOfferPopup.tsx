@@ -60,15 +60,31 @@ export function FestiveOfferPopup() {
         <div className="relative overflow-hidden bg-forest-900 px-6 pb-7 pt-7 text-ivory-100">
           <div className="absolute -right-10 -top-14 h-48 w-48 rounded-full border border-champagne-300/25" />
           <div className="absolute -bottom-20 -left-14 h-44 w-44 rounded-full border border-champagne-300/15" />
+          <div className="winter-scene" aria-hidden="true">
+            <div className="snow-hill" />
+            <svg className="christmas-tree tree-back" viewBox="0 0 100 150" fill="none">
+              <path d="M50 8 24 48h15L17 78h20L10 112h80L63 78h20L61 48h15L50 8Z" fill="#315C42" stroke="#D7C49A" strokeWidth="1.5"/>
+              <path d="M50 112v24" stroke="#D7C49A" strokeWidth="7" strokeLinecap="round"/>
+              <path d="m50 8 3 9-3 7-3-7 3-9Z" fill="#F4E7BD"/>
+              <circle cx="36" cy="59" r="3" fill="#E9B86C"/><circle cx="64" cy="82" r="3" fill="#F4E7BD"/><circle cx="43" cy="98" r="3" fill="#E9B86C"/>
+            </svg>
+            <svg className="christmas-tree tree-front" viewBox="0 0 100 150" fill="none">
+              <path d="M50 8 24 48h15L17 78h20L10 112h80L63 78h20L61 48h15L50 8Z" fill="#244A34" stroke="#D7C49A" strokeWidth="1.5"/>
+              <path d="M50 112v24" stroke="#D7C49A" strokeWidth="7" strokeLinecap="round"/>
+              <path d="m50 8 3 9-3 7-3-7 3-9Z" fill="#F4E7BD"/>
+              <circle cx="34" cy="58" r="3.5" fill="#E9B86C"/><circle cx="66" cy="75" r="3.5" fill="#F4E7BD"/><circle cx="42" cy="96" r="3.5" fill="#E9B86C"/><circle cx="58" cy="105" r="3" fill="#F4E7BD"/>
+            </svg>
+            <span className="snowflake snow-one">✦</span><span className="snowflake snow-two">❄</span><span className="snowflake snow-three">✧</span><span className="snowflake snow-four">❄</span>
+          </div>
           <button onClick={close} aria-label="Close festive offer" className="absolute right-4 top-4 z-20 rounded-full p-2 text-ivory-100/80 transition hover:bg-white/10 hover:text-white">
             <X className="h-5 w-5" />
           </button>
-          <div className="relative mb-5 inline-flex items-center gap-2 rounded-full border border-champagne-300/45 bg-champagne-300/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-champagne-200">
+          <div className="relative z-10 mb-5 inline-flex items-center gap-2 rounded-full border border-champagne-300/45 bg-champagne-300/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-champagne-200">
             <Sparkles className="h-3.5 w-3.5" /> Christmas · New Year Celebration
           </div>
-          <p className="relative text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne-300">A little sparkle. A lot more glow.</p>
-          <h2 id="festive-offer-title" className="relative mt-2 max-w-[340px] font-serif text-[38px] leading-[1.04]">Celebrate the season. Double your glow.</h2>
-          <p className="relative mt-3 max-w-[340px] text-sm leading-relaxed text-ivory-100/85">One for your daily ritual. One to gift someone special. Make this season glow with BOMELI.</p>
+          <p className="relative z-10 text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne-300">A little sparkle. A lot more glow.</p>
+          <h2 id="festive-offer-title" className="relative z-10 mt-2 max-w-[340px] font-serif text-[38px] leading-[1.04]">Celebrate the season. Double your glow.</h2>
+          <p className="relative z-10 mt-3 max-w-[340px] text-sm leading-relaxed text-ivory-100/85">One for your daily ritual. One to gift someone special. Make this season glow with BOMELI.</p>
         </div>
         <div className="px-6 pb-6 pt-5">
           <div className="flex items-end justify-between gap-3">
@@ -89,6 +105,13 @@ export function FestiveOfferPopup() {
       </section>
       <style jsx>{`
         .celebration-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+        .winter-scene { position: absolute; z-index: 1; right: 10px; bottom: 0; width: 170px; height: 205px; opacity: .98; pointer-events: none; }
+        .christmas-tree { position: absolute; bottom: 13px; filter: drop-shadow(0 5px 5px rgba(0,0,0,.2)); }
+        .tree-back { width: 92px; height: 138px; right: 67px; opacity: .65; transform: scale(.82); transform-origin: bottom; }
+        .tree-front { width: 112px; height: 166px; right: 0; }
+        .snow-hill { position: absolute; bottom: -27px; right: -18px; width: 210px; height: 75px; border-radius: 50% 50% 0 0; background: linear-gradient(160deg, #f7f1df, #d8e4d8); box-shadow: 0 -5px 18px rgba(255,255,255,.12); }
+        .snowflake { position: absolute; color: #f7f1df; text-shadow: 0 0 10px rgba(255,255,255,.8); animation: snow-drift 4s ease-in-out infinite; }
+        .snow-one { right: 130px; top: 28px; font-size: 16px; }.snow-two { right: 20px; top: 8px; font-size: 19px; animation-delay: -1s; }.snow-three { right: 86px; top: 70px; font-size: 14px; animation-delay: -2s; }.snow-four { right: 155px; top: 100px; font-size: 12px; animation-delay: -3s; }
         .confetti-piece { position: absolute; top: -24px; border-radius: 2px; opacity: .95; animation-name: confetti-fall; animation-timing-function: linear; animation-iteration-count: infinite; }
         .firework { position: absolute; width: 8px; height: 8px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, #fff8dc 0 2px, #e9b86c 3px, transparent 5px); animation: firework-burst 2.8s ease-out infinite; }
         .firework::before { content: ""; position: absolute; inset: -38px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, #e9b86c 0deg 2deg, transparent 2deg 15deg); mask: radial-gradient(circle, transparent 0 9px, #000 10px 35px, transparent 36px); }
@@ -96,6 +119,7 @@ export function FestiveOfferPopup() {
         .firework-two { right: 15%; top: 19%; animation-delay: 1.1s; transform: scale(.75); }
         .firework-three { right: 20%; bottom: 17%; animation-delay: 1.9s; transform: scale(.55); }
         .festive-card { animation: card-arrive .65s cubic-bezier(.2,.8,.2,1) both; }
+        @keyframes snow-drift { 0%,100% { transform: translate3d(0,0,0) rotate(0deg); opacity: .65; } 50% { transform: translate3d(8px,12px,0) rotate(35deg); opacity: 1; } }
         @keyframes confetti-fall { 0% { translate: 0 -8vh; rotate: 0deg; opacity: 0; } 10% { opacity: 1; } 100% { translate: 35px 112vh; rotate: 650deg; opacity: 0; } }
         @keyframes firework-burst { 0%, 10% { opacity: 0; scale: .25; } 20% { opacity: .9; scale: 1; } 55% { opacity: .65; scale: 1.25; } 100% { opacity: 0; scale: 1.65; } }
         @keyframes card-arrive { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
