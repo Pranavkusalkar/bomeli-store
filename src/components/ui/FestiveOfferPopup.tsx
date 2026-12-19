@@ -108,16 +108,26 @@ export function FestiveOfferPopup() {
           <div className="snowfall-layer" aria-hidden="true">
             {Array.from({ length: 24 }, (_, i) => <span key={i} style={{ left: `${(i * 41 + 7) % 100}%`, animationDelay: `${(i % 9) * -.7}s`, animationDuration: `${5 + (i % 5)}s` }} />)}
           </div>
+          <div className="absolute bottom-3 left-4 z-10 flex h-[225px] w-[118px] items-center justify-center overflow-hidden rounded-xl border border-white/80 bg-[#f8f7f1] shadow-[0_12px_30px_rgba(0,0,0,.3)] sm:bottom-4 sm:left-6 sm:h-[255px] sm:w-[142px]">
+            <img
+              src="/brand/website/website/bomeli%20face%20wash%20infographics%201.png"
+              alt="Original BOMELI Glass Skin Foaming Face Wash bottle"
+              className="h-full w-full object-contain p-1"
+            />
+          </div>
+          <div className="absolute right-5 top-5 z-10 rounded-md border border-white/35 bg-[#102c3d]/55 px-3 py-1.5 text-[10px] font-semibold tracking-[0.2em] text-white backdrop-blur-sm sm:right-7 sm:top-6">
+            BOMELI <span className="ml-1 text-[8px] font-normal tracking-[0.18em] text-white/75">SKIN & HAIR CARE</span>
+          </div>
           <button onClick={close} aria-label="Close festive offer" className="absolute right-4 top-4 z-20 rounded-full bg-[#102c3d]/35 p-2 text-white transition hover:bg-[#102c3d]/65">
             <X className="h-5 w-5" />
           </button>
-          <div className="absolute left-6 top-6 z-10 max-w-[300px] sm:left-8 sm:top-8">
+          <div className="absolute left-6 top-6 z-10 max-w-[300px] pl-[125px] sm:left-8 sm:top-8 sm:pl-[150px]">
             <div className="inline-flex items-center gap-2 rounded-full border border-white/45 bg-[#102c3d]/35 px-3 py-1.5 text-[9px] font-semibold uppercase tracking-[0.17em] text-white backdrop-blur-sm">
               <Sparkles className="h-3 w-3" /> Christmas · New Year
             </div>
-            <p className="mt-5 font-serif text-4xl leading-[1.02] text-white drop-shadow-md sm:text-5xl">Merry Christmas</p>
-            <p className="mt-2 max-w-[235px] text-xs leading-relaxed text-white/90 drop-shadow sm:text-sm">A season of giving, glowing and little moments of joy.</p>
-            <div className="mt-4 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-[10px] font-medium text-white backdrop-blur-sm">
+            <p className="mt-5 font-serif text-3xl leading-[1.02] text-white drop-shadow-md sm:text-5xl">Merry Christmas</p>
+            <p className="mt-2 max-w-[210px] text-[11px] leading-relaxed text-white/90 drop-shadow sm:text-sm">A season of giving, glowing and little moments of joy.</p>
+            <div className="mt-3 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-[10px] font-medium text-white backdrop-blur-sm">
               <span className="h-1.5 w-1.5 rounded-full bg-[#f3d58f]" /> A special gift from BOMELI
             </div>
           </div>
