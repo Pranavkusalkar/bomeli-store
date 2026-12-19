@@ -130,7 +130,7 @@ export function FestiveOfferPopup() {
           <p className="mt-1 text-[11px] text-[#f3f6fb]">A festive treat for your skin and someone you love.</p>
           <div className="mx-auto mt-4 grid max-w-[430px] grid-cols-3 gap-2">
             <div className="rounded-xl border border-[#e5d7b8] bg-[#f8f5eb] px-2 py-3 text-[#173a2d]"><div className="text-xl">🎁</div><p className="mt-1 text-[10px] font-semibold">Festive Duo</p><p className="mt-1 text-[9px] text-[#52685d]">2 face washes</p></div>
-            <div className="rounded-xl border border-white/15 bg-white/[0.06] px-2 py-3"><div className="text-xl">✨</div><p className="mt-1 text-[10px] font-semibold">Save ₹199</p><p className="mt-1 text-[9px] text-blue-100/65">Special bundle</p></div>
+            <div className="rounded-xl border border-[#e5d7b8] bg-[#f8f5eb] px-2 py-3 text-[#173a2d]"><div className="text-xl">✨</div><p className="mt-1 text-[10px] font-semibold">Save ₹199</p><p className="mt-1 text-[9px] text-[#52685d]">Special bundle</p></div>
             <div className="rounded-xl border border-white/15 bg-white/[0.06] px-2 py-3"><div className="text-xl">❄️</div><p className="mt-1 text-[10px] font-semibold">Free delivery</p><p className="mt-1 text-[9px] text-blue-100/65">On prepaid orders</p></div>
           </div>
           <div className="mt-5 rounded-2xl bg-[#fffdf5] px-4 py-4 text-left text-[#10291f] ring-1 ring-[#e6d8b7]">
@@ -143,8 +143,8 @@ export function FestiveOfferPopup() {
           <button onClick={close} className="mt-3 w-full py-1 text-[11px] text-[#e4edf6] transition hover:text-white">Maybe later</button>
         </div>
       </section>
-      <style jsx>{`
-        .screen-snowfall { position:fixed; inset:0; z-index:15; overflow:hidden; pointer-events:none; }
+      <style jsx global>{`
+        .screen-snowfall { position:absolute; inset:0; z-index:80; overflow:hidden; pointer-events:none; }
         .screen-snowfall span { position:absolute; top:-12px; display:block; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff 0 38%, #e8f5ff 72%, rgba(220,234,245,.35) 100%); box-shadow:0 0 10px rgba(235,246,255,.85); animation:screen-snow-drift linear infinite; will-change:transform; }
         @keyframes screen-snow-drift { 0% { transform:translate3d(0,-3vh,0); } 50% { transform:translate3d(34px,52vh,0); } 100% { transform:translate3d(-18px,108vh,0); } }
         .xmas-snow { position:absolute; inset:0; z-index:2; overflow:hidden; pointer-events:none; }
