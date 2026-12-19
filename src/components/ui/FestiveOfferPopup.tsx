@@ -57,7 +57,7 @@ export function FestiveOfferPopup() {
         className="festive-card relative z-10 w-full max-w-[620px] overflow-hidden rounded-[24px] border border-[#d7c49a] bg-[#fbf8ef] text-forest-900 shadow-[0_25px_90px_rgba(0,0,0,0.45)]"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="christmas-hero relative h-[340px] overflow-hidden bg-[#08264b] text-white sm:h-[390px]">
+        <div className="christmas-hero relative h-[330px] overflow-hidden bg-[#08264b] text-white sm:h-[360px]">
           <svg className="absolute inset-0 h-full w-full" viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
               <linearGradient id="xmasNight" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#071b3d"/><stop offset=".58" stopColor="#164b7c"/><stop offset="1" stopColor="#7eaccb"/></linearGradient>
@@ -106,20 +106,18 @@ export function FestiveOfferPopup() {
               <circle cx="55" cy="52" r="3"/><circle cx="150" cy="100" r="2"/><circle cx="255" cy="44" r="3"/><circle cx="345" cy="96" r="2"/><circle cx="455" cy="40" r="3"/><circle cx="560" cy="75" r="2"/><circle cx="790" cy="62" r="3"/><circle cx="850" cy="140" r="2"/><circle cx="300" cy="205" r="2"/><circle cx="760" cy="230" r="2"/>
             </g>
           </svg>
-          <div className="xmas-snow" aria-hidden="true">{Array.from({length:34},(_,i)=><i key={i} style={{left:`${(i*31+9)%100}%`,animationDelay:`${(i%10)*-.8}s`,animationDuration:`${5+(i%5)}s`}} />)}</div>
-          <button onClick={close} aria-label="Close festive offer" className="absolute right-4 top-4 z-20 rounded-full border border-white/30 bg-[#08264b]/40 p-2 text-white backdrop-blur-sm transition hover:bg-[#08264b]/70"><X className="h-5 w-5" /></button>
-          <div className="absolute inset-x-0 top-7 z-10 px-6 text-center sm:top-8">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.32em] text-[#f8dfad] sm:text-[10px]">BOMELI · Season of giving</p>
-            <h2 id="festive-offer-title" className="mt-3 font-serif text-[38px] italic leading-none text-white drop-shadow-[0_3px_8px_rgba(0,0,0,.45)] sm:text-[54px]">Merry Christmas</h2>
-            <p className="mt-2 font-serif text-base tracking-[0.14em] text-[#f9e4b9] sm:text-lg"> & Happy New Year</p>
-            <div className="mx-auto mt-3 h-px w-16 bg-[#f1d49b]/80" />
-            <p className="mt-2 text-[10px] tracking-[0.08em] text-white/85 sm:text-xs">A little joy. A little glow. A gift worth sharing.</p>
+          <div className="absolute inset-x-0 top-0 z-10 bg-gradient-to-b from-[#071b3d]/95 via-[#0b2d50]/90 to-transparent px-5 pb-12 pt-7 text-center sm:pt-8">
+            <p className="text-[9px] font-semibold uppercase tracking-[0.3em] text-[#f5dca8]">BOMELI · Holiday special</p>
+            <h2 id="festive-offer-title" className="mt-2 font-serif text-[34px] italic leading-none text-white drop-shadow sm:text-[46px]">Merry Christmas</h2>
+            <p className="mt-2 font-serif text-sm tracking-[0.12em] text-[#f9e4b9] sm:text-base">and a glowing New Year</p>
           </div>
+          <div className="xmas-snow" aria-hidden="true">{Array.from({length:34},(_,i)=><i key={i} style={{left:`${(i*31+9)%100}%`,animationDelay:`${(i%10)*-.8}s`,animationDuration:`${5+(i%5)}s`}} />)}</div>
+          <button onClick={close} aria-label="Close festive offer" className="absolute right-4 top-4 z-20 rounded-full border border-white/30 bg-[#08264b]/45 p-2 text-white backdrop-blur-sm transition hover:bg-[#08264b]/75"><X className="h-5 w-5" /></button>
         </div>
         <div className="px-6 pb-6 pt-5">
           <div className="flex items-end justify-between gap-3">
             <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-forest-600">THE FESTIVE DUO · 2 × 100 ML GLASS SKIN FACE WASH</p>
+              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-forest-600">CHRISTMAS & NEW YEAR DUO · 2 × 100 ML</p>
               <div className="mt-1 flex items-baseline gap-2">
                 <span className="font-serif text-4xl font-semibold text-forest-900">₹699</span>
                 <span className="text-sm text-forest-500 line-through">₹898</span>
@@ -128,7 +126,7 @@ export function FestiveOfferPopup() {
             <span className="mb-1 rounded-full bg-[#e8efdf] px-3 py-1.5 text-xs font-bold text-forest-800">SAVE ₹199</span>
           </div>
           <a href="#product-details" onClick={close} className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-forest-900 px-5 py-3.5 text-sm font-semibold tracking-wide text-ivory-100 shadow-md transition hover:bg-forest-800">
-            Unlock the Christmas & New Year offer <ArrowRight className="h-4 w-4" />
+            Get the festive duo <ArrowRight className="h-4 w-4" />
           </a>
           <button onClick={close} className="mt-3 w-full py-1 text-xs text-forest-600/75 transition hover:text-forest-900">Maybe later</button>
         </div>
@@ -148,7 +146,7 @@ export function FestiveOfferPopup() {
         @keyframes confetti-fall { 0% { translate: 0 -8vh; rotate: 0deg; opacity: 0; } 10% { opacity: 1; } 100% { translate: 35px 112vh; rotate: 650deg; opacity: 0; } }
         @keyframes firework-burst { 0%, 10% { opacity: 0; scale: .25; } 20% { opacity: .9; scale: 1; } 55% { opacity: .65; scale: 1.25; } 100% { opacity: 0; scale: 1.65; } }
         @keyframes card-arrive { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
-        @media (max-width: 480px) { .christmas-hero { height:310px; } .christmas-hero svg { object-position:58% center; } .festive-card { max-width:390px; } }\n        @media (prefers-reduced-motion: reduce) { .confetti-piece, .firework, .festive-card, .snowfall-layer span, .xmas-snow i { animation: none !important; } }
+        @media (max-width: 480px) { .christmas-hero { height:300px; } .christmas-hero svg { object-position:58% center; } .festive-card { max-width:390px; } }\n        @media (prefers-reduced-motion: reduce) { .confetti-piece, .firework, .festive-card, .snowfall-layer span, .xmas-snow i { animation: none !important; } }
       `}</style>
     </div>
   );
