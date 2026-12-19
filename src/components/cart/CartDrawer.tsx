@@ -153,11 +153,11 @@ export function CartDrawer() {
                 <div className="rounded-xl border border-sage-200 bg-white p-4 shadow-sm">
                   <div className="flex items-center gap-2">
                     <span className="h-1.5 w-1.5 rounded-full bg-champagne-600" />
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-forest-600">Christmas & New Year offer</p>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-forest-600">Christmas & New Year glow deal</p>
                   </div>
                   <div className="mt-2">
-                    <h3 className="font-serif text-lg font-semibold text-forest-900">Make it a pair. Pay just ₹699.</h3>
-                    <p className="mt-1 text-xs leading-relaxed text-forest-600">Add a second face wash and save ₹199 on the two-bottle set.</p>
+                    <h3 className="font-serif text-xl font-semibold leading-tight text-forest-900">Your glow deserves a plus-one.</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-forest-700">Keep one. Gift one. Or make it your everyday glow ritual — get 2 face washes for ₹699.</p>
                   </div>
                   <div className="mt-3 flex items-center justify-between border-t border-sage-100 pt-3">
                     <div className="flex items-baseline gap-2">
@@ -177,7 +177,7 @@ export function CartDrawer() {
               {totalItems >= 2 && (
                 <div className="rounded-xl border border-sage-200 bg-white px-3 py-2.5 text-xs text-forest-800">
                   <p className="font-semibold">Christmas & New Year offer applied</p>
-                  <p className="mt-0.5 text-forest-600">Two bottles for ₹699 · You save ₹199.</p>
+                  <p className="mt-0.5 text-forest-600">Your festive glow pair is ready · You save ₹199.</p>
                 </div>
               )}
             </div>
