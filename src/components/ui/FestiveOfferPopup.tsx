@@ -57,24 +57,16 @@ export function FestiveOfferPopup() {
         className="festive-card relative z-10 w-full max-w-[430px] overflow-hidden rounded-[26px] border border-[#d7c49a] bg-[#fbf8ef] text-forest-900 shadow-[0_25px_90px_rgba(0,0,0,0.45)]"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="relative overflow-hidden bg-forest-900 px-6 pb-7 pt-7 text-ivory-100">
-          <div className="absolute -right-10 -top-14 h-48 w-48 rounded-full border border-champagne-300/25" />
-          <div className="absolute -bottom-20 -left-14 h-44 w-44 rounded-full border border-champagne-300/15" />
-          <div className="winter-scene" aria-hidden="true">
-            <div className="snow-hill" />
-            <svg className="christmas-tree tree-back" viewBox="0 0 100 150" fill="none">
-              <path d="M50 8 24 48h15L17 78h20L10 112h80L63 78h20L61 48h15L50 8Z" fill="#315C42" stroke="#D7C49A" strokeWidth="1.5"/>
-              <path d="M50 112v24" stroke="#D7C49A" strokeWidth="7" strokeLinecap="round"/>
-              <path d="m50 8 3 9-3 7-3-7 3-9Z" fill="#F4E7BD"/>
-              <circle cx="36" cy="59" r="3" fill="#E9B86C"/><circle cx="64" cy="82" r="3" fill="#F4E7BD"/><circle cx="43" cy="98" r="3" fill="#E9B86C"/>
-            </svg>
-            <svg className="christmas-tree tree-front" viewBox="0 0 100 150" fill="none">
-              <path d="M50 8 24 48h15L17 78h20L10 112h80L63 78h20L61 48h15L50 8Z" fill="#244A34" stroke="#D7C49A" strokeWidth="1.5"/>
-              <path d="M50 112v24" stroke="#D7C49A" strokeWidth="7" strokeLinecap="round"/>
-              <path d="m50 8 3 9-3 7-3-7 3-9Z" fill="#F4E7BD"/>
-              <circle cx="34" cy="58" r="3.5" fill="#E9B86C"/><circle cx="66" cy="75" r="3.5" fill="#F4E7BD"/><circle cx="42" cy="96" r="3.5" fill="#E9B86C"/><circle cx="58" cy="105" r="3" fill="#F4E7BD"/>
-            </svg>
-            <span className="snowflake snow-one">✦</span><span className="snowflake snow-two">❄</span><span className="snowflake snow-three">✧</span><span className="snowflake snow-four">❄</span>
+        <div className="relative min-h-[290px] overflow-hidden bg-[radial-gradient(ellipse_at_80%_20%,#31533d_0%,#183624_42%,#10291b_78%)] px-6 pb-8 pt-7 text-ivory-100">
+          <div className="winter-glow" aria-hidden="true">
+            <div className="pine pine-back" />
+            <div className="pine pine-front" />
+            <div className="pine-star">✦</div>
+            <span className="ornament ornament-one" />
+            <span className="ornament ornament-two" />
+            <span className="ornament ornament-three" />
+            <span className="snow-drift snow-drift-one" />
+            <span className="snow-drift snow-drift-two" />
           </div>
           <button onClick={close} aria-label="Close festive offer" className="absolute right-4 top-4 z-20 rounded-full p-2 text-ivory-100/80 transition hover:bg-white/10 hover:text-white">
             <X className="h-5 w-5" />
@@ -82,9 +74,9 @@ export function FestiveOfferPopup() {
           <div className="relative z-10 mb-5 inline-flex items-center gap-2 rounded-full border border-champagne-300/45 bg-champagne-300/10 px-3 py-1.5 text-[10px] font-semibold uppercase tracking-[0.16em] text-champagne-200">
             <Sparkles className="h-3.5 w-3.5" /> Christmas · New Year Celebration
           </div>
-          <p className="relative z-10 text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne-300">A little sparkle. A lot more glow.</p>
-          <h2 id="festive-offer-title" className="relative z-10 mt-2 max-w-[340px] font-serif text-[38px] leading-[1.04]">Celebrate the season. Double your glow.</h2>
-          <p className="relative z-10 mt-3 max-w-[340px] text-sm leading-relaxed text-ivory-100/85">One for your daily ritual. One to gift someone special. Make this season glow with BOMELI.</p>
+          <p className="relative z-10 max-w-[250px] text-[10px] font-semibold uppercase tracking-[0.2em] text-champagne-300">A little sparkle. A lot more glow.</p>
+          <h2 id="festive-offer-title" className="relative z-10 mt-2 max-w-[265px] font-serif text-[36px] leading-[1.04] tracking-[-0.025em]">Celebrate the season. Double your glow.</h2>
+          <p className="relative z-10 mt-3 max-w-[255px] text-[13px] leading-relaxed text-ivory-100/80">One for your daily ritual. One to gift someone special. Make this season glow with BOMELI.</p>
         </div>
         <div className="px-6 pb-6 pt-5">
           <div className="flex items-end justify-between gap-3">
@@ -105,16 +97,18 @@ export function FestiveOfferPopup() {
       </section>
       <style jsx>{`
         .celebration-sky { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
-        .winter-scene { position: absolute; z-index: 1; right: 10px; bottom: 0; width: 170px; height: 205px; opacity: .98; pointer-events: none; }
-        .christmas-tree { position: absolute; bottom: 13px; filter: drop-shadow(0 5px 5px rgba(0,0,0,.2)); }
-        .tree-back { width: 92px; height: 138px; right: 67px; opacity: .65; transform: scale(.82); transform-origin: bottom; }
-        .tree-front { width: 112px; height: 166px; right: 0; }
-        .snow-hill { position: absolute; bottom: -27px; right: -18px; width: 210px; height: 75px; border-radius: 50% 50% 0 0; background: linear-gradient(160deg, #f7f1df, #d8e4d8); box-shadow: 0 -5px 18px rgba(255,255,255,.12); }
-        .snowflake { position: absolute; color: #f7f1df; text-shadow: 0 0 10px rgba(255,255,255,.8); animation: snow-drift 4s ease-in-out infinite; }
-        .snow-one { right: 130px; top: 28px; font-size: 16px; }.snow-two { right: 20px; top: 8px; font-size: 19px; animation-delay: -1s; }.snow-three { right: 86px; top: 70px; font-size: 14px; animation-delay: -2s; }.snow-four { right: 155px; top: 100px; font-size: 12px; animation-delay: -3s; }
+        .winter-glow { position:absolute; z-index:1; right:0; bottom:0; width:190px; height:230px; pointer-events:none; opacity:.96; }
+        .pine { position:absolute; right:16px; bottom:-16px; width:130px; height:205px; clip-path: polygon(50% 0,59% 18%,73% 18%,64% 31%,83% 31%,70% 46%,94% 46%,75% 62%,100% 62%,69% 82%,69% 100%,31% 100%,31% 82%,0 62%,25% 62%,6% 46%,30% 46%,17% 31%,36% 31%,27% 18%,41% 18%); background:linear-gradient(115deg,#42634b 0%,#244831 48%,#173724 100%); filter:drop-shadow(0 12px 16px rgba(0,0,0,.25)); }
+        .pine-back { right:88px; bottom:-24px; width:96px; height:160px; opacity:.55; transform:rotate(-8deg); }
+        .pine-front { right:4px; }
+        .pine-star { position:absolute; right:62px; top:0; color:#f2dba6; font-size:22px; text-shadow:0 0 18px rgba(242,219,166,.8); }
+        .ornament { position:absolute; z-index:2; width:9px; height:9px; border-radius:50%; background:radial-gradient(circle at 30% 25%,#fff2c9,#d6a95d 65%,#9d7138); box-shadow:0 0 12px rgba(226,190,121,.3); }
+        .ornament-one { right:54px; top:100px; }.ornament-two { right:112px; top:143px; width:7px;height:7px; }.ornament-three { right:35px; top:172px; width:7px;height:7px; }
+        .snow-drift { position:absolute; height:1px; width:175px; background:linear-gradient(90deg,transparent,rgba(245,242,225,.65),transparent); transform:rotate(-18deg); }
+        .snow-drift-one { right:-22px; bottom:27px; }.snow-drift-two { right:20px; bottom:47px; width:110px; opacity:.45; }
         .confetti-piece { position: absolute; top: -24px; border-radius: 2px; opacity: .95; animation-name: confetti-fall; animation-timing-function: linear; animation-iteration-count: infinite; }
-        .firework { position: absolute; width: 8px; height: 8px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, #fff8dc 0 2px, #e9b86c 3px, transparent 5px); animation: firework-burst 2.8s ease-out infinite; }
-        .firework::before { content: ""; position: absolute; inset: -38px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, #e9b86c 0deg 2deg, transparent 2deg 15deg); mask: radial-gradient(circle, transparent 0 9px, #000 10px 35px, transparent 36px); }
+        .firework { position: absolute; width: 5px; height: 5px; border-radius: 50%; opacity: 0; background: radial-gradient(circle, #fff8dc 0 1px, #e9b86c 2px, transparent 4px); animation: firework-burst 3.8s ease-out infinite; }
+        .firework::before { content: ""; position: absolute; inset: -24px; border-radius: 50%; background: repeating-conic-gradient(from 0deg, rgba(233,184,108,.75) 0deg 1deg, transparent 1deg 22deg); mask: radial-gradient(circle, transparent 0 6px, #000 7px 21px, transparent 22px); }
         .firework-one { left: 13%; top: 24%; animation-delay: .2s; }
         .firework-two { right: 15%; top: 19%; animation-delay: 1.1s; transform: scale(.75); }
         .firework-three { right: 20%; bottom: 17%; animation-delay: 1.9s; transform: scale(.55); }
@@ -123,7 +117,7 @@ export function FestiveOfferPopup() {
         @keyframes confetti-fall { 0% { translate: 0 -8vh; rotate: 0deg; opacity: 0; } 10% { opacity: 1; } 100% { translate: 35px 112vh; rotate: 650deg; opacity: 0; } }
         @keyframes firework-burst { 0%, 10% { opacity: 0; scale: .25; } 20% { opacity: .9; scale: 1; } 55% { opacity: .65; scale: 1.25; } 100% { opacity: 0; scale: 1.65; } }
         @keyframes card-arrive { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
-        @media (prefers-reduced-motion: reduce) { .confetti-piece, .firework, .festive-card { animation: none !important; } }
+        @media (max-width: 480px) { .winter-glow { right:-16px; transform:scale(.78); transform-origin:bottom right; opacity:.72; } .festive-card { max-width:390px; } }\n        @media (prefers-reduced-motion: reduce) { .confetti-piece, .firework, .festive-card { animation: none !important; } }
       `}</style>
     </div>
   );
