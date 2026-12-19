@@ -3,6 +3,7 @@
 import React, { useEffect } from "react";
 import { useRouter, useSearchParams } from "next/navigation";
 import { useCart } from "@/context/CartContext";
+import { trackMetaEvent } from "@/lib/metaPixel";
 import { CheckCircle2, AlertCircle, MessageCircle, X } from "lucide-react";
 
 export function PaymentResultModal() {
@@ -22,6 +23,18 @@ export function PaymentResultModal() {
   useEffect(() => {
     if (paymentStatus === "success") {
       clearCart();
+      if (txnid && typeof window !== "undefined") {
+        const purchaseKey = `bomeli_meta_purchase_${txnid}`;
+        if (!window.sessionStorage.getItem(purchaseKey)) {
+          trackMetaEvent("Purchase", {
+            value: Number(amount) || 0,
+            currency: "INR",
+            content_type: "product",
+            order_id: txnid,
+          });
+          window.sessionStorage.setItem(purchaseKey, "1");
+        }
+      }
     }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [paymentStatus]);
