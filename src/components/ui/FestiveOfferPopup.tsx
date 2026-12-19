@@ -2,6 +2,8 @@
 
 import { useEffect, useState } from "react";
 import { ArrowRight, Sparkles, X } from "lucide-react";
+import { useCart } from "@/context/CartContext";
+import { BOMELI_PRODUCT } from "@/data/products";
 
 const confetti = Array.from({ length: 34 }, (_, i) => ({
   left: `${(i * 37 + 11) % 100}%`,
@@ -15,6 +17,7 @@ const confetti = Array.from({ length: 34 }, (_, i) => ({
 
 export function FestiveOfferPopup() {
   const [visible, setVisible] = useState(false);
+  const { cart, addToCart, updateQuantity } = useCart();
 
   useEffect(() => {
     if (window.sessionStorage.getItem("bomeli-festive-popup-seen") === "1") return;
@@ -27,6 +30,12 @@ export function FestiveOfferPopup() {
 
   if (!visible) return null;
   const close = () => setVisible(false);
+  const claimFestiveDuo = () => {
+    const existing = cart.find((item) => item.product.id === BOMELI_PRODUCT.id);
+    if (existing) updateQuantity(BOMELI_PRODUCT.id, 2);
+    else addToCart(BOMELI_PRODUCT, 2);
+    close();
+  };
 
   return (
     <div className="festive-overlay fixed inset-0 z-[70] flex items-center justify-center overflow-hidden bg-[#07170f]/75 px-4 py-6 backdrop-blur-sm" onClick={close}>
@@ -138,7 +147,7 @@ export function FestiveOfferPopup() {
               <div><p className="text-[9px] font-bold uppercase tracking-[0.17em] text-[#425b4d]">Christmas & New Year special</p><p className="mt-1 font-serif text-3xl font-semibold">₹699 <span className="align-middle text-sm font-normal text-[#657469] line-through">₹898</span></p></div>
               <span className="rounded-full bg-[#e2edda] px-3 py-1.5 text-[10px] font-extrabold text-[#173a2d]">SAVE ₹199</span>
             </div>
-            <a href="#product-details" onClick={close} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#123d2c] px-5 py-3 text-sm font-bold text-white shadow transition hover:bg-[#1a4430]">Get the festive duo <ArrowRight className="h-4 w-4" /></a>
+            <button type="button" onClick={claimFestiveDuo} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#123d2c] px-5 py-3 text-sm font-bold text-white shadow transition hover:bg-[#1a4430]">Get the festive duo <ArrowRight className="h-4 w-4" /></button>
           </div>
           <button onClick={close} className="mt-3 w-full py-1 text-[11px] text-[#e4edf6] transition hover:text-white">Maybe later</button>
         </div>
