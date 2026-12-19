@@ -54,81 +54,73 @@ export function FestiveOfferPopup() {
         role="dialog"
         aria-modal="true"
         aria-labelledby="festive-offer-title"
-        className="festive-card relative z-10 w-full max-w-[620px] overflow-hidden rounded-[24px] border border-[#d7c49a] bg-[#fbf8ef] text-forest-900 shadow-[0_25px_90px_rgba(0,0,0,0.45)]"
+        className="festive-card relative z-10 w-full max-w-[620px] max-h-[calc(100dvh-24px)] overflow-y-auto rounded-[24px] border border-[#d7c49a] bg-[#fbf8ef] text-forest-900 shadow-[0_25px_90px_rgba(0,0,0,0.45)]"
         onClick={(event) => event.stopPropagation()}
       >
-        <div className="christmas-hero relative h-[330px] overflow-hidden bg-[#08264b] text-white sm:h-[360px]">
-          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 900 500" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <div className="christmas-hero relative h-[270px] overflow-hidden bg-[#071b43] text-white sm:h-[300px]">
+          <svg className="absolute inset-0 h-full w-full" viewBox="0 0 900 440" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
-              <linearGradient id="xmasNight" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#071b3d"/><stop offset=".58" stopColor="#164b7c"/><stop offset="1" stopColor="#7eaccb"/></linearGradient>
-              <radialGradient id="moonGlow"><stop stopColor="#fff9e7" stopOpacity=".9"/><stop offset="1" stopColor="#fff9e7" stopOpacity="0"/></radialGradient>
-              <linearGradient id="snowbank" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff"/><stop offset="1" stopColor="#cbdde9"/></linearGradient>
-              <linearGradient id="villageLight" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#ffdf9b"/><stop offset="1" stopColor="#e7a95c"/></linearGradient>
+              <linearGradient id="night-sky" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#07183b"/><stop offset="1" stopColor="#102b5b"/></linearGradient>
+              <linearGradient id="snow-shelf" x1="0" y1="0" x2="0" y2="1"><stop stopColor="#fff"/><stop offset="1" stopColor="#dce9f2"/></linearGradient>
+              <filter id="sign-shadow" x="-30%" y="-30%" width="160%" height="180%"><feDropShadow dx="0" dy="9" stdDeviation="8" floodColor="#000" floodOpacity=".38"/></filter>
             </defs>
-            <rect width="900" height="500" fill="url(#xmasNight)"/>
-            <circle cx="660" cy="160" r="120" fill="url(#moonGlow)"/>
-            <circle cx="660" cy="160" r="78" fill="#fff7df"/>
-            <circle cx="635" cy="132" r="10" fill="#e8e8dc" opacity=".35"/><circle cx="691" cy="185" r="14" fill="#e8e8dc" opacity=".28"/><circle cx="675" cy="116" r="6" fill="#e8e8dc" opacity=".25"/>
-            <path d="M0 300 110 220l75 37 96-112 96 108 93-87 93 92 91-114 95 112 84-70 67 55v259H0Z" fill="#497eb1"/>
-            <path d="m60 258 50-38 37 18-28-2-12 12-14-8-16 18ZM281 170l96 83-34-17-18 11-24-14-22 8-24-20ZM540 257l114-141 95 108-41-22-21 12-22-16-23 13-27-13Z" fill="#edf5f8"/>
-            <path d="M0 332 115 270l93 47 105-85 105 91 100-76 110 80 92-76 105 68 75-40v221H0Z" fill="#173f61"/>
-            <g fill="#092c42">
-              <path d="m30 380 42-125 42 125H86v91H58v-91Z"/><path d="m115 390 50-145 50 145h-34v105h-32V390Z"/>
-              <path d="m225 386 38-112 38 112h-26v90h-24v-90Z"/><path d="m720 390 47-140 47 140h-32v105h-30V390Z"/>
-              <path d="m810 382 43-128 43 128h-29v113h-28V382Z"/>
+            <rect width="900" height="440" fill="url(#night-sky)"/>
+            <g fill="#dce9f8" opacity=".55">
+              <circle cx="80" cy="48" r="3"/><circle cx="170" cy="88" r="2"/><circle cx="270" cy="35" r="2"/><circle cx="640" cy="54" r="3"/><circle cx="770" cy="82" r="2"/><circle cx="840" cy="32" r="3"/><circle cx="520" cy="110" r="2"/><circle cx="350" cy="135" r="2"/>
             </g>
-            <g transform="translate(370 300)">
-              <path d="M0 98 55 0l55 98H80l48 88H-18l48-88Z" fill="#174b3b" stroke="#b8d4ca" strokeWidth="3"/>
-              <path d="M55 185v36" stroke="#72523d" strokeWidth="12"/>
-              <path d="M55-12 61 2l-6 11-6-11Z" fill="#ffe6a7"/>
-              <path d="M16 113q39 18 78 0M2 157q53 22 106 0" fill="none" stroke="#e9f0e9" strokeWidth="5" strokeLinecap="round"/>
-              <circle cx="31" cy="86" r="6" fill="#f4c56f"/><circle cx="82" cy="106" r="6" fill="#d98e85"/><circle cx="43" cy="145" r="6" fill="#f4c56f"/><circle cx="83" cy="164" r="6" fill="#f7e7bd"/>
+            <path d="M0 235q100-65 200-6t210-12q110-68 220 0t270-8v130H0Z" fill="#142e5b"/>
+            <g stroke="#b58a54" strokeWidth="5"><path d="M330 0v85M570 0v85"/></g>
+            <g filter="url(#sign-shadow)">
+              <path d="M280 80h340v118H280Z" fill="#b99a72" stroke="#ead8b7" strokeWidth="8"/>
+              <path d="M294 93h312v91H294Z" fill="#d8c5a5" stroke="#8d6e4d" strokeWidth="3"/>
+              <path d="M302 119h296M302 151h296" stroke="#b49a79" strokeWidth="3" opacity=".65"/>
+              <path d="M265 80h370v23H265Z" fill="#e4d2b1" stroke="#9b7a54" strokeWidth="4"/>
+              <path d="M267 188h366v20H267Z" fill="#d9c5a4" stroke="#98754f" strokeWidth="4"/>
+              <path d="M285 74q22 20 43 0t43 0 43 0 43 0 43 0 43 0 43 0 43 0" fill="none" stroke="#fff" strokeWidth="13" strokeLinecap="round"/>
+              <path d="M279 191q22 16 44 0t44 0 44 0 44 0 44 0 44 0 44 0 44 0" fill="none" stroke="#fff" strokeWidth="12" strokeLinecap="round"/>
+              <circle cx="292" cy="91" r="4" fill="#72573d"/><circle cx="608" cy="91" r="4" fill="#72573d"/>
+              <text x="450" y="132" textAnchor="middle" fontFamily="Georgia,serif" fontSize="35" fontWeight="bold" fill="#fff8e8">Merry</text>
+              <text x="450" y="169" textAnchor="middle" fontFamily="Georgia,serif" fontSize="35" fontWeight="bold" fill="#fff8e8">Christmas</text>
             </g>
-            <g transform="translate(500 340)">
-              <path d="M0 53 55 8l58 45v86H0Z" fill="#65483f" stroke="#e9edf0" strokeWidth="5"/>
-              <path d="m-12 58 67-60 70 60-9 13L55 14 0 71Z" fill="#283a4b" stroke="#e9edf0" strokeWidth="5"/>
-              <rect x="17" y="75" width="27" height="29" fill="url(#villageLight)" stroke="#fff1d4" strokeWidth="3"/><path d="M30 75v29M17 89h27" stroke="#745341" strokeWidth="2"/>
-              <rect x="76" y="75" width="27" height="29" fill="url(#villageLight)" stroke="#fff1d4" strokeWidth="3"/><path d="M89 75v29M76 89h27" stroke="#745341" strokeWidth="2"/>
-              <path d="M48 139v-34q12-18 24 0v34" fill="#302b36" stroke="#d9c4ac" strokeWidth="3"/>
+            <g transform="translate(0 0)">
+              <path d="M0 294q90-12 180 0t180 0 180 0 180 0 180 0v146H0Z" fill="url(#snow-shelf)"/>
+              <path d="M0 313q18 23 34 0t34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0 34 0" fill="none" stroke="#fff" strokeWidth="14" strokeLinecap="round"/>
             </g>
-            <g transform="translate(115 165)" fill="#061b31" stroke="#061b31" strokeWidth="5" strokeLinecap="round" strokeLinejoin="round">
-              <path d="M0 54q32-24 65-5l27 19-28 9-32-6-22 10-19-6 17-21Z"/>
-              <path d="M17 60 4 37l26 14M63 51q18-34 31-31l-10 27"/>
-              <path d="M78 46q42-34 75-13l30 20-22 8-35-8-27 9-21-6Z"/>
-              <path d="M104 39 91 16l26 13M152 34q18-34 31-30l-10 28"/>
-              <path d="M184 54q30-25 58-10l22 17-20 8-27-6-20 8-17-5Z"/>
-              <path d="M201 48 190 28l23 12M245 43q15-27 27-25l-8 22"/>
-              <path d="M-5 84q110 17 267-3" fill="none" strokeWidth="4"/>
-              <path d="M-18 82q-14 22 9 28h39" fill="none" strokeWidth="6"/>
+            <g transform="translate(100 222)">
+              <path d="M0 76 38 0l38 76H53l30 61H-7l30-61Z" fill="#087247"/><path d="M38 137v20" stroke="#8c6241" strokeWidth="8"/><path d="M12 80q26 10 52 0M4 113q34 13 68 0" stroke="#fff" strokeWidth="7" fill="none" strokeLinecap="round"/>
+              <circle cx="23" cy="73" r="4" fill="#f7cf71"/><circle cx="51" cy="105" r="4" fill="#e7b66e"/>
             </g>
-            <path d="M0 440q130-45 250-8t240-2q130-43 230-2t180-1v73H0Z" fill="url(#snowbank)"/>
-            <g fill="#fff" opacity=".95">
-              <circle cx="55" cy="52" r="3"/><circle cx="150" cy="100" r="2"/><circle cx="255" cy="44" r="3"/><circle cx="345" cy="96" r="2"/><circle cx="455" cy="40" r="3"/><circle cx="560" cy="75" r="2"/><circle cx="790" cy="62" r="3"/><circle cx="850" cy="140" r="2"/><circle cx="300" cy="205" r="2"/><circle cx="760" cy="230" r="2"/>
+            <g transform="translate(690 222)">
+              <path d="M0 76 38 0l38 76H53l30 61H-7l30-61Z" fill="#087247"/><path d="M38 137v20" stroke="#8c6241" strokeWidth="8"/><path d="M12 80q26 10 52 0M4 113q34 13 68 0" stroke="#fff" strokeWidth="7" fill="none" strokeLinecap="round"/>
             </g>
+            <g transform="translate(285 275)" fill="#9c7549" stroke="#9c7549" strokeWidth="4" strokeLinecap="round">
+              <path d="M0 30q20-18 45-4l18 13-20 6-22-5-17 6-10-5Z"/><path d="M12 28 3 10l18 12M42 27q13-24 23-20l-6 20"/><path d="M15 43v26M42 43v26" fill="none"/>
+              <path d="M88 25q21-18 46-4l18 13-20 6-22-5-17 6-10-5Z"/><path d="M100 23 91 5l18 12M130 22q13-24 23-20l-6 20"/><path d="M103 40v29M130 40v29" fill="none"/>
+            </g>
+            <g transform="translate(430 277)">
+              <circle cx="0" cy="27" r="20" fill="#fff"/><circle cx="0" cy="0" r="14" fill="#fff"/><circle cx="-5" cy="-3" r="2" fill="#243b57"/><circle cx="5" cy="-3" r="2" fill="#243b57"/><path d="m0 2 13 3-13 3" fill="#e99b43"/><path d="M-8-14q8-10 16 0" fill="none" stroke="#d5e3ed" strokeWidth="5"/>
+            </g>
+            <g fill="#fff"><circle cx="220" cy="255" r="3"/><circle cx="365" cy="235" r="2"/><circle cx="560" cy="250" r="3"/><circle cx="625" cy="235" r="2"/></g>
           </svg>
-          <div className="absolute inset-x-0 top-0 z-10 bg-gradient-to-b from-[#071b3d]/95 via-[#0b2d50]/90 to-transparent px-5 pb-12 pt-7 text-center sm:pt-8">
-            <p className="text-[9px] font-semibold uppercase tracking-[0.3em] text-[#f5dca8]">BOMELI · Holiday special</p>
-            <h2 id="festive-offer-title" className="mt-2 font-serif text-[34px] italic leading-none text-white drop-shadow sm:text-[46px]">Merry Christmas</h2>
-            <p className="mt-2 font-serif text-sm tracking-[0.12em] text-[#f9e4b9] sm:text-base">and a glowing New Year</p>
-          </div>
-          <div className="xmas-snow" aria-hidden="true">{Array.from({length:34},(_,i)=><i key={i} style={{left:`${(i*31+9)%100}%`,animationDelay:`${(i%10)*-.8}s`,animationDuration:`${5+(i%5)}s`}} />)}</div>
-          <button onClick={close} aria-label="Close festive offer" className="absolute right-4 top-4 z-20 rounded-full border border-white/30 bg-[#08264b]/45 p-2 text-white backdrop-blur-sm transition hover:bg-[#08264b]/75"><X className="h-5 w-5" /></button>
+          <div className="xmas-snow" aria-hidden="true">{Array.from({length:28},(_,i)=><i key={i} style={{left:`${(i*31+9)%100}%`,animationDelay:`${(i%10)*-.8}s`,animationDuration:`${5+(i%5)}s`}} />)}</div>
+          <button onClick={close} aria-label="Close festive offer" className="absolute right-3 top-3 z-20 rounded-full border border-white/30 bg-[#071b43]/55 p-2 text-white backdrop-blur-sm"><X className="h-4 w-4" /></button>
         </div>
-        <div className="px-6 pb-6 pt-5">
-          <div className="flex items-end justify-between gap-3">
-            <div>
-              <p className="text-[10px] font-semibold uppercase tracking-[0.16em] text-forest-600">CHRISTMAS & NEW YEAR DUO · 2 × 100 ML</p>
-              <div className="mt-1 flex items-baseline gap-2">
-                <span className="font-serif text-4xl font-semibold text-forest-900">₹699</span>
-                <span className="text-sm text-forest-500 line-through">₹898</span>
-              </div>
-            </div>
-            <span className="mb-1 rounded-full bg-[#e8efdf] px-3 py-1.5 text-xs font-bold text-forest-800">SAVE ₹199</span>
+        <div className="bg-[#071b43] px-5 pb-6 pt-5 text-center text-white sm:px-8">
+          <p className="font-serif text-lg font-semibold text-[#f7e4bd]">Santa Claus is bringing a little extra glow</p>
+          <p className="mt-1 text-[11px] text-blue-100/75">A festive treat for your skin and someone you love.</p>
+          <div className="mx-auto mt-4 grid max-w-[430px] grid-cols-3 gap-2">
+            <div className="rounded-xl border border-white/15 bg-white/[0.06] px-2 py-3"><div className="text-xl">🎁</div><p className="mt-1 text-[10px] font-semibold">Festive Duo</p><p className="mt-1 text-[9px] text-blue-100/65">2 face washes</p></div>
+            <div className="rounded-xl border border-white/15 bg-white/[0.06] px-2 py-3"><div className="text-xl">✨</div><p className="mt-1 text-[10px] font-semibold">Save ₹199</p><p className="mt-1 text-[9px] text-blue-100/65">Special bundle</p></div>
+            <div className="rounded-xl border border-white/15 bg-white/[0.06] px-2 py-3"><div className="text-xl">❄️</div><p className="mt-1 text-[10px] font-semibold">Free delivery</p><p className="mt-1 text-[9px] text-blue-100/65">On prepaid orders</p></div>
           </div>
-          <a href="#product-details" onClick={close} className="mt-5 flex w-full items-center justify-center gap-2 rounded-xl bg-forest-900 px-5 py-3.5 text-sm font-semibold tracking-wide text-ivory-100 shadow-md transition hover:bg-forest-800">
-            Get the festive duo <ArrowRight className="h-4 w-4" />
-          </a>
-          <button onClick={close} className="mt-3 w-full py-1 text-xs text-forest-600/75 transition hover:text-forest-900">Maybe later</button>
+          <div className="mt-5 rounded-2xl bg-[#fbf8ef] px-4 py-4 text-left text-[#10291f]">
+            <div className="flex items-center justify-between gap-3">
+              <div><p className="text-[9px] font-bold uppercase tracking-[0.17em] text-[#5b6c55]">Christmas & New Year special</p><p className="mt-1 font-serif text-3xl font-semibold">₹699 <span className="align-middle text-sm font-normal text-[#82907c] line-through">₹898</span></p></div>
+              <span className="rounded-full bg-[#e6eedf] px-3 py-1.5 text-[10px] font-bold text-[#1e432e]">SAVE ₹199</span>
+            </div>
+            <a href="#product-details" onClick={close} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#10291f] px-5 py-3 text-sm font-semibold text-white shadow transition hover:bg-[#1a4430]">Get the festive duo <ArrowRight className="h-4 w-4" /></a>
+          </div>
+          <button onClick={close} className="mt-3 w-full py-1 text-[11px] text-blue-100/60 transition hover:text-white">Maybe later</button>
         </div>
       </section>
       <style jsx>{`
@@ -146,7 +138,7 @@ export function FestiveOfferPopup() {
         @keyframes confetti-fall { 0% { translate: 0 -8vh; rotate: 0deg; opacity: 0; } 10% { opacity: 1; } 100% { translate: 35px 112vh; rotate: 650deg; opacity: 0; } }
         @keyframes firework-burst { 0%, 10% { opacity: 0; scale: .25; } 20% { opacity: .9; scale: 1; } 55% { opacity: .65; scale: 1.25; } 100% { opacity: 0; scale: 1.65; } }
         @keyframes card-arrive { from { opacity: 0; transform: translateY(18px) scale(.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
-        @media (max-width: 480px) { .christmas-hero { height:300px; } .christmas-hero svg { object-position:58% center; } .festive-card { max-width:390px; } }\n        @media (prefers-reduced-motion: reduce) { .confetti-piece, .firework, .festive-card, .snowfall-layer span, .xmas-snow i { animation: none !important; } }
+        @media (max-width: 480px) { .christmas-hero { height:245px; } .christmas-hero svg { object-position:center; } .festive-card { max-width:390px; } }\n        @media (prefers-reduced-motion: reduce) { .confetti-piece, .firework, .festive-card, .snowfall-layer span, .xmas-snow i { animation: none !important; } }
       `}</style>
     </div>
   );
