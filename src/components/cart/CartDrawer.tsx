@@ -150,19 +150,20 @@ export function CartDrawer() {
                 </div>
               )}
               {totalItems === 1 && (
-                <div className="rounded-xl border border-champagne-500/50 bg-[#f3eddb] p-4 text-forest-900">
-                  <div className="flex items-center justify-between gap-2">
-                    <span className="text-[10px] font-semibold uppercase tracking-[0.14em] text-forest-700">Christmas & New Year special</span>
-                    <span className="rounded-full bg-forest-800 px-2 py-1 text-[9px] font-semibold uppercase tracking-wide text-champagne-200">Save ₹199</span>
+                <div className="rounded-xl border border-sage-200 bg-white p-4 shadow-sm">
+                  <div className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-champagne-600" />
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-forest-600">Christmas & New Year offer</p>
                   </div>
-                  <div className="mt-2 flex items-center justify-between gap-3">
-                    <div className="min-w-0">
-                      <h3 className="font-serif text-xl leading-tight">A festive duo for ₹699</h3>
-                      <p className="mt-1 text-xs text-forest-700/80">Add one more bottle. That’s two for less.</p>
-                    </div>
-                    <div className="shrink-0 text-right">
-                      <p className="font-serif text-2xl font-semibold text-forest-900">₹699</p>
-                      <p className="text-[11px] text-forest-600/70 line-through">₹898</p>
+                  <div className="mt-2">
+                    <h3 className="font-serif text-lg font-semibold text-forest-900">Make it a pair. Pay just ₹699.</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-forest-600">Add a second face wash and save ₹199 on the two-bottle set.</p>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between border-t border-sage-100 pt-3">
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-serif text-xl font-semibold text-forest-900">₹699</span>
+                      <span className="text-xs text-forest-500 line-through">₹898</span>
+                      <span className="text-[10px] font-semibold text-forest-700">Save ₹199</span>
                     </div>
                   </div>
                   <button
@@ -174,9 +175,9 @@ export function CartDrawer() {
                 </div>
               )}
               {totalItems >= 2 && (
-                <div className="flex items-center justify-between rounded-lg border border-sage-300 bg-sage-100/70 px-3 py-2.5 text-xs text-forest-800">
-                  <span className="font-semibold">Christmas & New Year offer applied</span>
-                  <span className="font-bold">You save ₹199</span>
+                <div className="rounded-xl border border-sage-200 bg-white px-3 py-2.5 text-xs text-forest-800">
+                  <p className="font-semibold">Christmas & New Year offer applied</p>
+                  <p className="mt-0.5 text-forest-600">Two bottles for ₹699 · You save ₹199.</p>
                 </div>
               )}
             </div>
