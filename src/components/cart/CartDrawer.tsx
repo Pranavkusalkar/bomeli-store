@@ -153,9 +153,12 @@ export function CartDrawer() {
                 <div className="relative overflow-hidden rounded-2xl border border-champagne-500/60 bg-gradient-to-br from-forest-800 via-forest-800 to-forest-900 p-5 text-ivory-100 shadow-lg">
                   <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full border border-champagne-400/20" />
                   <div className="relative">
-                    <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-champagne-300">A little more, a lot more value</p>
-                    <h3 className="mt-2 font-serif text-2xl">Buy 1, Get 1</h3>
-                    <p className="mt-1 text-sm text-ivory-100/85">Add a second Glass Skin Foaming Face Wash and get both for</p>
+                    <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-champagne-300/40 bg-champagne-300/10 px-3 py-1.5 text-[10px] font-bold uppercase tracking-[0.16em] text-champagne-200">
+                      <Sparkles className="h-3.5 w-3.5" /> Christmas · New Year Special
+                    </div>
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-champagne-300">The season of giving looks good on you</p>
+                    <h3 className="mt-2 font-serif text-3xl leading-tight">Double the glow.<br />Celebrate for less.</h3>
+                    <p className="mt-2 text-sm text-ivory-100/85">Add one more Glass Skin Foaming Face Wash and enjoy both bottles at a festive price.</p>
                     <div className="mt-3 flex items-baseline gap-2">
                       <span className="font-serif text-3xl font-bold text-champagne-300">₹699</span>
                       <span className="text-sm text-ivory-100/60 line-through">₹898</span>
@@ -165,16 +168,16 @@ export function CartDrawer() {
                       onClick={() => updateQuantity(cart[0].product.id, 2)}
                       className="mt-4 w-full rounded-xl bg-champagne-400 px-4 py-3 text-sm font-bold tracking-wide text-forest-900 transition hover:bg-champagne-300"
                     >
-                      Add second bottle · ₹699 <ArrowRight className="ml-1 inline h-4 w-4" />
+                      Unlock festive offer · ₹699 <ArrowRight className="ml-1 inline h-4 w-4" />
                     </button>
-                    <p className="mt-2 text-center text-[10px] text-ivory-100/65">Complimentary standard delivery on prepaid orders</p>
+                    <p className="mt-2 text-center text-[10px] font-medium tracking-wide text-ivory-100/70">A limited-season treat · Free standard delivery on prepaid orders</p>
                   </div>
                 </div>
               )}
               {totalItems >= 2 && (
                 <div className="rounded-xl border border-sage-300 bg-sage-100/70 p-3 text-sm text-forest-800">
-                  <p className="font-semibold">BOGO offer applied · You save ₹199</p>
-                  <p className="mt-0.5 text-xs text-forest-700/80">Your two-bottle offer total is ₹699. One promotional discount applies per order.</p>
+                  <p className="font-semibold">✨ Christmas & New Year offer unlocked!</p>
+                  <p className="mt-0.5 text-xs text-forest-700/80">Two bottles for ₹699 · You save ₹199. One festive offer applies per order.</p>
                 </div>
               )}
             </div>
