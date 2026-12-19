@@ -147,7 +147,7 @@ export function FestiveOfferPopup() {
               <div><p className="text-[9px] font-bold uppercase tracking-[0.17em] text-[#425b4d]">Christmas & New Year special</p><p className="mt-1 font-serif text-3xl font-semibold">₹699 <span className="align-middle text-sm font-normal text-[#657469] line-through">₹898</span></p></div>
               <span className="rounded-full bg-[#e2edda] px-3 py-1.5 text-[10px] font-extrabold text-[#173a2d]">SAVE ₹199</span>
             </div>
-            <button type="button" onClick={claimFestiveDuo} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl bg-[#123d2c] px-5 py-3 text-sm font-bold text-white shadow transition hover:bg-[#1a4430]">Get the festive duo <ArrowRight className="h-4 w-4" /></button>
+            <button type="button" onClick={claimFestiveDuo} className="mt-3 flex w-full items-center justify-center gap-2 rounded-xl border border-[#f2d9a2] bg-gradient-to-r from-[#d8bd7d] via-[#ead8a6] to-[#c9a45e] px-5 py-3 text-sm font-bold text-[#102b50] shadow-[0_5px_18px_rgba(205,174,112,0.28)] transition hover:from-[#e7d19b] hover:via-[#f4e6c0] hover:to-[#d8b979]">Get the festive duo <ArrowRight className="h-4 w-4" /></button>
           </div>
           <button onClick={close} className="mt-3 w-full py-1 text-[11px] text-[#e4edf6] transition hover:text-white">Maybe later</button>
         </div>
