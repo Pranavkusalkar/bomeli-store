@@ -27,6 +27,7 @@ export interface Product {
 
 export const BOMELI_PRODUCT: Product = {
   id: "bomeli-glass-skin-foaming-face-wash",
+  shopifyVariantId: "gid://shopify/ProductVariant/69266604589255",
   name: "BOMELI Glass Skin Foaming Face Wash",
   subtitle: "Gentle Clarifying & Radiant Cleanser",
   price: 449,
