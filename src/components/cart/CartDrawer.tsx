@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Image from "next/image";
 import { useCart } from "@/context/CartContext";
+import { trackMetaEvent } from "@/lib/metaPixel";
 import { CheckoutModal } from "@/components/checkout/CheckoutModal";
 import { X, Plus, Minus, Trash2, ArrowRight, ShieldCheck, Sparkles } from "lucide-react";
 
@@ -15,6 +16,13 @@ export function CartDrawer() {
 
   const handleCheckoutClick = async () => {
     setShopifyError("");
+    trackMetaEvent("InitiateCheckout", {
+      content_type: "product",
+      content_ids: cart.map((item) => item.product.shopifyVariantId || item.product.id),
+      num_items: totalItems,
+      value: displayedTotal,
+      currency: "INR",
+    });
     const lines = cart.map((item) => ({ merchandiseId: item.product.shopifyVariantId, quantity: item.quantity }));
     if (lines.some((line) => !line.merchandiseId)) {
       setShopifyError("Please refresh the product page and add the item again before checkout.");
