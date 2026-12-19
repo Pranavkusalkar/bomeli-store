@@ -10,6 +10,8 @@ export function CartDrawer() {
   const { cart, isOpen, closeCart, updateQuantity, removeFromCart, subtotal, totalItems, isCheckoutOpen, openCheckout, closeCheckout } = useCart();
   const [shopifyLoading, setShopifyLoading] = useState(false);
   const [shopifyError, setShopifyError] = useState("");
+  const bogoDiscount = Math.min(1, Math.floor(totalItems / 2)) * 199;
+  const displayedTotal = subtotal - bogoDiscount;
 
   const handleCheckoutClick = async () => {
     setShopifyError("");
@@ -71,7 +73,7 @@ export function CartDrawer() {
             </div>
 
             {/* Cart Contents */}
-            <div className="flex-1 overflow-y-auto p-6 space-y-6">
+            <div className="flex-1 overflow-y-auto p-5 space-y-4">
               {cart.length === 0 ? (
                 <div className="h-full flex flex-col items-center justify-center text-center py-12">
                   <div className="w-16 h-16 rounded-full bg-sage-200/50 flex items-center justify-center text-forest-600 mb-4">
@@ -93,7 +95,7 @@ export function CartDrawer() {
                   {cart.map((item) => (
                     <div
                       key={item.product.id}
-                      className="p-4 bg-white rounded-xl border border-sage-200/60 shadow-sm flex gap-4 items-center"
+                      className="p-3 bg-white rounded-xl border border-sage-200/60 flex gap-3 items-center"
                     >
                       <div className="relative w-16 h-20 bg-ivory-200/60 rounded-lg overflow-hidden flex-shrink-0 flex items-center justify-center">
                         <Image
@@ -147,15 +149,46 @@ export function CartDrawer() {
                   ))}
                 </div>
               )}
+              {totalItems === 1 && (
+                <div className="rounded-xl border border-sage-200 bg-white p-4 shadow-sm">
+                  <div className="flex items-center gap-2">
+                    <span className="h-1.5 w-1.5 rounded-full bg-champagne-600" />
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.14em] text-forest-600">Christmas & New Year glow deal</p>
+                  </div>
+                  <div className="mt-2">
+                    <h3 className="font-serif text-xl font-semibold leading-tight text-forest-900">Your glow deserves a plus-one.</h3>
+                    <p className="mt-1 text-xs leading-relaxed text-forest-700">Keep one. Gift one. Or make it your everyday glow ritual — get 2 face washes for ₹699.</p>
+                  </div>
+                  <div className="mt-3 flex items-center justify-between border-t border-sage-100 pt-3">
+                    <div className="flex items-baseline gap-2">
+                      <span className="font-serif text-xl font-semibold text-forest-900">₹699</span>
+                      <span className="text-xs text-forest-500 line-through">₹898</span>
+                      <span className="text-[10px] font-semibold text-forest-700">Save ₹199</span>
+                    </div>
+                  </div>
+                  <button
+                    onClick={() => updateQuantity(cart[0].product.id, 2)}
+                    className="mt-3 w-full rounded-lg bg-forest-800 px-4 py-2.5 text-xs font-semibold tracking-wide text-ivory-100 transition hover:bg-forest-900"
+                  >
+                    Add second bottle <ArrowRight className="ml-1 inline h-3.5 w-3.5" />
+                  </button>
+                </div>
+              )}
+              {totalItems >= 2 && (
+                <div className="rounded-xl border border-sage-200 bg-white px-3 py-2.5 text-xs text-forest-800">
+                  <p className="font-semibold">Christmas & New Year offer applied</p>
+                  <p className="mt-0.5 text-forest-600">Your festive glow pair is ready · You save ₹199.</p>
+                </div>
+              )}
             </div>
 
             {/* Footer & Checkout */}
             {cart.length > 0 && (
-              <div className="p-6 bg-white border-t border-sage-200 space-y-4">
+              <div className="p-5 bg-white border-t border-sage-200 space-y-3">
                 <div className="space-y-1.5">
                   <div className="flex justify-between text-sm text-forest-600">
                     <span>Subtotal</span>
-                    <span className="font-semibold text-forest-900">₹{subtotal.toLocaleString("en-IN")} INR</span>
+                    <span className="font-semibold text-forest-900">₹{displayedTotal.toLocaleString("en-IN")} INR</span>
                   </div>
                   <div className="flex justify-between text-sm text-forest-600">
                     <span>Shipping</span>
@@ -163,7 +196,7 @@ export function CartDrawer() {
                   </div>
                   <div className="flex justify-between text-base font-serif font-bold text-forest-900 pt-2 border-t border-sage-200">
                     <span>Total</span>
-                    <span>₹{subtotal.toLocaleString("en-IN")} INR</span>
+                    <span>₹{displayedTotal.toLocaleString("en-IN")} INR</span>
                   </div>
                 </div>
 
@@ -173,7 +206,7 @@ export function CartDrawer() {
                   {!shopifyLoading && <ArrowRight className="w-4 h-4 text-champagne-400" />}
                 </button>
 
-                <div className="flex items-center justify-center gap-2 text-[11px] text-forest-600/70 pt-1">
+                <div className="flex items-center justify-center gap-2 text-[10px] text-forest-600/70 pt-0.5">
                   <ShieldCheck className="w-3.5 h-3.5 text-champagne-600" />
                   <span>100% Genuine Botanical Formulation · Secure SSL Checkout</span>
                 </div>

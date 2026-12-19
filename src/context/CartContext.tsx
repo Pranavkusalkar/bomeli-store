@@ -36,9 +36,15 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   // Initialize from localStorage if present
   useEffect(() => {
     try {
-      const stored = localStorage.getItem("bomeli_cart");
+      const stored = localStorage.getItem("bomeli_cart_v2");
       if (stored) {
-        setCart(JSON.parse(stored));
+        const parsed = JSON.parse(stored) as CartItem[];
+        // Refresh saved product metadata so older carts receive the current Shopify variant ID.
+        setCart(parsed.map((item) =>
+          item.product.id === BOMELI_PRODUCT.id
+            ? { ...item, product: { ...item.product, ...BOMELI_PRODUCT } }
+            : item
+        ));
       }
     } catch (e) {
       console.warn("Could not load cart from storage", e);
@@ -48,7 +54,7 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
   // Save to localStorage
   useEffect(() => {
     try {
-      localStorage.setItem("bomeli_cart", JSON.stringify(cart));
+      localStorage.setItem("bomeli_cart_v2", JSON.stringify(cart));
     } catch (e) {
       console.warn("Could not save cart to storage", e);
     }
