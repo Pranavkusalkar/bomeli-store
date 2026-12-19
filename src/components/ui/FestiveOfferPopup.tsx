@@ -55,10 +55,10 @@ export function FestiveOfferPopup() {
           <span key={i} style={{
             left: `${(i * 47 + 13) % 100}%`,
             animationDelay: `${-((i * 7) % 19)}s`,
-            animationDuration: `${8 + (i % 9) * 1.5}s`,
+            animationDuration: `${5 + (i % 7) * 1.2}s`,
             width: `${i % 7 === 0 ? 8 : i % 3 === 0 ? 5 : 3}px`,
             height: `${i % 7 === 0 ? 8 : i % 3 === 0 ? 5 : 3}px`,
-            opacity: `${0.62 + (i % 4) * 0.09}`,
+            opacity: `${0.78 + (i % 4) * 0.055}`,
           }} />
         ))}
       </div>
@@ -129,7 +129,7 @@ export function FestiveOfferPopup() {
           <p className="font-serif text-lg font-semibold text-[#ffe7b4]">Santa Claus is bringing a little extra glow</p>
           <p className="mt-1 text-[11px] text-[#f3f6fb]">A festive treat for your skin and someone you love.</p>
           <div className="mx-auto mt-4 grid max-w-[430px] grid-cols-3 gap-2">
-            <div className="rounded-xl border border-[#e5d7b8] bg-[#f8f5eb] px-2 py-3 text-[#173a2d]"><div className="text-xl">🎁</div><p className="mt-1 text-[10px] font-semibold">Festive Duo</p><p className="mt-1 text-[9px] text-[#52685d]">2 face washes</p></div>
+            <div className="rounded-xl border border-white/20 bg-[#1b3b60] px-2 py-3 text-white shadow-inner"><div className="text-xl">🎁</div><p className="mt-1 text-[10px] font-semibold">Festive Duo</p><p className="mt-1 text-[9px] text-blue-100/80">2 face washes</p></div>
             <div className="rounded-xl border border-[#e5d7b8] bg-[#f8f5eb] px-2 py-3 text-[#173a2d]"><div className="text-xl">✨</div><p className="mt-1 text-[10px] font-semibold">Save ₹199</p><p className="mt-1 text-[9px] text-[#52685d]">Special bundle</p></div>
             <div className="rounded-xl border border-white/15 bg-white/[0.06] px-2 py-3"><div className="text-xl">❄️</div><p className="mt-1 text-[10px] font-semibold">Free delivery</p><p className="mt-1 text-[9px] text-blue-100/65">On prepaid orders</p></div>
           </div>
@@ -144,8 +144,8 @@ export function FestiveOfferPopup() {
         </div>
       </section>
       <style jsx global>{`
-        .screen-snowfall { position:absolute; inset:0; z-index:80; overflow:hidden; pointer-events:none; }
-        .screen-snowfall span { position:absolute; top:-12px; display:block; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff 0 38%, #e8f5ff 72%, rgba(220,234,245,.35) 100%); box-shadow:0 0 10px rgba(235,246,255,.85); animation:screen-snow-drift linear infinite; will-change:transform; }
+        .screen-snowfall { position:fixed; inset:0; z-index:9999; overflow:hidden; pointer-events:none; }
+        .screen-snowfall span { position:absolute; top:-14px; display:block; border-radius:50%; background:#fff; box-shadow:0 0 5px 2px rgba(255,255,255,.8), 0 0 14px rgba(205,230,255,.65); animation:screen-snow-drift linear infinite; will-change:transform; }
         @keyframes screen-snow-drift { 0% { transform:translate3d(0,-3vh,0); } 50% { transform:translate3d(34px,52vh,0); } 100% { transform:translate3d(-18px,108vh,0); } }
         .xmas-snow { position:absolute; inset:0; z-index:2; overflow:hidden; pointer-events:none; }
         .xmas-snow i { position:absolute; top:-10px; width:4px; height:4px; border-radius:50%; background:#fff; opacity:.9; box-shadow:0 0 7px rgba(255,255,255,.8); animation:xmas-fall linear infinite; }
