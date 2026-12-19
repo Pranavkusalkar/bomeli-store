@@ -38,7 +38,13 @@ export function CartProvider({ children }: { children: React.ReactNode }) {
     try {
       const stored = localStorage.getItem("bomeli_cart");
       if (stored) {
-        setCart(JSON.parse(stored));
+        const parsed = JSON.parse(stored) as CartItem[];
+        // Refresh saved product metadata so older carts receive the current Shopify variant ID.
+        setCart(parsed.map((item) =>
+          item.product.id === BOMELI_PRODUCT.id
+            ? { ...item, product: { ...item.product, ...BOMELI_PRODUCT } }
+            : item
+        ));
       }
     } catch (e) {
       console.warn("Could not load cart from storage", e);
