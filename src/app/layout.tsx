@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Anton, Archivo, Playfair_Display, Plus_Jakarta_Sans, Noto_Serif_Devanagari } from "next/font/google";
 import "./globals.css";
+import { MetaPixel } from "@/components/analytics/MetaPixel";
 
 const anton = Anton({
   subsets: ["latin"],
@@ -80,6 +81,7 @@ export default function RootLayout({
   return (
     <html lang="en" className={`${anton.variable} ${archivo.variable} ${playfair.variable} ${jakarta.variable} ${rupee.variable}`}>
       <body className="antialiased selection:bg-champagne-500 selection:text-forest-900">
+        <MetaPixel />
         {children}
       </body>
     </html>
