@@ -51,14 +51,14 @@ export function FestiveOfferPopup() {
         ))}
       </div>
       <div className="screen-snowfall" aria-hidden="true">
-        {Array.from({ length: 86 }, (_, i) => (
+        {Array.from({ length: 125 }, (_, i) => (
           <span key={i} style={{
             left: `${(i * 47 + 13) % 100}%`,
             animationDelay: `${-((i * 7) % 19)}s`,
-            animationDuration: `${11 + (i % 9) * 1.7}s`,
-            width: `${i % 7 === 0 ? 5 : i % 3 === 0 ? 3.5 : 2.5}px`,
-            height: `${i % 7 === 0 ? 5 : i % 3 === 0 ? 3.5 : 2.5}px`,
-            opacity: `${0.28 + (i % 6) * 0.1}`,
+            animationDuration: `${8 + (i % 9) * 1.5}s`,
+            width: `${i % 7 === 0 ? 8 : i % 3 === 0 ? 5 : 3}px`,
+            height: `${i % 7 === 0 ? 8 : i % 3 === 0 ? 5 : 3}px`,
+            opacity: `${0.62 + (i % 4) * 0.09}`,
           }} />
         ))}
       </div>
@@ -144,9 +144,9 @@ export function FestiveOfferPopup() {
         </div>
       </section>
       <style jsx>{`
-        .screen-snowfall { position:fixed; inset:0; z-index:5; overflow:hidden; pointer-events:none; }
-        .screen-snowfall span { position:absolute; top:-12px; display:block; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff 0 38%, #dceaf5 72%, rgba(220,234,245,.15) 100%); box-shadow:0 0 8px rgba(235,246,255,.55); animation:screen-snow-drift linear infinite; will-change:transform; }
-        @keyframes screen-snow-drift { 0% { transform:translate3d(0,-3vh,0); } 50% { transform:translate3d(22px,52vh,0); } 100% { transform:translate3d(-12px,108vh,0); } }
+        .screen-snowfall { position:fixed; inset:0; z-index:15; overflow:hidden; pointer-events:none; }
+        .screen-snowfall span { position:absolute; top:-12px; display:block; border-radius:50%; background:radial-gradient(circle at 35% 30%, #fff 0 38%, #e8f5ff 72%, rgba(220,234,245,.35) 100%); box-shadow:0 0 10px rgba(235,246,255,.85); animation:screen-snow-drift linear infinite; will-change:transform; }
+        @keyframes screen-snow-drift { 0% { transform:translate3d(0,-3vh,0); } 50% { transform:translate3d(34px,52vh,0); } 100% { transform:translate3d(-18px,108vh,0); } }
         .xmas-snow { position:absolute; inset:0; z-index:2; overflow:hidden; pointer-events:none; }
         .xmas-snow i { position:absolute; top:-10px; width:4px; height:4px; border-radius:50%; background:#fff; opacity:.9; box-shadow:0 0 7px rgba(255,255,255,.8); animation:xmas-fall linear infinite; }
         @keyframes xmas-fall { 0% { transform:translate3d(0,-10px,0); opacity:0; } 15% { opacity:.9; } 100% { transform:translate3d(24px,370px,0); opacity:.12; } }
