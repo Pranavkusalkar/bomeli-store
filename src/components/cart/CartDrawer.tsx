@@ -10,6 +10,8 @@ export function CartDrawer() {
   const { cart, isOpen, closeCart, updateQuantity, removeFromCart, subtotal, totalItems, isCheckoutOpen, openCheckout, closeCheckout } = useCart();
   const [shopifyLoading, setShopifyLoading] = useState(false);
   const [shopifyError, setShopifyError] = useState("");
+  const bogoDiscount = Math.min(1, Math.floor(totalItems / 2)) * 199;
+  const displayedTotal = subtotal - bogoDiscount;
 
   const handleCheckoutClick = async () => {
     setShopifyError("");
@@ -147,6 +149,34 @@ export function CartDrawer() {
                   ))}
                 </div>
               )}
+              {totalItems === 1 && (
+                <div className="relative overflow-hidden rounded-2xl border border-champagne-500/60 bg-gradient-to-br from-forest-800 via-forest-800 to-forest-900 p-5 text-ivory-100 shadow-lg">
+                  <div className="absolute -right-8 -top-8 h-28 w-28 rounded-full border border-champagne-400/20" />
+                  <div className="relative">
+                    <p className="text-[10px] font-semibold uppercase tracking-[0.22em] text-champagne-300">A little more, a lot more value</p>
+                    <h3 className="mt-2 font-serif text-2xl">Buy 1, Get 1</h3>
+                    <p className="mt-1 text-sm text-ivory-100/85">Add a second Glass Skin Foaming Face Wash and get both for</p>
+                    <div className="mt-3 flex items-baseline gap-2">
+                      <span className="font-serif text-3xl font-bold text-champagne-300">₹699</span>
+                      <span className="text-sm text-ivory-100/60 line-through">₹898</span>
+                      <span className="rounded-full bg-champagne-400/15 px-2 py-1 text-[10px] font-semibold text-champagne-200">SAVE ₹199</span>
+                    </div>
+                    <button
+                      onClick={() => updateQuantity(cart[0].product.id, 2)}
+                      className="mt-4 w-full rounded-xl bg-champagne-400 px-4 py-3 text-sm font-bold tracking-wide text-forest-900 transition hover:bg-champagne-300"
+                    >
+                      Add second bottle · ₹699 <ArrowRight className="ml-1 inline h-4 w-4" />
+                    </button>
+                    <p className="mt-2 text-center text-[10px] text-ivory-100/65">Complimentary standard delivery on prepaid orders</p>
+                  </div>
+                </div>
+              )}
+              {totalItems >= 2 && (
+                <div className="rounded-xl border border-sage-300 bg-sage-100/70 p-3 text-sm text-forest-800">
+                  <p className="font-semibold">BOGO offer applied · You save ₹199</p>
+                  <p className="mt-0.5 text-xs text-forest-700/80">Your two-bottle offer total is ₹699. One promotional discount applies per order.</p>
+                </div>
+              )}
             </div>
 
             {/* Footer & Checkout */}
@@ -155,7 +185,7 @@ export function CartDrawer() {
                 <div className="space-y-1.5">
                   <div className="flex justify-between text-sm text-forest-600">
                     <span>Subtotal</span>
-                    <span className="font-semibold text-forest-900">₹{subtotal.toLocaleString("en-IN")} INR</span>
+                    <span className="font-semibold text-forest-900">₹{displayedTotal.toLocaleString("en-IN")} INR</span>
                   </div>
                   <div className="flex justify-between text-sm text-forest-600">
                     <span>Shipping</span>
@@ -163,7 +193,7 @@ export function CartDrawer() {
                   </div>
                   <div className="flex justify-between text-base font-serif font-bold text-forest-900 pt-2 border-t border-sage-200">
                     <span>Total</span>
-                    <span>₹{subtotal.toLocaleString("en-IN")} INR</span>
+                    <span>₹{displayedTotal.toLocaleString("en-IN")} INR</span>
                   </div>
                 </div>
 
